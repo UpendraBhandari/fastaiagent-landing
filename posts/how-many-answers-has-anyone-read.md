@@ -3,6 +3,7 @@ title: Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?
 seo_title: Human Review of AI Agent Outputs: The Review Queue
 date: Sep 16, 2026
 tag: Evaluation
+topics: Online Evaluation
 kind: video
 minutes: 2
 summary: Most teams rely on an LLM judge to grade the rest, and nobody has checked whether the judge is right. When someone asks who reviewed this, a model's score is not an answer.

@@ -49,6 +49,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://fastaiagent.net/blog/topic/agent-replay/</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fastaiagent.net/blog/topic/online-evaluation/</loc>
+    <lastmod>2026-10-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://fastaiagent.net/blog/eu-ai-act-requirements-for-ai-agents/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>

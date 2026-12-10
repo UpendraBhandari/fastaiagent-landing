@@ -103,7 +103,7 @@
       <guid isPermaLink="true">https://fastaiagent.net/blog/online-evaluation-policies/</guid>
       <pubDate>Mon, 21 Sep 2026 12:00:00 GMT</pubDate>
       <description>An offline eval tells you how your agent handles the cases you thought of. Online evaluation policies score what actually happened — sampled from live traffic, on a schedule, with the failures surfaced rather than averaged away.</description>
-      <category>Evaluation</category>
+      <category>Online Evaluation</category>
       <dc:creator>Upendra Bhandari</dc:creator>
     </item>
     <item>
@@ -274,7 +274,7 @@
       <guid isPermaLink="true">https://fastaiagent.net/blog/every-production-failure-becomes-a-test/</guid>
       <pubDate>Thu, 21 May 2026 12:00:00 GMT</pubDate>
       <description>Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.</description>
-      <category>Replay</category>
+      <category>Agent Replay</category>
       <dc:creator>Upendra Bhandari</dc:creator>
     </item>
     <item>

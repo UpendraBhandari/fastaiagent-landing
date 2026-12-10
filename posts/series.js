@@ -105,7 +105,7 @@ window.FA_RELATED = {
     {
       "slug": "online-evaluation-policies",
       "title": "Your Evals Test the Dataset. Production Tests the Agent.",
-      "tag": "Evaluation"
+      "tag": "Online Evaluation"
     },
     {
       "slug": "evaluation-part-2-after-it-ships",
@@ -190,7 +190,7 @@ window.FA_RELATED = {
     {
       "slug": "online-evaluation-policies",
       "title": "Your Evals Test the Dataset. Production Tests the Agent.",
-      "tag": "Evaluation"
+      "tag": "Online Evaluation"
     },
     {
       "slug": "ship-an-agent-without-evals",
@@ -212,7 +212,7 @@ window.FA_RELATED = {
     {
       "slug": "online-evaluation-policies",
       "title": "Your Evals Test the Dataset. Production Tests the Agent.",
-      "tag": "Evaluation"
+      "tag": "Online Evaluation"
     },
     {
       "slug": "how-many-answers-has-anyone-read",
@@ -285,7 +285,7 @@ window.FA_RELATED = {
     {
       "slug": "online-evaluation-policies",
       "title": "Your Evals Test the Dataset. Production Tests the Agent.",
-      "tag": "Evaluation"
+      "tag": "Online Evaluation"
     }
   ],
   "which-agents-would-fail-an-eu-ai-act-audit": [
@@ -428,7 +428,7 @@ window.FA_RELATED = {
     {
       "slug": "every-production-failure-becomes-a-test",
       "title": "Every Production Failure Should Become a Test. One Click.",
-      "tag": "Replay"
+      "tag": "Agent Replay"
     },
     {
       "slug": "five-real-cases-in-a-hundred-tests-out",
@@ -462,7 +462,7 @@ window.FA_RELATED = {
     {
       "slug": "online-evaluation-policies",
       "title": "Your Evals Test the Dataset. Production Tests the Agent.",
-      "tag": "Evaluation"
+      "tag": "Online Evaluation"
     },
     {
       "slug": "how-many-answers-has-anyone-read",
@@ -484,7 +484,7 @@ window.FA_RELATED = {
     {
       "slug": "online-evaluation-policies",
       "title": "Your Evals Test the Dataset. Production Tests the Agent.",
-      "tag": "Evaluation"
+      "tag": "Online Evaluation"
     },
     {
       "slug": "five-real-cases-in-a-hundred-tests-out",
@@ -511,36 +511,36 @@ window.FA_RELATED = {
   ],
   "agent-was-right-data-was-wrong": [
     {
+      "slug": "every-production-failure-becomes-a-test",
+      "title": "Every Production Failure Should Become a Test. One Click.",
+      "tag": "Agent Replay"
+    },
+    {
+      "slug": "prompt-changed-agent-broke-nobody-noticed",
+      "title": "The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.",
+      "tag": "Prompts"
+    },
+    {
       "slug": "calibrate-your-llm-judge",
       "title": "Every Eval Trusts an LLM Judge. Who Checks the Judge?",
       "tag": "AutoLLM · SDK"
-    },
-    {
-      "slug": "labels-know-the-better-prompt",
-      "title": "Your Labels Already Know the Better Prompt",
-      "tag": "AutoLLM · SDK"
-    },
-    {
-      "slug": "how-many-answers-has-anyone-read",
-      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
-      "tag": "Evaluation"
     }
   ],
   "see-everything-your-agent-does": [
+    {
+      "slug": "prompt-changed-agent-broke-nobody-noticed",
+      "title": "The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.",
+      "tag": "Prompts"
+    },
     {
       "slug": "traces-the-flight-recorder",
       "title": "Every Agent Run Has a Flight Recorder",
       "tag": "Observability"
     },
     {
-      "slug": "your-agent-shouldnt-decide-alone",
-      "title": "Your Agent Shouldn't Decide Alone. Here's How to Keep a Human in Command.",
-      "tag": "HITL"
-    },
-    {
-      "slug": "five-real-cases-in-a-hundred-tests-out",
-      "title": "Five real cases in. A hundred tests out.",
-      "tag": "Evaluation"
+      "slug": "every-production-failure-becomes-a-test",
+      "title": "Every Production Failure Should Become a Test. One Click.",
+      "tag": "Agent Replay"
     }
   ],
   "your-agent-needs-transactions": [
@@ -562,35 +562,35 @@ window.FA_RELATED = {
   ],
   "prompt-changed-agent-broke-nobody-noticed": [
     {
+      "slug": "see-everything-your-agent-does",
+      "title": "I See Everything My Agent Does. In My Own Environment. No Cloud Account.",
+      "tag": "Observability"
+    },
+    {
+      "slug": "agent-was-right-data-was-wrong",
+      "title": "The Agent Was Right. The Data Was Wrong.",
+      "tag": "Knowledge Base"
+    },
+    {
       "slug": "ship-an-agent-without-evals",
       "title": "You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?",
       "tag": "Evaluation"
-    },
-    {
-      "slug": "evaluation-part-1-before-it-ships",
-      "title": "A Prompt Change Is About to Ship. Should It?",
-      "tag": "Evaluation"
-    },
-    {
-      "slug": "labels-know-the-better-prompt",
-      "title": "Your Labels Already Know the Better Prompt",
-      "tag": "AutoLLM · SDK"
     }
   ],
   "every-production-failure-becomes-a-test": [
     {
+      "slug": "agent-was-right-data-was-wrong",
+      "title": "The Agent Was Right. The Data Was Wrong.",
+      "tag": "Knowledge Base"
+    },
+    {
+      "slug": "see-everything-your-agent-does",
+      "title": "I See Everything My Agent Does. In My Own Environment. No Cloud Account.",
+      "tag": "Observability"
+    },
+    {
       "slug": "evaluation-part-2-after-it-ships",
       "title": "Tests Passed. Production Is Different.",
-      "tag": "Evaluation"
-    },
-    {
-      "slug": "agent-framework-is-not-a-harness",
-      "title": "An Agent Framework Is Not an Agent Harness",
-      "tag": "Harness"
-    },
-    {
-      "slug": "strong-model-reads-balance-sheet-wrong",
-      "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
       "tag": "Evaluation"
     }
   ],
@@ -627,5 +627,15 @@ window.FA_TOPICS = {
     "slug": "compliance",
     "name": "AI agent compliance and the EU AI Act",
     "count": 5
+  },
+  "Agent Replay": {
+    "slug": "agent-replay",
+    "name": "Agent Replay",
+    "count": 4
+  },
+  "Online Evaluation": {
+    "slug": "online-evaluation",
+    "name": "Online evaluation for AI agents",
+    "count": 3
   }
 };

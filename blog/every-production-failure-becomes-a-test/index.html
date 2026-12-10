@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="every-production-failure-becomes-a-test"</script>
-<title>Turn AI Agent Production Failures into Regression Tests — FastAIAgent</title>
+<title>Agent Replay: Turn a Failing Trace into a Regression Test — FastAIAgent</title>
 <meta name="description" content="Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.">
 <link rel="canonical" href="https://fastaiagent.net/blog/every-production-failure-becomes-a-test/">
 <meta property="og:type" content="article">
@@ -18,13 +18,13 @@
 <meta property="og:site_name" content="FastAIAgent">
 <meta property="article:published_time" content="2026-05-21T12:00:00.000Z">
 <meta property="article:author" content="Upendra Bhandari">
-<meta property="article:tag" content="Replay">
+<meta property="article:tag" content="Agent Replay">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Every Production Failure Should Become a Test. One Click.">
 <meta name="twitter:description" content="Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/every-failure-a-test-cover.jpg">
 <meta property="og:image:alt" content="Every Production Failure Should Become a Test. One Click.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/every-production-failure-becomes-a-test/#article","mainEntityOfPage":"https://fastaiagent.net/blog/every-production-failure-becomes-a-test/","headline":"Every Production Failure Should Become a Test. One Click.","description":"Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.","image":["https://fastaiagent.net/posts/images/every-failure-a-test-cover.jpg"],"datePublished":"2026-05-21T12:00:00.000Z","dateModified":"2026-05-21T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Replay","wordCount":1664,"isPartOf":{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Every Production Failure Should Become a Test. One Click.","item":"https://fastaiagent.net/blog/every-production-failure-becomes-a-test/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/every-production-failure-becomes-a-test/#article","mainEntityOfPage":"https://fastaiagent.net/blog/every-production-failure-becomes-a-test/","headline":"Every Production Failure Should Become a Test. One Click.","description":"Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.","image":["https://fastaiagent.net/posts/images/every-failure-a-test-cover.jpg"],"datePublished":"2026-05-21T12:00:00.000Z","dateModified":"2026-05-21T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Agent Replay","wordCount":1664,"isPartOf":{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Every Production Failure Should Become a Test. One Click.","item":"https://fastaiagent.net/blog/every-production-failure-becomes-a-test/"}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -44,7 +44,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <article>
 <h1>Every Production Failure Should Become a Test. One Click.</h1>
 <p>Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.</p>
-<p>May 21, 2026 · Upendra Bhandari · Replay</p>
+<p>May 21, 2026 · Upendra Bhandari · <a href="/blog/topic/agent-replay/">Agent Replay</a></p>
 <img src="/posts/images/every-failure-a-test-cover.jpg" alt="Every Production Failure Should Become a Test. One Click.">
 <p>You fixed the bug. The agent was hallucinating refund policy details because the retrieval step returned the wrong document. You found it with Agent Replay, forked at the failing step, swapped the prompt, confirmed the fix, deployed. Done.</p>
 <p>Three weeks later, a junior engineer updates the system prompt. Reasonable change — better tone, clearer instructions. They test it on five examples. Looks good. They deploy.</p>
@@ -197,11 +197,11 @@ print(results.summary())
 <nav>
 <h2>Keep reading</h2>
 <ul>
+<li><a href="/blog/agent-was-right-data-was-wrong/">The Agent Was Right. The Data Was Wrong.</a></li>
+<li><a href="/blog/see-everything-your-agent-does/">I See Everything My Agent Does. In My Own Environment. No Cloud Account.</a></li>
 <li><a href="/blog/evaluation-part-2-after-it-ships/">Tests Passed. Production Is Different.</a></li>
-<li><a href="/blog/agent-framework-is-not-a-harness/">An Agent Framework Is Not an Agent Harness</a></li>
-<li><a href="/blog/strong-model-reads-balance-sheet-wrong/">Your Strong Model Still Reads a Balance Sheet Wrong</a></li>
 </ul>
-<p><a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/agent-replay/">Agent Replay</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -265,6 +265,13 @@ print(results.summary())
             <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
           </sc-for>
         </div>
+        <sc-if value="{{ hasTopics }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--ink-3)">More on
+            <sc-for list="{{ topics }}" as="t" hint-placeholder-count="2">
+              <a href="{{ t.href }}" style="padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)" style-hover="border-color:var(--accent);color:var(--accent)">{{ t.name }}</a>
+            </sc-for>
+          </div>
+        </sc-if>
       </nav>
     </sc-if>
     <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
@@ -305,8 +312,14 @@ class Component extends DCLogic {
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
     const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
     const topic = (window.FA_TOPICS || {})[meta.tag];
+    // Every topic page this post sits on: its tag, plus any listed in `topics:`.
+    const T = window.FA_TOPICS || {};
+    const topics = [meta.tag, ...(meta.topics || '').split(',')].map(x => (x || '').trim())
+      .filter((x, i, a) => x && T[x] && a.indexOf(x) === i)
+      .map(x => ({ name: T[x].name, href: '/blog/topic/' + T[x].slug + '/' }));
     return {
       meta, body, error: this.state.error, related, hasRelated: related.length > 0,
+      topics, hasTopics: topics.length > 0,
       hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
       inSeries: i >= 0, isVideo: meta.kind === 'video',

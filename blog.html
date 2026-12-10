@@ -29,7 +29,7 @@
 <div id="prerender">
 <h1>FastAIAgent Blog</h1>
 <p>Notes from the harness: replay, guardrails, evaluation, and what it takes to operate agents in production.</p>
-<p>Topics: <a href="/blog/topic/evaluation/">AI agent evaluation</a> · <a href="/blog/topic/guardrails/">AI agent guardrails</a> · <a href="/blog/topic/compliance/">AI agent compliance and the EU AI Act</a></p>
+<p>Topics: <a href="/blog/topic/evaluation/">AI agent evaluation</a> · <a href="/blog/topic/guardrails/">AI agent guardrails</a> · <a href="/blog/topic/compliance/">AI agent compliance and the EU AI Act</a> · <a href="/blog/topic/agent-replay/">Agent Replay</a> · <a href="/blog/topic/online-evaluation/">Online evaluation for AI agents</a></p>
 <ul>
 <li><a href="/blog/eu-ai-act-requirements-for-ai-agents/">What the EU AI Act Requires of Your AI Agents</a> — Dec 10, 2026 · Compliance<br>The Act never uses the word agent, and it applies to them anyway. Which of your agents are high-risk, what Articles 12, 14 and 26 ask for while the agent runs, and where the deadlines stand after the 2026 delay.</li>
 <li><a href="/blog/five-real-cases-in-a-hundred-tests-out/">Five real cases in. A hundred tests out.</a> — Nov 6, 2026 · Evaluation<br>Your best test data is already in production. Here is how FastAIAgent Enterprise turns a handful of real traces into a test set, in screenshots from a real run.</li>
@@ -41,7 +41,7 @@
 <li><a href="/blog/evaluation-part-1-before-it-ships/">A Prompt Change Is About to Ship. Should It?</a> — Oct 8, 2026 · Evaluation<br>Part 1 of a three-part series on evaluation. Most agent changes ship on a hand test and an LLM judge's approval. Here is why that misses the regressions that matter, and what a real release gate looks like.</li>
 <li><a href="/blog/guarded-at-the-edge/">Guarded at the Edge. Governed from the Plane.</a> — Sep 30, 2026 · Guardrails<br>Your agents run in your environment, so their guardrails have to run there too. Author a rule once on the plane, every connected agent enforces it at the edge — and every check it ran is on the record.</li>
 <li><a href="/blog/traces-the-flight-recorder/">Every Agent Run Has a Flight Recorder</a> — Sep 25, 2026 · Observability<br>Every run the SDK pushes lands on the plane as a trace — every model call, tool call, retrieval and guardrail verdict, in order, with what it cost. Including the runs that failed, and exactly why.</li>
-<li><a href="/blog/online-evaluation-policies/">Your Evals Test the Dataset. Production Tests the Agent.</a> — Sep 21, 2026 · Evaluation<br>An offline eval tells you how your agent handles the cases you thought of. Online evaluation policies score what actually happened — sampled from live traffic, on a schedule, with the failures surfaced rather than averaged away.</li>
+<li><a href="/blog/online-evaluation-policies/">Your Evals Test the Dataset. Production Tests the Agent.</a> — Sep 21, 2026 · Online Evaluation<br>An offline eval tells you how your agent handles the cases you thought of. Online evaluation policies score what actually happened — sampled from live traffic, on a schedule, with the failures surfaced rather than averaged away.</li>
 <li><a href="/blog/how-many-answers-has-anyone-read/">Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?</a> — Sep 16, 2026 · Evaluation<br>Most teams rely on an LLM judge to grade the rest, and nobody has checked whether the judge is right. When someone asks who reviewed this, a model's score is not an answer.</li>
 <li><a href="/blog/which-agents-would-fail-an-eu-ai-act-audit/">Which of Your AI Agents Would Fail an EU AI Act Audit Today?</a> — Sep 13, 2026 · Compliance<br>Most teams answer that with a document. This answers it with production evidence — two agents failing the audit, captured automatically, every record hash-chained for the auditor.</li>
 <li><a href="/blog/prove-the-control-was-operating/">Can You Prove That Control Actually Operated?</a> — Sep 6, 2026 · Compliance<br>The question for CISOs and Compliance Officers is no longer whether you have an AI policy. It is whether you can prove a control was operating when the agent made the decision — with a 60-second demo of evidence bound to live runtime.</li>
@@ -60,7 +60,7 @@
 <li><a href="/blog/see-everything-your-agent-does/">I See Everything My Agent Does. In My Own Environment. No Cloud Account.</a> — Jun 4, 2026 · Observability<br>Your choices used to be free but heavy, easy but hosted, or self-hosted for an enterprise fee. Nobody offered the fourth option — free, easy and local. One pip install, one command, one SQLite file, nothing leaving your machine.</li>
 <li><a href="/blog/your-agent-needs-transactions/">Your Agent Needs Transactions, Not Just Tools</a> — May 29, 2026 · Durability<br>Databases solved this 40 years ago. Every framework gives agents tools to act; none give them transactions to act safely. ACID — atomicity, consistency, isolation, durability — mapped onto action-taking agents.</li>
 <li><a href="/blog/prompt-changed-agent-broke-nobody-noticed/">The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.</a> — May 25, 2026 · Prompts<br>Code changes have PRs, reviews, CI and tests. Prompt changes have someone eyeballing three responses before they deploy. Here is the gate that catches a bad prompt before it ships.</li>
-<li><a href="/blog/every-production-failure-becomes-a-test/">Every Production Failure Should Become a Test. One Click.</a> — May 21, 2026 · Replay<br>Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.</li>
+<li><a href="/blog/every-production-failure-becomes-a-test/">Every Production Failure Should Become a Test. One Click.</a> — May 21, 2026 · Agent Replay<br>Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.</li>
 <li><a href="/blog/done-complaining-heres-what-im-shipping/">I'm Done Complaining. Here's What I'm Shipping</a> — May 10, 2026 · Announcement<br>Five articles on what's broken in agent infrastructure. This is the one where I stop complaining and ship: FastAIAgent, open source, Apache 2.0, runs locally.</li>
 </ul>
 </div>
@@ -126,7 +126,8 @@ class Component extends DCLogic {
     const chip = (label, href, on) => ({ label, href, border: on ? 'var(--accent)' : 'var(--line-2)', color: on ? 'var(--accent)' : 'var(--ink-2)' });
     const topics = Object.keys(T).length ? [chip('All posts', '/blog.html', !topic),
       ...Object.entries(T).map(([tag, t]) => chip(tag + ' · ' + t.count, '/blog/topic/' + t.slug + '/', tag === topic))] : [];
-    const posts = this.state.posts.filter(m => !topic || m.tag === topic).map(m => {
+    const inTopic = m => m.tag === topic || (m.topics || '').split(',').some(x => x.trim() === topic);
+    const posts = this.state.posts.filter(m => !topic || inTopic(m)).map(m => {
       const list = (m.series && S[m.series]) || [];
       return { ...m, href: '/blog/' + m.slug + '/', hasCover: !!m.cover,
                inSeries: list.length > 0, seriesTotal: (list[0] && list[0].of) || list.length,

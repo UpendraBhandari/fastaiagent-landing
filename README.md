@@ -16,7 +16,7 @@ Upload the contents of this folder to the root of the GitHub Pages branch.
 - blog.html — hand-written, except the post list between the posts:start / posts:end markers, which the build rewrites
 - 404.html — served by GitHub Pages for any missing URL
 - tools/prerender-pages.js — after editing a main page (or nav/footer), rewrites the plain-HTML copy crawlers read; needs Chrome
-- blog/topic/ — generated topic pages (Evaluation, Guardrails, Compliance); topics are declared in tools/build-blog-meta.js
+- blog/topic/ — generated topic pages (Evaluation, Guardrails, Compliance, Agent Replay, Online Evaluation); topics are declared in tools/build-blog-meta.js
 - .nojekyll — tells GitHub Pages not to run Jekyll
 
 ## Writing a blog post
@@ -36,6 +36,7 @@ Upload the contents of this folder to the root of the GitHub Pages branch.
    hero: false                            (optional; cover used for card + preview only, not on the page)
    seo_title: Human-in-the-loop for AI agents  (optional; the <title> in search results, when the headline is a hook)
    updated: Nov 2, 2026                   (optional; when a published post is revised)
+   topics: Agent Replay, Evaluation       (optional; extra topic pages to appear on, besides the tag's own)
    ---
 
    Markdown body. Headings (##), **bold**, *italic*, [links](https://…),

@@ -3,6 +3,7 @@ title: Tests Passed. Production Is Different.
 seo_title: Evaluating AI Agents in Production, After Release
 date: Oct 9, 2026
 tag: Evaluation
+topics: Online Evaluation
 kind: video
 minutes: 3
 summary: Part 2 of the Evaluation Series. Once a change ships, your test suite goes blind and the judge reports that all is well. Here is how a failure in production gets found, settled by a person, and turned into a test so it never ships twice.

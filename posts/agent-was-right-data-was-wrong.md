@@ -3,6 +3,7 @@ title: The Agent Was Right. The Data Was Wrong.
 seo_title: Debugging RAG Retrieval: Right Reasoning, Wrong Document
 date: Jun 11, 2026
 tag: Knowledge Base
+topics: Agent Replay
 minutes: 7
 summary: Perfect reasoning over the wrong document is the most dangerous kind of agent bug — no hallucination, no error, green across every dashboard. To find it you have to look at what the agent actually retrieved.
 author: Upendra Bhandari

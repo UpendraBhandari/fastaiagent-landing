@@ -76,12 +76,27 @@ const TOPICS = {
     intro: 'Guardrails that stop an agent\'s action instead of logging it afterwards: checks on input, tool calls and output, authored once on the control plane and enforced where the agent runs.' },
   Compliance: { slug: 'compliance', name: 'AI agent compliance and the EU AI Act',
     intro: 'What it takes to show an auditor that an AI control actually operated: EU AI Act obligations tied to the agents in production, and evidence produced by the system rather than attested in a meeting.' },
+  'Agent Replay': { slug: 'agent-replay', name: 'Agent Replay',
+    title: 'Agent Replay: Fork, Fix and Rerun a Failing AI Agent Trace',
+    intro: 'Agent Replay loads the recorded trace of an AI agent run, forks it at the failing step, changes one thing — the prompt, the retriever — and reruns it. These posts use it to find a bug, compare prompt versions, and turn the failure into a regression test.' },
+  'Online Evaluation': { slug: 'online-evaluation', name: 'Online evaluation for AI agents',
+    intro: 'Online evaluation scores what an AI agent actually did in production: policies sample live traffic and run scorers on a schedule, a person reviews the answers a judge cannot settle, and each failure found becomes a test.' },
 };
+// A post has one `tag:` — the label on its card — and may list more topics in
+// `topics:` (comma-separated), so a post about replaying a prompt regression
+// can sit under Prompts and still appear on the Agent Replay page.
+posts.forEach(p => {
+  p.topics = [p.meta.tag, ...(p.meta.topics || '').split(',')].map(x => (x || '').trim()).filter(Boolean);
+  (p.meta.topics || '').split(',').map(x => x.trim()).filter(Boolean).forEach(x => {
+    if (!TOPICS[x]) throw new Error(`post lists an unknown topic "${x}" (${p.slug}); known: ${Object.keys(TOPICS).join(', ')}`);
+  });
+});
 const topics = Object.entries(TOPICS)
-  .map(([tag, t]) => ({ tag, ...t, posts: posts.filter(p => p.meta.tag === tag),
+  .map(([tag, t]) => ({ tag, ...t, posts: posts.filter(p => p.topics.includes(tag)),
                         href: `/blog/topic/${t.slug}/`, url: `${SITE}/blog/topic/${t.slug}/` }))
   .filter(t => t.posts.length >= 3);
 const topicOf = p => topics.find(t => t.tag === p.meta.tag);
+const topicsOf = p => topics.filter(t => p.topics.includes(t.tag));
 
 // --- related posts --------------------------------------------------------
 // Half the posts linked to no other post, so a reader (and a crawler) arriving
@@ -92,13 +107,12 @@ const STOP = new Set(('about after again agent agents their there these those wh
   'every still never being before because without actually really other first today thing things').split(' '));
 const vocab = p => new Set((p.meta.title + ' ' + (p.meta.summary || '')).toLowerCase()
   .split(/[^a-z0-9]+/).filter(w => w.length >= 5 && !STOP.has(w)));
-const topic = p => (p.meta.tag || '').toLowerCase();
 posts.forEach(p => { p.vocab = vocab(p); });
 posts.forEach((p, idx) => {
   const neighbour = q => p.meta.series && q.meta.series === p.meta.series &&
     Math.abs(Number(q.meta.part) - Number(p.meta.part)) === 1;
   p.related = posts
-    .map((q, j) => ({ q, j, score: (topic(q) && topic(q) === topic(p) ? 10 : 0) +
+    .map((q, j) => ({ q, j, score: (q.topics.some(x => p.topics.includes(x)) ? 10 : 0) +
       [...q.vocab].filter(w => p.vocab.has(w)).length }))
     .filter(x => x.q !== p && !neighbour(x.q))
     .sort((a, b) => b.score - a.score || a.j - b.j)   // manifest order is newest-first
@@ -212,7 +226,7 @@ ${renderMarkdown(body)}
 <ul>
 ${p.related.map(r => `<li><a href="/blog/${r.slug}/">${esc2(r.title)}</a></li>`).join('\n')}
 </ul>
-<p><a href="/blog.html">All posts</a></p>
+<p>${topicsOf(p).map(t => `More on <a href="${t.href}">${esc2(t.name)}</a>`).concat('<a href="/blog.html">All posts</a>').join(' · ')}</p>
 </nav>
 </div>`;
 
@@ -314,7 +328,7 @@ const HEAD = /<title>[\s\S]*?(?=<style>\.js #prerender)/;
 [H1, LEDE].forEach(x => { if (index.split(x).length !== 2) throw new Error('blog.html no longer contains exactly one: ' + x); });
 if (!HEAD.test(index)) throw new Error('blog.html head block not found (title … prerender style)');
 topics.forEach(t => {
-  const title = `${t.name.charAt(0).toUpperCase() + t.name.slice(1)} — FastAIAgent Blog`;
+  const title = `${t.title || t.name.charAt(0).toUpperCase() + t.name.slice(1)} — FastAIAgent Blog`;
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
     { '@type': 'CollectionPage', name: title, url: t.url, description: t.intro,
       isPartOf: { '@type': 'Blog', name: TITLE, url: SITE + '/blog.html' },

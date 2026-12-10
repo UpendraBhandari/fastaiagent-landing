@@ -205,8 +205,10 @@ and no share card. Adding a page means writing that block by hand; copy it from
 - **Topic pages** (`/blog/topic/<slug>/`) are generated for the tags listed in
   `TOPICS` at the top of the build script, once a tag has three posts. They are
   `blog.html` with a different head and `window.FA_TOPIC` set. A post joins one
-  by using that exact `tag:`; a new topic needs an entry in `TOPICS` (slug,
-  the phrase people search for, a two-line intro).
+  by using that exact `tag:`, and can join more with `topics: Agent Replay,
+  Evaluation` — `tag` is the one label on its card, `topics` is membership. The
+  build rejects a topic name it does not know. A new topic needs an entry in
+  `TOPICS` (slug, the phrase people search for, a two-line intro).
 - **Main pages carry a crawler copy.** Half of what index, pricing, enterprise,
   docs and about show lives in their scripts as data, so a crawler that does
   not run scripts (most AI crawlers) saw `{{ placeholders }}`. After editing

@@ -36,7 +36,7 @@
 <li><a href="/blog/five-real-cases-in-a-hundred-tests-out/">Five real cases in. A hundred tests out.</a> — Nov 6, 2026 · Evaluation<br>Your best test data is already in production. Here is how FastAIAgent Enterprise turns a handful of real traces into a test set, in screenshots from a real run.</li>
 <li><a href="/blog/evaluation-part-2-after-it-ships/">Tests Passed. Production Is Different.</a> — Oct 9, 2026 · Evaluation<br>Part 2 of the Evaluation Series. Once a change ships, your test suite goes blind and the judge reports that all is well. Here is how a failure in production gets found, settled by a person, and turned into a test so it never ships twice.</li>
 <li><a href="/blog/evaluation-part-1-before-it-ships/">A Prompt Change Is About to Ship. Should It?</a> — Oct 8, 2026 · Evaluation<br>Part 1 of a three-part series on evaluation. Most agent changes ship on a hand test and an LLM judge's approval. Here is why that misses the regressions that matter, and what a real release gate looks like.</li>
-<li><a href="/blog/online-evaluation-policies/">Your Evals Test the Dataset. Production Tests the Agent.</a> — Sep 21, 2026 · Evaluation<br>An offline eval tells you how your agent handles the cases you thought of. Online evaluation policies score what actually happened — sampled from live traffic, on a schedule, with the failures surfaced rather than averaged away.</li>
+<li><a href="/blog/online-evaluation-policies/">Your Evals Test the Dataset. Production Tests the Agent.</a> — Sep 21, 2026 · Online Evaluation<br>An offline eval tells you how your agent handles the cases you thought of. Online evaluation policies score what actually happened — sampled from live traffic, on a schedule, with the failures surfaced rather than averaged away.</li>
 <li><a href="/blog/how-many-answers-has-anyone-read/">Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?</a> — Sep 16, 2026 · Evaluation<br>Most teams rely on an LLM judge to grade the rest, and nobody has checked whether the judge is right. When someone asks who reviewed this, a model's score is not an answer.</li>
 <li><a href="/blog/strong-model-reads-balance-sheet-wrong/">Your Strong Model Still Reads a Balance Sheet Wrong</a> — Jul 10, 2026 · Evaluation<br>A capable model still misreads a financial table. The fix is not a bigger model — it is an eval that finds the failure and a prompt change you can prove worked.</li>
 <li><a href="/blog/ship-an-agent-without-evals/">You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?</a> — Jun 24, 2026 · Evaluation<br>Nobody ships a payment service on three manual clicks, yet that is exactly how most agents reach production. Datasets, scorers and a gate that actually blocks.</li>
@@ -104,7 +104,8 @@ class Component extends DCLogic {
     const chip = (label, href, on) => ({ label, href, border: on ? 'var(--accent)' : 'var(--line-2)', color: on ? 'var(--accent)' : 'var(--ink-2)' });
     const topics = Object.keys(T).length ? [chip('All posts', '/blog.html', !topic),
       ...Object.entries(T).map(([tag, t]) => chip(tag + ' · ' + t.count, '/blog/topic/' + t.slug + '/', tag === topic))] : [];
-    const posts = this.state.posts.filter(m => !topic || m.tag === topic).map(m => {
+    const inTopic = m => m.tag === topic || (m.topics || '').split(',').some(x => x.trim() === topic);
+    const posts = this.state.posts.filter(m => !topic || inTopic(m)).map(m => {
       const list = (m.series && S[m.series]) || [];
       return { ...m, href: '/blog/' + m.slug + '/', hasCover: !!m.cover,
                inSeries: list.length > 0, seriesTotal: (list[0] && list[0].of) || list.length,

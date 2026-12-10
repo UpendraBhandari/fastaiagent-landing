@@ -1,8 +1,8 @@
 ---
 title: Every Production Failure Should Become a Test. One Click.
-seo_title: Turn AI Agent Production Failures into Regression Tests
+seo_title: Agent Replay: Turn a Failing Trace into a Regression Test
 date: May 21, 2026
-tag: Replay
+tag: Agent Replay
 minutes: 8
 summary: Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.
 author: Upendra Bhandari

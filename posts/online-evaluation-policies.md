@@ -2,7 +2,8 @@
 title: Your Evals Test the Dataset. Production Tests the Agent.
 seo_title: Online Evaluation for AI Agents: Scoring Live Traffic
 date: Sep 21, 2026
-tag: Evaluation
+tag: Online Evaluation
+topics: Evaluation
 kind: video
 minutes: 3
 summary: An offline eval tells you how your agent handles the cases you thought of. Online evaluation policies score what actually happened — sampled from live traffic, on a schedule, with the failures surfaced rather than averaged away.

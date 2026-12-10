@@ -3,6 +3,7 @@ title: I See Everything My Agent Does. In My Own Environment. No Cloud Account.
 seo_title: Local AI Agent Observability: Free, No Cloud Account
 date: Jun 4, 2026
 tag: Observability
+topics: Agent Replay
 minutes: 9
 summary: Your choices used to be free but heavy, easy but hosted, or self-hosted for an enterprise fee. Nobody offered the fourth option — free, easy and local. One pip install, one command, one SQLite file, nothing leaving your machine.
 author: Upendra Bhandari

@@ -101,7 +101,8 @@ class Component extends DCLogic {
     const chip = (label, href, on) => ({ label, href, border: on ? 'var(--accent)' : 'var(--line-2)', color: on ? 'var(--accent)' : 'var(--ink-2)' });
     const topics = Object.keys(T).length ? [chip('All posts', '/blog.html', !topic),
       ...Object.entries(T).map(([tag, t]) => chip(tag + ' · ' + t.count, '/blog/topic/' + t.slug + '/', tag === topic))] : [];
-    const posts = this.state.posts.filter(m => !topic || m.tag === topic).map(m => {
+    const inTopic = m => m.tag === topic || (m.topics || '').split(',').some(x => x.trim() === topic);
+    const posts = this.state.posts.filter(m => !topic || inTopic(m)).map(m => {
       const list = (m.series && S[m.series]) || [];
       return { ...m, href: '/blog/' + m.slug + '/', hasCover: !!m.cover,
                inSeries: list.length > 0, seriesTotal: (list[0] && list[0].of) || list.length,
