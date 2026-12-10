@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — FastAIAgent</title>
+<meta name="robots" content="noindex">
+<script src="/support.js"></script>
+<script src="/analytics.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="icon" href="/assets/logo-dark.svg">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('fa-theme')||'dark')}catch(e){}</script>
+  <link rel="stylesheet" href="/theme.css">
+</helmet>
+<dc-import name="nav" active="" hint-size="100%,64px"></dc-import>
+
+<section data-screen-label="Not found" style="padding:clamp(72px,12vw,160px) clamp(20px,4vw,56px)">
+  <div style="max-width:760px;margin:0 auto;animation:rise .7s ease both">
+    <div style="font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">404</div>
+    <h1 style="font-family:var(--display);font-size:clamp(42px,6vw,80px);font-weight:700;letter-spacing:-.04em;line-height:.96;margin:18px 0 0;text-wrap:balance">This page isn't here.</h1>
+    <p style="font-size:17px;line-height:1.6;color:var(--ink-2);max-width:54ch;margin:22px 0 0">The address may have changed, or the link was mistyped. These will get you back on track.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
+      <a href="/" style="display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px" style-hover="filter:brightness(1.08)">Home →</a>
+      <a href="/blog.html" style="display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:8px;border:1px solid var(--line-2);color:var(--ink);font-weight:600;font-size:15px" style-hover="border-color:var(--accent)">Blog</a>
+      <a href="https://docs.fastaiagent.net" style="display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:8px;border:1px solid var(--line-2);color:var(--ink);font-weight:600;font-size:15px" style-hover="border-color:var(--accent)">Documentation</a>
+    </div>
+  </div>
+</section>
+
+<dc-import name="footer" hint-size="100%,320px"></dc-import>
+</x-dc>
+</body>
+</html>

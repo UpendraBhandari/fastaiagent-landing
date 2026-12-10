@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <base href="/">
@@ -21,11 +21,21 @@
 <meta name="twitter:title" content="You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?">
 <meta name="twitter:description" content="Nobody ships a payment service on three manual clicks, yet that is exactly how most agents reach production. Datasets, scorers and a gate that actually blocks.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/evals-cover.jpg">
+<meta property="og:image:alt" content="You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/ship-an-agent-without-evals/#article","mainEntityOfPage":"https://fastaiagent.net/blog/ship-an-agent-without-evals/","headline":"You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?","description":"Nobody ships a payment service on three manual clicks, yet that is exactly how most agents reach production. Datasets, scorers and a gate that actually blocks.","image":["https://fastaiagent.net/posts/images/evals-cover.jpg"],"datePublished":"2026-06-24T12:00:00.000Z","dateModified":"2026-06-24T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Evaluation","wordCount":1283,"isPartOf":{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?","item":"https://fastaiagent.net/blog/ship-an-agent-without-evals/"}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
 <script>window.FA_DEFER_PAGEVIEW=1</script>
 <script src="/analytics.js"></script>
+<script>
+// post.html?slug=x is the pre-/blog/ address. It still resolves, but it served
+// the same article at a second URL with no metadata — a duplicate for a search
+// engine to choose between. Send it to the real page. Generated pages declare
+// FA_POST_SLUG and never take this branch.
+(function(){if(window.FA_POST_SLUG)return;var s=new URLSearchParams(location.search).get('slug');
+if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
+</script>
 </head>
 <body>
 <div id="prerender">
@@ -33,7 +43,7 @@
 <h1>You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?</h1>
 <p>Nobody ships a payment service on three manual clicks, yet that is exactly how most agents reach production. Datasets, scorers and a gate that actually blocks.</p>
 <p>Jun 24, 2026 · Upendra Bhandari · Evaluation</p>
-<img src="/posts/images/evals-cover.jpg" alt="">
+<img src="/posts/images/evals-cover.jpg" alt="You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?">
 <p>Picture the last change you made that actually mattered — a payment path, an auth check, a schema migration. You didn't eyeball it and push. You wrote a test, watched CI go green, and merged with a clear conscience. That green check is what lets you change a system you don't fully hold in your head and still sleep at night.</p>
 <p>Now picture how you shipped your last agent change. You tweaked the prompt, ran it three or four times, the answers looked fine, and you pushed. No test. No gate. No green check. Just vibes.</p>
 <p>Same engineer. Two completely different standards. Why?</p>
@@ -110,6 +120,15 @@ def test_refund_policy(evaluate_one):
 <ul><li>Core scorers - exact/contains/json/latency/cost =&gt; <a href="https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/75_core_scorers.py" target="_blank" rel="noopener">75_core_scorers.py</a></li><li>Multiple scorers, end to end =&gt; <a href="https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/07_eval_pipeline.py" target="_blank" rel="noopener">07_eval_pipeline.py</a></li><li>Similarity &amp; NLP - semantic, BLEU, ROUGE, Levenshtein =&gt; <a href="https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/26_similarity_eval.py" target="_blank" rel="noopener">26_similarity_eval.py</a></li><li>LLM-as-judge + rubric (G-Eval) =&gt; <a href="https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/81_g_eval.py" target="_blank" rel="noopener">81_g_eval.py</a></li><li>RAG - faithfulness, relevancy, context precision/recall =&gt; <a href="https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/24_rag_eval.py" target="_blank" rel="noopener">24_rag_eval.py</a></li><li>Safety - PII, injection, toxicity, bias, moderation =&gt; <a href="https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/25_safety_eval.py" target="_blank" rel="noopener">25_safety_eval.py</a></li><li>Trajectory - tool path, order, arguments <a href="https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/76_trajectory_eval.py" target="_blank" rel="noopener">76_trajectory_eval.py</a></li><li>Multi-turn / session quality =&gt; <a href="https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/77_session_eval.py" target="_blank" rel="noopener">77_session_eval.py</a></li><li>Multimodal (vision) =&gt; <a href="https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/78_multimodal_eval.py" target="_blank" rel="noopener">78_multimodal_eval.py</a></li><li>pytest integration =&gt;  <a href="https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/61_eval_pytest.py" target="_blank" rel="noopener">61_eval_pytest.py</a></li><li>Compare before / after =&gt;  <a href="https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/40_evals_compare.py" target="_blank" rel="noopener">40_evals_compare.py</a></li><li>Curate a dataset from traces =&gt;  <a href="https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/80_curate_from_traces.py" target="_blank" rel="noopener">80_curate_from_traces.py</a></li><li>Failure → regression test =&gt; <a href="https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/62_replay_to_regression.py" target="_blank" rel="noopener">62_replay_to_regression.py</a></li></ul>
 <p>FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. pip install fastaiagent → <a href="https://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">github.com/fastaifoundry/fastaiagent-sdk</a></p>
 </article>
+<nav>
+<h2>Keep reading</h2>
+<ul>
+<li><a href="/blog/evaluation-part-2-after-it-ships/">Tests Passed. Production Is Different.</a></li>
+<li><a href="/blog/online-evaluation-policies/">Your Evals Test the Dataset. Production Tests the Agent.</a></li>
+<li><a href="/blog/five-real-cases-in-a-hundred-tests-out/">Five real cases in. A hundred tests out.</a></li>
+</ul>
+<p><a href="/blog.html">All posts</a></p>
+</nav>
 </div>
 <x-dc>
 <helmet>
@@ -164,6 +183,16 @@ def test_refund_policy(evaluate_one):
         </sc-if>
       </nav>
     </sc-if>
+    <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Keep reading" style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+        <h2 style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
+          </sc-for>
+        </div>
+      </nav>
+    </sc-if>
     <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
       <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
       <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
@@ -200,8 +229,9 @@ class Component extends DCLogic {
     const i = list.findIndex(p => p.slug === meta.slug);
     const prev = i > 0 ? list[i - 1] : null;
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+    const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
     return {
-      meta, body, error: this.state.error,
+      meta, body, error: this.state.error, related, hasRelated: related.length > 0,
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
       inSeries: i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,

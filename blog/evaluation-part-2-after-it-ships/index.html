@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <base href="/">
@@ -21,11 +21,21 @@
 <meta name="twitter:title" content="Tests Passed. Production Is Different.">
 <meta name="twitter:description" content="Part 2 of the Evaluation Series. Once a change ships, your test suite goes blind and the judge reports that all is well. Here is how a failure in production gets found, settled by a person, and turned into a test so it never ships twice.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/evaluation-part2-cover.jpg">
+<meta property="og:image:alt" content="Tests Passed. Production Is Different.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/evaluation-part-2-after-it-ships/#article","mainEntityOfPage":"https://fastaiagent.net/blog/evaluation-part-2-after-it-ships/","headline":"Tests Passed. Production Is Different.","description":"Part 2 of the Evaluation Series. Once a change ships, your test suite goes blind and the judge reports that all is well. Here is how a failure in production gets found, settled by a person, and turned into a test so it never ships twice.","image":["https://fastaiagent.net/posts/images/evaluation-part2-cover.jpg"],"datePublished":"2026-10-09T12:00:00.000Z","dateModified":"2026-10-09T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Evaluation","wordCount":299,"isPartOf":{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Tests Passed. Production Is Different.","item":"https://fastaiagent.net/blog/evaluation-part-2-after-it-ships/"}]},{"@type":"VideoObject","name":"Evaluation after a change ships","description":"Online policies sample the shipped agent's real traffic and score it every two minutes. By the judge, production looks fine.","thumbnailUrl":["https://fastaiagent.net/posts/videos/evaluation-part2-after-it-ships.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/evaluation-part2-after-it-ships.mp4","uploadDate":"2026-10-09T12:00:00.000Z"}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
 <script>window.FA_DEFER_PAGEVIEW=1</script>
 <script src="/analytics.js"></script>
+<script>
+// post.html?slug=x is the pre-/blog/ address. It still resolves, but it served
+// the same article at a second URL with no metadata — a duplicate for a search
+// engine to choose between. Send it to the real page. Generated pages declare
+// FA_POST_SLUG and never take this branch.
+(function(){if(window.FA_POST_SLUG)return;var s=new URLSearchParams(location.search).get('slug');
+if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
+</script>
 </head>
 <body>
 <div id="prerender">
@@ -33,7 +43,7 @@
 <h1>Tests Passed. Production Is Different.</h1>
 <p>Part 2 of the Evaluation Series. Once a change ships, your test suite goes blind and the judge reports that all is well. Here is how a failure in production gets found, settled by a person, and turned into a test so it never ships twice.</p>
 <p>Oct 9, 2026 · Upendra Bhandari · Evaluation</p>
-<img src="/posts/images/evaluation-part2-cover.jpg" alt="">
+<img src="/posts/images/evaluation-part2-cover.jpg" alt="Tests Passed. Production Is Different.">
 <p><a href="/blog/evaluation-part-1-before-it-ships/">Part 1</a> ended with a gate holding a bad change back. But changes get through gates — a hotfix, an override, a case nobody wrote down. The question is what happens next.</p>
 <h3>The problem: the suite stops at the release</h3>
 <p>A test suite only knows the cases it was given. The moment a change ships, it is answering questions the suite has never seen, and the suite cannot tell you how that is going.</p>
@@ -47,6 +57,15 @@
 <p>Find it in production. Prove it in the suite. Never ship it twice.</p>
 <p><strong>Part 3</strong> opens up the instruments themselves — including scorers that grade the route an agent took, not just the answer.</p>
 </article>
+<nav>
+<h2>Keep reading</h2>
+<ul>
+<li><a href="/blog/online-evaluation-policies/">Your Evals Test the Dataset. Production Tests the Agent.</a></li>
+<li><a href="/blog/ship-an-agent-without-evals/">You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?</a></li>
+<li><a href="/blog/five-real-cases-in-a-hundred-tests-out/">Five real cases in. A hundred tests out.</a></li>
+</ul>
+<p><a href="/blog.html">All posts</a></p>
+</nav>
 </div>
 <x-dc>
 <helmet>
@@ -101,6 +120,16 @@
         </sc-if>
       </nav>
     </sc-if>
+    <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Keep reading" style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+        <h2 style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
+          </sc-for>
+        </div>
+      </nav>
+    </sc-if>
     <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
       <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
       <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
@@ -137,8 +166,9 @@ class Component extends DCLogic {
     const i = list.findIndex(p => p.slug === meta.slug);
     const prev = i > 0 ? list[i - 1] : null;
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+    const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
     return {
-      meta, body, error: this.state.error,
+      meta, body, error: this.state.error, related, hasRelated: related.length > 0,
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
       inSeries: i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,

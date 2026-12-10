@@ -1,11 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 <script>window.FA_DEFER_PAGEVIEW=1</script>
 <script src="./analytics.js"></script>
+<script>
+// post.html?slug=x is the pre-/blog/ address. It still resolves, but it served
+// the same article at a second URL with no metadata — a duplicate for a search
+// engine to choose between. Send it to the real page. Generated pages declare
+// FA_POST_SLUG and never take this branch.
+(function(){if(window.FA_POST_SLUG)return;var s=new URLSearchParams(location.search).get('slug');
+if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
+</script>
 </head>
 <body>
 <x-dc>
@@ -61,6 +69,16 @@
         </sc-if>
       </nav>
     </sc-if>
+    <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Keep reading" style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+        <h2 style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
+          </sc-for>
+        </div>
+      </nav>
+    </sc-if>
     <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
       <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
       <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
@@ -97,8 +115,9 @@ class Component extends DCLogic {
     const i = list.findIndex(p => p.slug === meta.slug);
     const prev = i > 0 ? list[i - 1] : null;
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+    const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
     return {
-      meta, body, error: this.state.error,
+      meta, body, error: this.state.error, related, hasRelated: related.length > 0,
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
       inSeries: i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,

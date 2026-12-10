@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <base href="/">
@@ -21,11 +21,21 @@
 <meta name="twitter:title" content="Your Evals Test the Dataset. Production Tests the Agent.">
 <meta name="twitter:description" content="An offline eval tells you how your agent handles the cases you thought of. Online evaluation policies score what actually happened — sampled from live traffic, on a schedule, with the failures surfaced rather than averaged away.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/online-eval-cover.jpg">
+<meta property="og:image:alt" content="Your Evals Test the Dataset. Production Tests the Agent.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/online-evaluation-policies/#article","mainEntityOfPage":"https://fastaiagent.net/blog/online-evaluation-policies/","headline":"Your Evals Test the Dataset. Production Tests the Agent.","description":"An offline eval tells you how your agent handles the cases you thought of. Online evaluation policies score what actually happened — sampled from live traffic, on a schedule, with the failures surfaced rather than averaged away.","image":["https://fastaiagent.net/posts/images/online-eval-cover.jpg"],"datePublished":"2026-09-21T12:00:00.000Z","dateModified":"2026-09-21T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Evaluation","wordCount":299,"isPartOf":{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Your Evals Test the Dataset. Production Tests the Agent.","item":"https://fastaiagent.net/blog/online-evaluation-policies/"}]},{"@type":"VideoObject","name":"Online evaluation policies auto-scoring production traffic with sampling rules","description":"Create a policy — a name, the agents to watch, the scorers to run, a sampling rate — and it is live on save. Every two minutes the agent's new completed traces are sampled at that rate and each judge runs.","thumbnailUrl":["https://fastaiagent.net/posts/videos/online-evaluation-policies.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/online-evaluation-policies.mp4","uploadDate":"2026-09-21T12:00:00.000Z"}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
 <script>window.FA_DEFER_PAGEVIEW=1</script>
 <script src="/analytics.js"></script>
+<script>
+// post.html?slug=x is the pre-/blog/ address. It still resolves, but it served
+// the same article at a second URL with no metadata — a duplicate for a search
+// engine to choose between. Send it to the real page. Generated pages declare
+// FA_POST_SLUG and never take this branch.
+(function(){if(window.FA_POST_SLUG)return;var s=new URLSearchParams(location.search).get('slug');
+if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
+</script>
 </head>
 <body>
 <div id="prerender">
@@ -33,7 +43,7 @@
 <h1>Your Evals Test the Dataset. Production Tests the Agent.</h1>
 <p>An offline eval tells you how your agent handles the cases you thought of. Online evaluation policies score what actually happened — sampled from live traffic, on a schedule, with the failures surfaced rather than averaged away.</p>
 <p>Sep 21, 2026 · Upendra Bhandari · Evaluation</p>
-<img src="/posts/images/online-eval-cover.jpg" alt="">
+<img src="/posts/images/online-eval-cover.jpg" alt="Your Evals Test the Dataset. Production Tests the Agent.">
 <p>An offline eval suite tells you how your agent handles the cases you thought of. It says nothing about the customer who phrased the question a way nobody anticipated, at 2am, three weeks after you last ran the suite.</p>
 <p>Online evaluation policies close that gap. You pick the agents to watch, the scorers to run and a sampling rate, and from the moment you save, production traffic gets scored continuously.</p>
 <h3>Auto-scoring live traffic</h3>
@@ -44,6 +54,15 @@
 <p><strong>A policy that sampled nothing gets flagged.</strong> A monitor watching no traffic looks exactly like a monitor seeing no problems. The one that has matched nothing for seven days is called out, so a broken agent filter cannot pass as a clean bill of health.</p>
 <p>Offline evals gate the change. Online policies watch what the change actually did.</p>
 </article>
+<nav>
+<h2>Keep reading</h2>
+<ul>
+<li><a href="/blog/five-real-cases-in-a-hundred-tests-out/">Five real cases in. A hundred tests out.</a></li>
+<li><a href="/blog/evaluation-part-2-after-it-ships/">Tests Passed. Production Is Different.</a></li>
+<li><a href="/blog/ship-an-agent-without-evals/">You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?</a></li>
+</ul>
+<p><a href="/blog.html">All posts</a></p>
+</nav>
 </div>
 <x-dc>
 <helmet>
@@ -98,6 +117,16 @@
         </sc-if>
       </nav>
     </sc-if>
+    <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Keep reading" style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+        <h2 style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
+          </sc-for>
+        </div>
+      </nav>
+    </sc-if>
     <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
       <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
       <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
@@ -134,8 +163,9 @@ class Component extends DCLogic {
     const i = list.findIndex(p => p.slug === meta.slug);
     const prev = i > 0 ? list[i - 1] : null;
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+    const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
     return {
-      meta, body, error: this.state.error,
+      meta, body, error: this.state.error, related, hasRelated: related.length > 0,
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
       inSeries: i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,

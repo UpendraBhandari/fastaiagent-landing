@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <base href="/">
@@ -21,11 +21,21 @@
 <meta name="twitter:title" content="I'm Done Complaining. Here's What I'm Shipping">
 <meta name="twitter:description" content="Five articles on what's broken in agent infrastructure. This is the one where I stop complaining and ship: FastAIAgent, open source, Apache 2.0, runs locally.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/fastaiagent-launch-cover.jpg">
+<meta property="og:image:alt" content="I'm Done Complaining. Here's What I'm Shipping">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/done-complaining-heres-what-im-shipping/#article","mainEntityOfPage":"https://fastaiagent.net/blog/done-complaining-heres-what-im-shipping/","headline":"I'm Done Complaining. Here's What I'm Shipping","description":"Five articles on what's broken in agent infrastructure. This is the one where I stop complaining and ship: FastAIAgent, open source, Apache 2.0, runs locally.","image":["https://fastaiagent.net/posts/images/fastaiagent-launch-cover.jpg"],"datePublished":"2026-05-10T12:00:00.000Z","dateModified":"2026-05-10T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Announcement","wordCount":1278,"isPartOf":{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"I'm Done Complaining. Here's What I'm Shipping","item":"https://fastaiagent.net/blog/done-complaining-heres-what-im-shipping/"}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
 <script>window.FA_DEFER_PAGEVIEW=1</script>
 <script src="/analytics.js"></script>
+<script>
+// post.html?slug=x is the pre-/blog/ address. It still resolves, but it served
+// the same article at a second URL with no metadata — a duplicate for a search
+// engine to choose between. Send it to the real page. Generated pages declare
+// FA_POST_SLUG and never take this branch.
+(function(){if(window.FA_POST_SLUG)return;var s=new URLSearchParams(location.search).get('slug');
+if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
+</script>
 </head>
 <body>
 <div id="prerender">
@@ -33,7 +43,7 @@
 <h1>I'm Done Complaining. Here's What I'm Shipping</h1>
 <p>Five articles on what's broken in agent infrastructure. This is the one where I stop complaining and ship: FastAIAgent, open source, Apache 2.0, runs locally.</p>
 <p>May 10, 2026 · Upendra Bhandari · Announcement</p>
-<img src="/posts/images/fastaiagent-launch-cover.jpg" alt="">
+<img src="/posts/images/fastaiagent-launch-cover.jpg" alt="I'm Done Complaining. Here's What I'm Shipping">
 <p>You've read five articles about what's broken in agent infrastructure. This is the one where I stop complaining and tell you what I'm shipping.</p>
 <h3>If you missed the series</h3>
 <ol><li><a href="https://medium.com/@upendra.bhandari/my-prompts-are-held-together-with-duct-tape-326c3994bf18" target="_blank" rel="noopener">My prompts are held together with duct tape</a></li><li><a href="https://www.linkedin.com/pulse/my-agent-works-great-demo-fails-production-upendra-bhandari-ctooe/" target="_blank" rel="noopener">My agent works great in demo, fails in production</a></li><li><a href="https://www.linkedin.com/pulse/i-built-knowledge-search-our-call-center-its-still-sending-bhandari-pr0ue/" target="_blank" rel="noopener">I built knowledge search for our call center</a></li><li><a href="https://www.linkedin.com/pulse/my-agent-needs-human-loop-its-nightmare-build-upendra-bhandari-bskze/" target="_blank" rel="noopener">My agent needs a human in the loop, it's a nightmare to build</a></li><li><a href="https://www.linkedin.com/pulse/agent-harness-what-why-matters-ideal-one-looks-like-upendra-bhandari-z6xse/" target="_blank" rel="noopener">The agent harness: what it is, why it matters, what the ideal one looks like</a></li></ol>
@@ -89,6 +99,15 @@ result = agent.run(&quot;What's the weather in Tokyo?&quot;)</code></pre>
 <p>If it doesn't fit your problem, tell me why. The articles came from real frustration on real projects. The SDK comes from the same place. I'd rather hear what you'd want fixed first than have you nod politely and move on.</p>
 <p>That's the series. Thanks for reading it.</p>
 </article>
+<nav>
+<h2>Keep reading</h2>
+<ul>
+<li><a href="/blog/five-real-cases-in-a-hundred-tests-out/">Five real cases in. A hundred tests out.</a></li>
+<li><a href="/blog/frameworks-on-the-plane/">Keep your LangChain and CrewAI agents. Govern them anyway.</a></li>
+<li><a href="/blog/guardrails-block-before-the-provider/">Guardrails That Log Violations After the Fact Are Just Dashboards</a></li>
+</ul>
+<p><a href="/blog.html">All posts</a></p>
+</nav>
 </div>
 <x-dc>
 <helmet>
@@ -143,6 +162,16 @@ result = agent.run(&quot;What's the weather in Tokyo?&quot;)</code></pre>
         </sc-if>
       </nav>
     </sc-if>
+    <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Keep reading" style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+        <h2 style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
+          </sc-for>
+        </div>
+      </nav>
+    </sc-if>
     <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
       <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
       <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
@@ -179,8 +208,9 @@ class Component extends DCLogic {
     const i = list.findIndex(p => p.slug === meta.slug);
     const prev = i > 0 ? list[i - 1] : null;
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+    const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
     return {
-      meta, body, error: this.state.error,
+      meta, body, error: this.state.error, related, hasRelated: related.length > 0,
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
       inSeries: i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,

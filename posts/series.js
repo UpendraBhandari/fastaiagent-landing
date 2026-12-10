@@ -83,3 +83,515 @@ window.FA_SERIES = {
     }
   ]
 };
+window.FA_RELATED = {
+  "five-real-cases-in-a-hundred-tests-out": [
+    {
+      "slug": "online-evaluation-policies",
+      "title": "Your Evals Test the Dataset. Production Tests the Agent.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "ship-an-agent-without-evals",
+      "title": "You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?",
+      "tag": "Evaluation"
+    }
+  ],
+  "frameworks-on-the-plane": [
+    {
+      "slug": "guardrails-block-before-the-provider",
+      "title": "Guardrails That Log Violations After the Fact Are Just Dashboards",
+      "tag": "Guardrails"
+    },
+    {
+      "slug": "five-real-cases-in-a-hundred-tests-out",
+      "title": "Five real cases in. A hundred tests out.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "guarded-at-the-edge",
+      "title": "Guarded at the Edge. Governed from the Plane.",
+      "tag": "Guardrails"
+    }
+  ],
+  "everyone-in-the-room-said-yes": [
+    {
+      "slug": "evidence-not-attestation",
+      "title": "Evidence, not attestation",
+      "tag": "Compliance"
+    },
+    {
+      "slug": "which-agents-would-fail-an-eu-ai-act-audit",
+      "title": "Which of Your AI Agents Would Fail an EU AI Act Audit Today?",
+      "tag": "Compliance"
+    },
+    {
+      "slug": "prove-the-control-was-operating",
+      "title": "Can You Prove That Control Actually Operated?",
+      "tag": "Compliance"
+    }
+  ],
+  "calibrate-your-llm-judge": [
+    {
+      "slug": "labels-know-the-better-prompt",
+      "title": "Your Labels Already Know the Better Prompt",
+      "tag": "AutoLLM · SDK"
+    },
+    {
+      "slug": "how-many-answers-has-anyone-read",
+      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
+      "tag": "Evaluation"
+    }
+  ],
+  "labels-know-the-better-prompt": [
+    {
+      "slug": "calibrate-your-llm-judge",
+      "title": "Every Eval Trusts an LLM Judge. Who Checks the Judge?",
+      "tag": "AutoLLM · SDK"
+    },
+    {
+      "slug": "five-real-cases-in-a-hundred-tests-out",
+      "title": "Five real cases in. A hundred tests out.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "strong-model-reads-balance-sheet-wrong",
+      "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
+      "tag": "Evaluation"
+    }
+  ],
+  "evaluation-part-2-after-it-ships": [
+    {
+      "slug": "online-evaluation-policies",
+      "title": "Your Evals Test the Dataset. Production Tests the Agent.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "ship-an-agent-without-evals",
+      "title": "You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "five-real-cases-in-a-hundred-tests-out",
+      "title": "Five real cases in. A hundred tests out.",
+      "tag": "Evaluation"
+    }
+  ],
+  "evaluation-part-1-before-it-ships": [
+    {
+      "slug": "strong-model-reads-balance-sheet-wrong",
+      "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "online-evaluation-policies",
+      "title": "Your Evals Test the Dataset. Production Tests the Agent.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "how-many-answers-has-anyone-read",
+      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
+      "tag": "Evaluation"
+    }
+  ],
+  "guarded-at-the-edge": [
+    {
+      "slug": "guardrails-block-before-the-provider",
+      "title": "Guardrails That Log Violations After the Fact Are Just Dashboards",
+      "tag": "Guardrails"
+    },
+    {
+      "slug": "guardrails-at-every-checkpoint",
+      "title": "Guardrails Aren't Just About What Goes Into Your Agent",
+      "tag": "Guardrails"
+    },
+    {
+      "slug": "guardrails-that-actually-block",
+      "title": "Guardrails That Actually Block",
+      "tag": "Guardrails"
+    }
+  ],
+  "traces-the-flight-recorder": [
+    {
+      "slug": "see-everything-your-agent-does",
+      "title": "I See Everything My Agent Does. In My Own Environment. No Cloud Account.",
+      "tag": "Observability"
+    },
+    {
+      "slug": "guardrails-at-every-checkpoint",
+      "title": "Guardrails Aren't Just About What Goes Into Your Agent",
+      "tag": "Guardrails"
+    },
+    {
+      "slug": "frameworks-on-the-plane",
+      "title": "Keep your LangChain and CrewAI agents. Govern them anyway.",
+      "tag": "Integrations"
+    }
+  ],
+  "online-evaluation-policies": [
+    {
+      "slug": "five-real-cases-in-a-hundred-tests-out",
+      "title": "Five real cases in. A hundred tests out.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "ship-an-agent-without-evals",
+      "title": "You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?",
+      "tag": "Evaluation"
+    }
+  ],
+  "how-many-answers-has-anyone-read": [
+    {
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "evaluation-part-1-before-it-ships",
+      "title": "A Prompt Change Is About to Ship. Should It?",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "online-evaluation-policies",
+      "title": "Your Evals Test the Dataset. Production Tests the Agent.",
+      "tag": "Evaluation"
+    }
+  ],
+  "which-agents-would-fail-an-eu-ai-act-audit": [
+    {
+      "slug": "evidence-not-attestation",
+      "title": "Evidence, not attestation",
+      "tag": "Compliance"
+    },
+    {
+      "slug": "everyone-in-the-room-said-yes",
+      "title": "Everyone in the room said yes.",
+      "tag": "Compliance"
+    },
+    {
+      "slug": "prove-the-control-was-operating",
+      "title": "Can You Prove That Control Actually Operated?",
+      "tag": "Compliance"
+    }
+  ],
+  "prove-the-control-was-operating": [
+    {
+      "slug": "evidence-not-attestation",
+      "title": "Evidence, not attestation",
+      "tag": "Compliance"
+    },
+    {
+      "slug": "everyone-in-the-room-said-yes",
+      "title": "Everyone in the room said yes.",
+      "tag": "Compliance"
+    },
+    {
+      "slug": "which-agents-would-fail-an-eu-ai-act-audit",
+      "title": "Which of Your AI Agents Would Fail an EU AI Act Audit Today?",
+      "tag": "Compliance"
+    }
+  ],
+  "evidence-not-attestation": [
+    {
+      "slug": "everyone-in-the-room-said-yes",
+      "title": "Everyone in the room said yes.",
+      "tag": "Compliance"
+    },
+    {
+      "slug": "which-agents-would-fail-an-eu-ai-act-audit",
+      "title": "Which of Your AI Agents Would Fail an EU AI Act Audit Today?",
+      "tag": "Compliance"
+    },
+    {
+      "slug": "prove-the-control-was-operating",
+      "title": "Can You Prove That Control Actually Operated?",
+      "tag": "Compliance"
+    }
+  ],
+  "guardrails-at-every-checkpoint": [
+    {
+      "slug": "guardrails-block-before-the-provider",
+      "title": "Guardrails That Log Violations After the Fact Are Just Dashboards",
+      "tag": "Guardrails"
+    },
+    {
+      "slug": "guarded-at-the-edge",
+      "title": "Guarded at the Edge. Governed from the Plane.",
+      "tag": "Guardrails"
+    },
+    {
+      "slug": "guardrails-that-actually-block",
+      "title": "Guardrails That Actually Block",
+      "tag": "Guardrails"
+    }
+  ],
+  "guardrails-block-before-the-provider": [
+    {
+      "slug": "guarded-at-the-edge",
+      "title": "Guarded at the Edge. Governed from the Plane.",
+      "tag": "Guardrails"
+    },
+    {
+      "slug": "guardrails-at-every-checkpoint",
+      "title": "Guardrails Aren't Just About What Goes Into Your Agent",
+      "tag": "Guardrails"
+    },
+    {
+      "slug": "guardrails-that-actually-block",
+      "title": "Guardrails That Actually Block",
+      "tag": "Guardrails"
+    }
+  ],
+  "where-should-ai-actually-be": [
+    {
+      "slug": "traces-the-flight-recorder",
+      "title": "Every Agent Run Has a Flight Recorder",
+      "tag": "Observability"
+    },
+    {
+      "slug": "how-many-answers-has-anyone-read",
+      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "evidence-not-attestation",
+      "title": "Evidence, not attestation",
+      "tag": "Compliance"
+    }
+  ],
+  "five-people-evaluating-your-agent-platform": [
+    {
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "everyone-in-the-room-said-yes",
+      "title": "Everyone in the room said yes.",
+      "tag": "Compliance"
+    },
+    {
+      "slug": "calibrate-your-llm-judge",
+      "title": "Every Eval Trusts an LLM Judge. Who Checks the Judge?",
+      "tag": "AutoLLM · SDK"
+    }
+  ],
+  "guardrails-that-actually-block": [
+    {
+      "slug": "guardrails-at-every-checkpoint",
+      "title": "Guardrails Aren't Just About What Goes Into Your Agent",
+      "tag": "Guardrails"
+    },
+    {
+      "slug": "guardrails-block-before-the-provider",
+      "title": "Guardrails That Log Violations After the Fact Are Just Dashboards",
+      "tag": "Guardrails"
+    },
+    {
+      "slug": "guarded-at-the-edge",
+      "title": "Guarded at the Edge. Governed from the Plane.",
+      "tag": "Guardrails"
+    }
+  ],
+  "agent-framework-is-not-a-harness": [
+    {
+      "slug": "every-production-failure-becomes-a-test",
+      "title": "Every Production Failure Should Become a Test. One Click.",
+      "tag": "Replay"
+    },
+    {
+      "slug": "five-real-cases-in-a-hundred-tests-out",
+      "title": "Five real cases in. A hundred tests out.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "labels-know-the-better-prompt",
+      "title": "Your Labels Already Know the Better Prompt",
+      "tag": "AutoLLM · SDK"
+    }
+  ],
+  "strong-model-reads-balance-sheet-wrong": [
+    {
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "evaluation-part-1-before-it-ships",
+      "title": "A Prompt Change Is About to Ship. Should It?",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "how-many-answers-has-anyone-read",
+      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
+      "tag": "Evaluation"
+    }
+  ],
+  "give-your-agent-memory": [
+    {
+      "slug": "online-evaluation-policies",
+      "title": "Your Evals Test the Dataset. Production Tests the Agent.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "how-many-answers-has-anyone-read",
+      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "prompt-changed-agent-broke-nobody-noticed",
+      "title": "The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.",
+      "tag": "Prompts"
+    }
+  ],
+  "ship-an-agent-without-evals": [
+    {
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "online-evaluation-policies",
+      "title": "Your Evals Test the Dataset. Production Tests the Agent.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "five-real-cases-in-a-hundred-tests-out",
+      "title": "Five real cases in. A hundred tests out.",
+      "tag": "Evaluation"
+    }
+  ],
+  "your-agent-shouldnt-decide-alone": [
+    {
+      "slug": "see-everything-your-agent-does",
+      "title": "I See Everything My Agent Does. In My Own Environment. No Cloud Account.",
+      "tag": "Observability"
+    },
+    {
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "where-should-ai-actually-be",
+      "title": "Where Should AI Actually Be in the System?",
+      "tag": "Architecture"
+    }
+  ],
+  "agent-was-right-data-was-wrong": [
+    {
+      "slug": "calibrate-your-llm-judge",
+      "title": "Every Eval Trusts an LLM Judge. Who Checks the Judge?",
+      "tag": "AutoLLM · SDK"
+    },
+    {
+      "slug": "labels-know-the-better-prompt",
+      "title": "Your Labels Already Know the Better Prompt",
+      "tag": "AutoLLM · SDK"
+    },
+    {
+      "slug": "how-many-answers-has-anyone-read",
+      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
+      "tag": "Evaluation"
+    }
+  ],
+  "see-everything-your-agent-does": [
+    {
+      "slug": "traces-the-flight-recorder",
+      "title": "Every Agent Run Has a Flight Recorder",
+      "tag": "Observability"
+    },
+    {
+      "slug": "your-agent-shouldnt-decide-alone",
+      "title": "Your Agent Shouldn't Decide Alone. Here's How to Keep a Human in Command.",
+      "tag": "HITL"
+    },
+    {
+      "slug": "five-real-cases-in-a-hundred-tests-out",
+      "title": "Five real cases in. A hundred tests out.",
+      "tag": "Evaluation"
+    }
+  ],
+  "your-agent-needs-transactions": [
+    {
+      "slug": "guardrails-at-every-checkpoint",
+      "title": "Guardrails Aren't Just About What Goes Into Your Agent",
+      "tag": "Guardrails"
+    },
+    {
+      "slug": "guardrails-that-actually-block",
+      "title": "Guardrails That Actually Block",
+      "tag": "Guardrails"
+    },
+    {
+      "slug": "agent-framework-is-not-a-harness",
+      "title": "An Agent Framework Is Not an Agent Harness",
+      "tag": "Harness"
+    }
+  ],
+  "prompt-changed-agent-broke-nobody-noticed": [
+    {
+      "slug": "ship-an-agent-without-evals",
+      "title": "You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "evaluation-part-1-before-it-ships",
+      "title": "A Prompt Change Is About to Ship. Should It?",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "labels-know-the-better-prompt",
+      "title": "Your Labels Already Know the Better Prompt",
+      "tag": "AutoLLM · SDK"
+    }
+  ],
+  "every-production-failure-becomes-a-test": [
+    {
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "agent-framework-is-not-a-harness",
+      "title": "An Agent Framework Is Not an Agent Harness",
+      "tag": "Harness"
+    },
+    {
+      "slug": "strong-model-reads-balance-sheet-wrong",
+      "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
+      "tag": "Evaluation"
+    }
+  ],
+  "done-complaining-heres-what-im-shipping": [
+    {
+      "slug": "five-real-cases-in-a-hundred-tests-out",
+      "title": "Five real cases in. A hundred tests out.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "frameworks-on-the-plane",
+      "title": "Keep your LangChain and CrewAI agents. Govern them anyway.",
+      "tag": "Integrations"
+    },
+    {
+      "slug": "guardrails-block-before-the-provider",
+      "title": "Guardrails That Log Violations After the Fact Are Just Dashboards",
+      "tag": "Guardrails"
+    }
+  ]
+};

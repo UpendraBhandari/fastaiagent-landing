@@ -13,6 +13,8 @@ Upload the contents of this folder to the root of the GitHub Pages branch.
 - analytics.js — Google Analytics loader (measurement ID lives here, once)
 - tools/build-blog-meta.js — regenerates feed.xml, sitemap.xml, robots.txt, posts/series.js, blog/
 - feed.xml, sitemap.xml, robots.txt, posts/series.js, blog/ — generated; do not hand-edit
+- blog.html — hand-written, except the post list between the posts:start / posts:end markers, which the build rewrites
+- 404.html — served by GitHub Pages for any missing URL
 - .nojekyll — tells GitHub Pages not to run Jekyll
 
 ## Writing a blog post
@@ -30,6 +32,8 @@ Upload the contents of this folder to the root of the GitHub Pages branch.
    part: 5                                (optional, with series:)
    parts: 3                               (optional; declared series length while unfinished)
    hero: false                            (optional; cover used for card + preview only, not on the page)
+   seo_title: Human-in-the-loop for AI agents  (optional; the <title> in search results, when the headline is a hook)
+   updated: Nov 2, 2026                   (optional; when a published post is revised)
    ---
 
    Markdown body. Headings (##), **bold**, *italic*, [links](https://…),

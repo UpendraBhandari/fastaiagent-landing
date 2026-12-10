@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Regenerates feed.xml, sitemap.xml and robots.txt from the blog manifest and
-// each post's front matter. Run from the repo root after adding or editing a
+// Regenerates feed.xml, sitemap.xml, robots.txt, posts/series.js, one page per
+// post under blog/, and the crawlable post list in blog.html (+ blog/index.html)
+// from the blog manifest and each post's front matter. Run from the repo root after adding or editing a
 // post:  node tools/build-blog-meta.js
 'use strict';
 const fs = require('fs');
@@ -40,11 +41,15 @@ function frontMatter(md) {
 const posts = loadManifest().map(slug => {
   const file = path.join(ROOT, 'posts', slug + '.md');
   if (!fs.existsSync(file)) throw new Error('manifest lists a missing post: ' + slug);
-  const { meta } = frontMatter(fs.readFileSync(file, 'utf8'));
+  const { meta, body } = frontMatter(fs.readFileSync(file, 'utf8'));
   if (!meta.title) throw new Error('post has no title: ' + slug);
   const date = new Date(meta.date + ' 12:00:00 UTC'); // midday UTC so no timezone shifts the day
   if (isNaN(date)) throw new Error(`post has an unparseable date (${meta.date}): ` + slug);
-  return { slug, meta, date, url: `${SITE}/blog/${slug}/` };
+  // Optional `updated:` — a post revised after publication. Feeds dateModified
+  // and the sitemap's lastmod, which is how a crawler learns to come back.
+  const updated = meta.updated ? new Date(meta.updated + ' 12:00:00 UTC') : date;
+  if (isNaN(updated)) throw new Error(`post has an unparseable updated date (${meta.updated}): ` + slug);
+  return { slug, meta, body, date, updated, url: `${SITE}/blog/${slug}/` };
 });
 
 // The manifest drives display order on the blog index, and nothing else
@@ -57,6 +62,29 @@ for (let i = 1; i < posts.length; i++) {
       `comes after "${posts[i - 1].slug}" (${posts[i - 1].meta.date})`);
   }
 }
+
+// --- related posts --------------------------------------------------------
+// Half the posts linked to no other post, so a reader (and a crawler) arriving
+// on one had nowhere to go but the index. Each post gets three "Keep reading"
+// links: same topic first, then the closest by shared vocabulary, newest
+// winning ties. Series neighbours are skipped — the prev/next links cover them.
+const STOP = new Set(('about after again agent agents their there these those which while where would could should ' +
+  'every still never being before because without actually really other first today thing things').split(' '));
+const vocab = p => new Set((p.meta.title + ' ' + (p.meta.summary || '')).toLowerCase()
+  .split(/[^a-z0-9]+/).filter(w => w.length >= 5 && !STOP.has(w)));
+const topic = p => (p.meta.tag || '').toLowerCase();
+posts.forEach(p => { p.vocab = vocab(p); });
+posts.forEach((p, idx) => {
+  const neighbour = q => p.meta.series && q.meta.series === p.meta.series &&
+    Math.abs(Number(q.meta.part) - Number(p.meta.part)) === 1;
+  p.related = posts
+    .map((q, j) => ({ q, j, score: (topic(q) && topic(q) === topic(p) ? 10 : 0) +
+      [...q.vocab].filter(w => p.vocab.has(w)).length }))
+    .filter(x => x.q !== p && !neighbour(x.q))
+    .sort((a, b) => b.score - a.score || a.j - b.j)   // manifest order is newest-first
+    .slice(0, 3)
+    .map(x => ({ slug: x.q.slug, title: x.q.meta.title, tag: x.q.meta.tag || '' }));
+});
 
 // --- per-post HTML pages --------------------------------------------------
 // Every post URL served the same shell, with title and body injected by JS.
@@ -72,12 +100,58 @@ function renderMarkdown(body) {
   return win.FA_MD.render(body);
 }
 
+// Structured data: tells a search engine this is an article (headline, author,
+// dates, image), where it sits in the site, and — for a post built around a
+// demo — that there is a video, which is what makes it eligible for a video
+// result. Everything here restates what is visibly on the page.
+const ORG = { '@type': 'Organization', name: 'FastAIAgent', url: SITE + '/',
+              logo: { '@type': 'ImageObject', url: SITE + '/assets/logo-dark.svg' } };
+function jsonLd(p, desc, img) {
+  const { meta, body } = p;
+  const graph = [{
+    '@type': 'BlogPosting',
+    '@id': p.url + '#article',
+    mainEntityOfPage: p.url,
+    headline: meta.title,
+    description: desc,
+    image: [img],
+    datePublished: p.date.toISOString(),
+    dateModified: p.updated.toISOString(),
+    author: meta.author ? { '@type': 'Person', name: meta.author }
+                        : { '@type': 'Organization', name: 'FastAIFoundry' },
+    publisher: ORG,
+    articleSection: meta.tag || undefined,
+    wordCount: body.replace(/```[\s\S]*?```/g, '').split(/\s+/).filter(Boolean).length,
+    isPartOf: { '@type': 'Blog', name: TITLE, url: SITE + '/blog.html' },
+  }, {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'FastAIAgent', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE + '/blog.html' },
+      { '@type': 'ListItem', position: 3, name: meta.title, item: p.url },
+    ],
+  }];
+  // ![alt](/posts/videos/x.mp4#portrait "caption") — the poster sits beside it as x.jpg.
+  const v = body.match(/!\[([^\]]*)\]\((\/posts\/videos\/[^)\s#]+\.(?:mp4|webm))[^)\s]*(?:\s+"([^"]*)")?\)/);
+  if (v) graph.push({
+    '@type': 'VideoObject',
+    name: v[1] || meta.title,
+    description: v[3] || desc,
+    thumbnailUrl: [SITE + v[2].replace(/\.(mp4|webm)$/, '.jpg')],
+    contentUrl: SITE + v[2],
+    uploadDate: p.date.toISOString(),
+  });
+  // "<" never appears raw, so no value can close the script element early.
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+}
+
 const shell = fs.readFileSync(path.join(ROOT, 'post.html'), 'utf8');
 
 posts.forEach(p => {
-  const { meta } = frontMatter(fs.readFileSync(path.join(ROOT, 'posts', p.slug + '.md'), 'utf8'));
-  const { body } = frontMatter(fs.readFileSync(path.join(ROOT, 'posts', p.slug + '.md'), 'utf8'));
-  const title = `${meta.title} — FastAIAgent`;
+  const { meta, body } = p;
+  // `seo_title:` overrides only what a search result shows. The headline on the
+  // page and the share card keep the author's own title.
+  const title = `${meta.seo_title || meta.title} — FastAIAgent`;
   const desc = (meta.summary || '').replace(/\s+/g, ' ').trim();
   const img = meta.cover ? SITE + meta.cover.replace(/^\./, '') : `${SITE}/assets/social-default.jpg`;  // SVG is not rendered by social scrapers
 
@@ -98,6 +172,9 @@ posts.forEach(p => {
     `<meta name="twitter:title" content="${esc2(meta.title)}">`,
     `<meta name="twitter:description" content="${esc2(desc)}">`,
     `<meta name="twitter:image" content="${esc2(img)}">`,
+    `<meta property="og:image:alt" content="${esc2(meta.title)}">`,
+    p.updated > p.date ? `<meta property="article:modified_time" content="${p.updated.toISOString()}">` : '',
+    `<script type="application/ld+json">${jsonLd(p, desc, img)}</script>`,
   ].filter(Boolean).join('\n');
 
   // Pre-rendered article, hidden as soon as we know scripting is on, so a
@@ -107,9 +184,16 @@ posts.forEach(p => {
 <h1>${esc2(meta.title)}</h1>
 <p>${esc2(desc)}</p>
 <p>${esc2(meta.date)} · ${esc2(meta.author || '')}${meta.tag ? ' · ' + esc2(meta.tag) : ''}</p>
-${meta.cover && meta.hero !== 'false' ? `<img src="${esc2(meta.cover.replace(/^\./, ''))}" alt="">` : ''}
+${meta.cover && meta.hero !== 'false' ? `<img src="${esc2(meta.cover.replace(/^\./, ''))}" alt="${esc2(meta.title)}">` : ''}
 ${renderMarkdown(body)}
 </article>
+<nav>
+<h2>Keep reading</h2>
+<ul>
+${p.related.map(r => `<li><a href="/blog/${r.slug}/">${esc2(r.title)}</a></li>`).join('\n')}
+</ul>
+<p><a href="/blog.html">All posts</a></p>
+</nav>
 </div>`;
 
   let html = shell
@@ -164,7 +248,36 @@ fs.writeFileSync(path.join(ROOT, 'posts/series.js'),
       // so part 1 of a planned three reads "Part 1 of 3", not "of 1".
       name, list.map(p => ({ slug: p.slug, title: p.meta.title, part: Number(p.meta.part),
                              of: Math.max(list.length, ...list.map(q => Number(q.meta.parts) || 0)) })),
-    ])), null, 2) + ';\n');
+    ])), null, 2) + ';\n' +
+  'window.FA_RELATED = ' + JSON.stringify(
+    Object.fromEntries(posts.map(p => [p.slug, p.related])), null, 2) + ';\n');
+
+// --- blog index -----------------------------------------------------------
+// blog.html builds its cards in the browser, so a crawler that does not run
+// scripts found a page with no links to any post. The same list is written
+// into blog.html as plain links (hidden once scripting is detected, exactly
+// like the per-post copy). /blog/ — the parent of every post URL — used to be
+// a 404; it now serves the same page, with its canonical pointing at blog.html.
+const START = '<!-- posts:start — generated by tools/build-blog-meta.js, do not edit -->';
+const END = '<!-- posts:end -->';
+const indexPath = path.join(ROOT, 'blog.html');
+let index = fs.readFileSync(indexPath, 'utf8');
+const a = index.indexOf(START), b = index.indexOf(END);
+if (a < 0 || b < a) throw new Error('blog.html has lost its posts:start / posts:end markers');
+index = index.slice(0, a) + START + `
+<div id="prerender">
+<h1>${esc2(TITLE)}</h1>
+<p>${esc2(DESC)}</p>
+<ul>
+${posts.map(p => `<li><a href="/blog/${p.slug}/">${esc2(p.meta.title)}</a> — ${esc2(p.meta.date)}${p.meta.tag ? ' · ' + esc2(p.meta.tag) : ''}<br>${esc2((p.meta.summary || '').replace(/\s+/g, ' ').trim())}</li>`).join('\n')}
+</ul>
+</div>
+` + index.slice(b);
+fs.writeFileSync(indexPath, index);
+fs.writeFileSync(path.join(ROOT, 'blog', 'index.html'), index
+  .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">')
+  .replace(/(src|href)="\.\//g, '$1="/'));
+console.log(`blog.html    ${posts.length} crawlable links, also served at /blog/`);
 
 // --- feed.xml -------------------------------------------------------------
 const items = posts.map(p => `    <item>
@@ -200,7 +313,7 @@ const urls = [
   </url>`),
   ...posts.map(p => `  <url>
     <loc>${esc(p.url)}</loc>
-    <lastmod>${p.date.toISOString().slice(0, 10)}</lastmod>
+    <lastmod>${p.updated.toISOString().slice(0, 10)}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>`),
