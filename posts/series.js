@@ -84,6 +84,23 @@ window.FA_SERIES = {
   ]
 };
 window.FA_RELATED = {
+  "eu-ai-act-requirements-for-ai-agents": [
+    {
+      "slug": "everyone-in-the-room-said-yes",
+      "title": "Everyone in the room said yes.",
+      "tag": "Compliance"
+    },
+    {
+      "slug": "which-agents-would-fail-an-eu-ai-act-audit",
+      "title": "Which of Your AI Agents Would Fail an EU AI Act Audit Today?",
+      "tag": "Compliance"
+    },
+    {
+      "slug": "prove-the-control-was-operating",
+      "title": "Can You Prove That Control Actually Operated?",
+      "tag": "Compliance"
+    }
+  ],
   "five-real-cases-in-a-hundred-tests-out": [
     {
       "slug": "online-evaluation-policies",
@@ -579,6 +596,11 @@ window.FA_RELATED = {
   ],
   "done-complaining-heres-what-im-shipping": [
     {
+      "slug": "eu-ai-act-requirements-for-ai-agents",
+      "title": "What the EU AI Act Requires of Your AI Agents",
+      "tag": "Compliance"
+    },
+    {
       "slug": "five-real-cases-in-a-hundred-tests-out",
       "title": "Five real cases in. A hundred tests out.",
       "tag": "Evaluation"
@@ -587,11 +609,6 @@ window.FA_RELATED = {
       "slug": "frameworks-on-the-plane",
       "title": "Keep your LangChain and CrewAI agents. Govern them anyway.",
       "tag": "Integrations"
-    },
-    {
-      "slug": "guardrails-block-before-the-provider",
-      "title": "Guardrails That Log Violations After the Fact Are Just Dashboards",
-      "tag": "Guardrails"
     }
   ]
 };
@@ -609,6 +626,6 @@ window.FA_TOPICS = {
   "Compliance": {
     "slug": "compliance",
     "name": "AI agent compliance and the EU AI Act",
-    "count": 4
+    "count": 5
   }
 };

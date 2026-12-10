@@ -6,7 +6,16 @@
     <description>Notes from the harness: replay, guardrails, evaluation, and what it takes to operate agents in production.</description>
     <language>en</language>
     <atom:link href="https://fastaiagent.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 06 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>What the EU AI Act Requires of Your AI Agents</title>
+      <link>https://fastaiagent.net/blog/eu-ai-act-requirements-for-ai-agents/</link>
+      <guid isPermaLink="true">https://fastaiagent.net/blog/eu-ai-act-requirements-for-ai-agents/</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <description>The Act never uses the word agent, and it applies to them anyway. Which of your agents are high-risk, what Articles 12, 14 and 26 ask for while the agent runs, and where the deadlines stand after the 2026 delay.</description>
+      <category>Compliance</category>
+      <dc:creator>Upendra Bhandari</dc:creator>
+    </item>
     <item>
       <title>Five real cases in. A hundred tests out.</title>
       <link>https://fastaiagent.net/blog/five-real-cases-in-a-hundred-tests-out/</link>
