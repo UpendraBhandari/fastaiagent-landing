@@ -1,5 +1,6 @@
 ---
 title: I'm Done Complaining. Here's What I'm Shipping
+seo_title: Introducing FastAIAgent: Open-Source AI Agent SDK
 date: May 10, 2026
 tag: Announcement
 minutes: 6
@@ -66,7 +67,7 @@ Three things — and one of them is the reason the other two matter.
 
 Every working AI agent is a stack of six layers. Guardrails and constraints. Context and memory. Planning and orchestration. Tool management. Model execution. Observability and feedback — with a loop from layer six back to layer one. The harness is whatever wraps all six.
 
-![The six layers of an agent harness](/posts/images/six-layers-agent-harness.png "The six layers of an agent harness, with the feedback loop running from observability back to guardrails.")
+![The six layers of an agent harness](/posts/images/six-layers-agent-harness.webp "The six layers of an agent harness, with the feedback loop running from observability back to guardrails.")
 
 The articles in this series each pointed at one or two layers. Prompts sit in context. RAG sits in context. Evals and tracing sit in observability. HITL sits in planning and tool management. Guardrails and model execution didn't get articles yet — they will. The SDK covers all six layers, with the feedback loop closing the system. That's the shape. The rest is implementation detail.
 

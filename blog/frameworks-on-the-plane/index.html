@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="frameworks-on-the-plane"</script>
-<title>Keep your LangChain and CrewAI agents. Govern them anyway. — FastAIAgent</title>
+<title>Govern LangChain, LangGraph and CrewAI Agents Centrally — FastAIAgent</title>
 <meta name="description" content="You don't have to rewrite an agent to put it under central control. LangChain, LangGraph and CrewAI agents on the FastAIAgent plane, observed with stock OpenTelemetry and governed with the SDK as a library — in screenshots from a real run.">
 <link rel="canonical" href="https://fastaiagent.net/blog/frameworks-on-the-plane/">
 <meta property="og:type" content="article">
@@ -65,7 +67,7 @@ with tracer.start_as_current_span(&quot;agent.support-langgraph&quot;) as root:
 <p>Three plain HTTP calls cover the rest:</p>
 <ul><li>the system prompt comes from the plane's registry and the run is linked to that prompt version;</li><li>the knowledge base is searched from inside a framework tool, with the plane's full retrieval pipeline;</li><li>end-user feedback lands on the trace.</li></ul>
 <p>The plane then works on those traces with no code on your side. It scores them with online evaluation policies, turns them into eval cases, and replays them with a different prompt.</p>
-<figure><img src="/posts/images/frameworks-01-crewai-trace.png" alt="A CrewAI run on the plane, span by span: CrewAI's own spans, the plane's knowledge-base search inside a tool, a tool call held for approval, and both guardrail checks." loading="lazy"><figcaption>A CrewAI run on the plane, span by span: CrewAI's own spans, the plane's knowledge-base search inside a tool, a tool call held for approval, and both guardrail checks.</figcaption></figure>
+<figure><img src="/posts/images/frameworks-01-crewai-trace.webp" alt="A CrewAI run on the plane, span by span: CrewAI's own spans, the plane's knowledge-base search inside a tool, a tool call held for approval, and both guardrail checks." loading="lazy"><figcaption>A CrewAI run on the plane, span by span: CrewAI's own spans, the plane's knowledge-base search inside a tool, a tool call held for approval, and both guardrail checks.</figcaption></figure>
 <h3>Govern: the SDK as a library</h3>
 <p>When the plane must decide something at run time, add the fastaiagent SDK. You don't adopt its runtime; the framework still runs the agent. You call the SDK around the framework.</p>
 <pre><code class="lang-python"># A CrewAI crew, unchanged. The plane's rules run around it.
@@ -84,15 +86,15 @@ def answer(question: str) -&gt; str:
             return f&quot;Sorry, I can't help with that here. ({verdict.message})&quot;
     return str(Crew(agents=[support], tasks=[task]).kickoff())</code></pre>
 <p><strong>Guardrails written in the console run in your process.</strong> A rule that keeps card numbers out of the model stopped both a LangGraph agent and a CrewAI agent at the input, before any model call, and the verdict is on the record.</p>
-<figure><img src="/posts/images/frameworks-03-guardrail-activity.png" alt="Guardrail activity: the same plane rule blocking a LangGraph agent and a CrewAI agent." loading="lazy"><figcaption>Guardrail activity: the same plane rule blocking a LangGraph agent and a CrewAI agent.</figcaption></figure>
+<figure><img src="/posts/images/frameworks-03-guardrail-activity.webp" alt="Guardrail activity: the same plane rule blocking a LangGraph agent and a CrewAI agent." loading="lazy"><figcaption>Guardrail activity: the same plane rule blocking a LangGraph agent and a CrewAI agent.</figcaption></figure>
 <p><strong>Tool calls wait for a person.</strong> An approval policy on <code>lookup_order</code> held both agents' order lookups. The plane records the pending request and your application collects the decision.</p>
-<figure><img src="/posts/images/frameworks-04-tool-approvals.png" alt="Two order lookups, one per framework, waiting for approval." loading="lazy"><figcaption>Two order lookups, one per framework, waiting for approval.</figcaption></figure>
+<figure><img src="/posts/images/frameworks-04-tool-approvals.webp" alt="Two order lookups, one per framework, waiting for approval." loading="lazy"><figcaption>Two order lookups, one per framework, waiting for approval.</figcaption></figure>
 <p><strong>Eval runs become evidence.</strong> <code>fa.evaluate</code> takes any function, so it runs on a LangGraph graph or a CrewAI crew. A run that goes through the CI gate is recorded against the agent as evidence.</p>
 <h3>What the platform team sees</h3>
 <p>All five agents, across three frameworks and both lanes, are registered and reporting. None is dark.</p>
-<figure><img src="/posts/images/frameworks-02-governance-coverage.png" alt="Governance coverage: five agents registered, five reporting, none dark." loading="lazy"><figcaption>Governance coverage: five agents registered, five reporting, none dark.</figcaption></figure>
+<figure><img src="/posts/images/frameworks-02-governance-coverage.webp" alt="Governance coverage: five agents registered, five reporting, none dark." loading="lazy"><figcaption>Governance coverage: five agents registered, five reporting, none dark.</figcaption></figure>
 <p>Their production answers are scored continuously, the same way for every framework.</p>
-<figure><img src="/posts/images/frameworks-05-online-policies.png" alt="Online evaluation: 14 traces scored across the framework agents, no scoring errors." loading="lazy"><figcaption>Online evaluation: 14 traces scored across the framework agents, no scoring errors.</figcaption></figure>
+<figure><img src="/posts/images/frameworks-05-online-policies.webp" alt="Online evaluation: 14 traces scored across the framework agents, no scoring errors." loading="lazy"><figcaption>Online evaluation: 14 traces scored across the framework agents, no scoring errors.</figcaption></figure>
 <h3>Tested, not assumed</h3>
 <p>Every screenshot here comes from a real run: LangChain 1.4.8, LangGraph 1.2.19 and CrewAI 1.15.34, real model calls, a real plane. Testing it this way also found a bug no unit test had: on long CrewAI runs the plane kept a child span's output as the agent's answer. It's fixed and released.</p>
 <p>The edges are honest. Checkpoints and pause-and-resume belong to your framework's own runtime. Everything the plane offers around an agent works with the agent you already have.</p>
@@ -144,7 +146,7 @@ def answer(question: str) -&gt; str:
     <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
       <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
     </sc-if>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><span style="color:var(--accent)">{{ meta.tag }}</span><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
     <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance">{{ meta.title }}</h1>
     <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
     <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
@@ -191,7 +193,7 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = meta.title + ' — FastAIAgent';
+      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {
@@ -208,8 +210,10 @@ class Component extends DCLogic {
     const prev = i > 0 ? list[i - 1] : null;
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
     const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
     return {
       meta, body, error: this.state.error, related, hasRelated: related.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
       inSeries: i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,

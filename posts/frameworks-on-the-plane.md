@@ -1,5 +1,6 @@
 ---
 title: Keep your LangChain and CrewAI agents. Govern them anyway.
+seo_title: Govern LangChain, LangGraph and CrewAI Agents Centrally
 date: Nov 3, 2026
 tag: Integrations
 kind: video
@@ -44,7 +45,7 @@ Three plain HTTP calls cover the rest:
 
 The plane then works on those traces with no code on your side. It scores them with online evaluation policies, turns them into eval cases, and replays them with a different prompt.
 
-![A CrewAI run on the plane, span by span: CrewAI's own spans, the plane's knowledge-base search inside a tool, a tool call held for approval, and both guardrail checks.](/posts/images/frameworks-01-crewai-trace.png "A CrewAI run on the plane, span by span: CrewAI's own spans, the plane's knowledge-base search inside a tool, a tool call held for approval, and both guardrail checks.")
+![A CrewAI run on the plane, span by span: CrewAI's own spans, the plane's knowledge-base search inside a tool, a tool call held for approval, and both guardrail checks.](/posts/images/frameworks-01-crewai-trace.webp "A CrewAI run on the plane, span by span: CrewAI's own spans, the plane's knowledge-base search inside a tool, a tool call held for approval, and both guardrail checks.")
 
 ## Govern: the SDK as a library
 
@@ -70,11 +71,11 @@ def answer(question: str) -> str:
 
 **Guardrails written in the console run in your process.** A rule that keeps card numbers out of the model stopped both a LangGraph agent and a CrewAI agent at the input, before any model call, and the verdict is on the record.
 
-![Guardrail activity: the same plane rule blocking a LangGraph agent and a CrewAI agent.](/posts/images/frameworks-03-guardrail-activity.png "Guardrail activity: the same plane rule blocking a LangGraph agent and a CrewAI agent.")
+![Guardrail activity: the same plane rule blocking a LangGraph agent and a CrewAI agent.](/posts/images/frameworks-03-guardrail-activity.webp "Guardrail activity: the same plane rule blocking a LangGraph agent and a CrewAI agent.")
 
 **Tool calls wait for a person.** An approval policy on `lookup_order` held both agents' order lookups. The plane records the pending request and your application collects the decision.
 
-![Two order lookups, one per framework, waiting for approval.](/posts/images/frameworks-04-tool-approvals.png "Two order lookups, one per framework, waiting for approval.")
+![Two order lookups, one per framework, waiting for approval.](/posts/images/frameworks-04-tool-approvals.webp "Two order lookups, one per framework, waiting for approval.")
 
 **Eval runs become evidence.** `fa.evaluate` takes any function, so it runs on a LangGraph graph or a CrewAI crew. A run that goes through the CI gate is recorded against the agent as evidence.
 
@@ -82,11 +83,11 @@ def answer(question: str) -> str:
 
 All five agents, across three frameworks and both lanes, are registered and reporting. None is dark.
 
-![Governance coverage: five agents registered, five reporting, none dark.](/posts/images/frameworks-02-governance-coverage.png "Governance coverage: five agents registered, five reporting, none dark.")
+![Governance coverage: five agents registered, five reporting, none dark.](/posts/images/frameworks-02-governance-coverage.webp "Governance coverage: five agents registered, five reporting, none dark.")
 
 Their production answers are scored continuously, the same way for every framework.
 
-![Online evaluation: 14 traces scored across the framework agents, no scoring errors.](/posts/images/frameworks-05-online-policies.png "Online evaluation: 14 traces scored across the framework agents, no scoring errors.")
+![Online evaluation: 14 traces scored across the framework agents, no scoring errors.](/posts/images/frameworks-05-online-policies.webp "Online evaluation: 14 traces scored across the framework agents, no scoring errors.")
 
 ## Tested, not assumed
 

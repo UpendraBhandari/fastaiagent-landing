@@ -1,5 +1,6 @@
 ---
 title: A Prompt Change Is About to Ship. Should It?
+seo_title: AI Agent Release Gates: Evaluating a Prompt Change
 date: Oct 8, 2026
 tag: Evaluation
 kind: video

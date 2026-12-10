@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="strong-model-reads-balance-sheet-wrong"</script>
-<title>Your Strong Model Still Reads a Balance Sheet Wrong — FastAIAgent</title>
+<title>LLM Financial Data Extraction: Fixing Errors with Evals — FastAIAgent</title>
 <meta name="description" content="A capable model still misreads a financial table. The fix is not a bigger model — it is an eval that finds the failure and a prompt change you can prove worked.">
 <link rel="canonical" href="https://fastaiagent.net/blog/strong-model-reads-balance-sheet-wrong/">
 <meta property="og:type" content="article">
@@ -42,7 +44,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <article>
 <h1>Your Strong Model Still Reads a Balance Sheet Wrong</h1>
 <p>A capable model still misreads a financial table. The fix is not a bigger model — it is an eval that finds the failure and a prompt change you can prove worked.</p>
-<p>Jul 10, 2026 · Upendra Bhandari · Evaluation</p>
+<p>Jul 10, 2026 · Upendra Bhandari · <a href="/blog/topic/evaluation/">Evaluation</a></p>
 <img src="/posts/images/balance-cover.jpg" alt="Your Strong Model Still Reads a Balance Sheet Wrong">
 <h3>The problem</h3>
 <p>Here's a task a bank's credit team actually has: read a borrower's annual accounts and pull the ~20 figures and covenant ratios needed to assess it — revenue, EBITDA, equity, net debt, leverage, interest coverage, solvency, working capital. You write a long, careful, professional prompt. You use a strong model. And it still comes back wrong — in ways you didn't fully anticipate.</p>
@@ -99,12 +101,12 @@ borrower.</code></pre>
 <p>Long, sensible, professional — and quietly broken. Step 3 says &quot;report the amount exactly as presented … in euros,&quot; which is self-contradictory for a statement that's in millions. Step 4 says &quot;generally accepted definitions,&quot; which pins nothing. There's no rounding rule, no label-synonym guidance, no sign convention. Watch what that costs.</p>
 <h3>The initial eval: 44%, and you can see exactly why</h3>
 <p>Grade the baseline first. Every candidate AutoLLM considers is a real evaluate() run, so this &quot;before&quot; is the same eval surface you already use:</p>
-<p><figure><img src="/posts/images/balance-1.png" alt="Document evaluation in the FastAIAgent Local UI" loading="lazy"><figcaption>The strong model, scored against five real annual reports (the source URLs are right there in the INPUT column).</figcaption></figure></p>
+<p><figure><img src="/posts/images/balance-1.webp" alt="Document evaluation in the FastAIAgent Local UI" loading="lazy"><figcaption>The strong model, scored against five real annual reports (the source URLs are right there in the INPUT column).</figcaption></figure></p>
 <p>It reads the tables perfectly — and still fails, because it returned the balance-sheet total as 10460 when the statement is in millions and the answer is 10460000000. Same for net debt, gearing and coverage: it guessed a definition. Across the dev split it averages 0.44.</p>
 <p>The failures cluster into exactly the conventions the long prompt never stated: scale (four of the five report in millions), the bank's ratio definitions, and sign/labels. None of it is a reading error. It's an unstated-convention error — and you'd never catch all of it by eyeballing a couple of examples.</p>
 <h3>The loop, and the larger prompt it recovered</h3>
 <p>optimize() splits the 30 cases (seeded) into train / dev / holdout, then proposes candidate prompts from the train failures — including each one's expected value and the scorer's reason (got 3763, expected 3763000000) — scores each on dev, keeps the best, and guards the winner on the untouched holdout split.</p>
-<figure><img src="/posts/images/balance-2.png" alt="Document evaluation in the FastAIAgent Local UI" loading="lazy"><figcaption>Baseline 0.44 → best 0.92 on dev. The accepted candidate's rationale is about unit-scaling and pinning the formulas — recovered from the failures, not from a hunch.</figcaption></figure>
+<figure><img src="/posts/images/balance-2.webp" alt="Document evaluation in the FastAIAgent Local UI" loading="lazy"><figcaption>Baseline 0.44 → best 0.92 on dev. The accepted candidate's rationale is about unit-scaling and pinning the formulas — recovered from the failures, not from a hunch.</figcaption></figure>
 <p>The prompt it wrote is larger than the one you started with — it turns the vague SOP into a precise, transferable specification:</p>
 <pre><code>… Work methodically and conservatively, as a careful analyst would:
 1. Read the entire excerpt before answering, and identify where each requested
@@ -143,9 +145,9 @@ borrower.</code></pre>
    hoc alternatives. …</code></pre>
 <p>That's the point: the loop didn't shrink the prompt to a clever one-liner — it grew it into the extraction policy a bank actually needs, recovered from your own labels. And crucially these are general rules (&quot;multiply millions by 1,000,000,&quot; &quot;nettoschuld = totale schulden − liquide middelen&quot;), not &quot;balanstotaal = 10460000000.&quot; They work on the next annual report.</p>
 <h3>The final eval: 44% → 92% dev, and it holds out</h3>
-<figure><img src="/posts/images/balance-3.png" alt="Document evaluation in the FastAIAgent Local UI" loading="lazy"><figcaption>Baseline 0.44 → best 0.92, improved.</figcaption></figure>
+<figure><img src="/posts/images/balance-3.webp" alt="Document evaluation in the FastAIAgent Local UI" loading="lazy"><figcaption>Baseline 0.44 → best 0.92, improved.</figcaption></figure>
 <p>On the holdout split — cases nothing in the search was allowed to see — the winner went from 0.45 to 0.79. It's not a perfect score, and that's honest: with five companies and ~25 attributes there's more surface to get exactly right, and a couple of ratios still round or resolve differently than the gold. But the direction is unambiguous and it transfers — the recovered prompt lifts held-out cases from companies the search tuned on, using rules that would apply to a sixth. Every candidate score is a real eval run, all inspectable:</p>
-<figure><img src="/posts/images/balance-4.png" alt="Document evaluation in the FastAIAgent Local UI" loading="lazy"><figcaption>AutoLLM has no private metric — it put the evals you already trust in a loop.</figcaption></figure>
+<figure><img src="/posts/images/balance-4.webp" alt="Document evaluation in the FastAIAgent Local UI" loading="lazy"><figcaption>AutoLLM has no private metric — it put the evals you already trust in a loop.</figcaption></figure>
 <h3>Want a higher score? Add companies, not prompt tweaks</h3>
 <p>I first built this on one report — and the recovered prompt gave the game away. Alongside the real definitions sat lines like werkkapitaal … if the subtraction ends in 632.740, report 732.740 instead. That's not a convention; it's memorising the answer key — and because every case came from the same company, it sailed through the holdout too. (A held-out split can't catch overfitting when it's drawn from the same document.)</p>
 <p>So the lever for a better, honest score is data diversity: different companies share the definitions but not the numbers, so memorising one fails on the rest and the optimizer is forced to write the real, transferable rule. Five companies got us to 79% on holdout — feed it more, and more varied, reports and it climbs from there.</p>
@@ -204,7 +206,7 @@ borrower.</code></pre>
     <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
       <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
     </sc-if>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><span style="color:var(--accent)">{{ meta.tag }}</span><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
     <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance">{{ meta.title }}</h1>
     <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
     <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
@@ -251,7 +253,7 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = meta.title + ' — FastAIAgent';
+      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {
@@ -268,8 +270,10 @@ class Component extends DCLogic {
     const prev = i > 0 ? list[i - 1] : null;
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
     const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
     return {
       meta, body, error: this.state.error, related, hasRelated: related.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
       inSeries: i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,

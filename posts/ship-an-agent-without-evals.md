@@ -1,5 +1,6 @@
 ---
 title: You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?
+seo_title: AI Agent Evals: Datasets, Scorers and a CI Gate
 date: Jun 24, 2026
 tag: Evaluation
 summary: Nobody ships a payment service on three manual clicks, yet that is exactly how most agents reach production. Datasets, scorers and a gate that actually blocks.
@@ -107,23 +108,23 @@ Or gate a script explicitly — run evaluate(), check Scorecard.from_eval_result
 
 Every run persists to a local SQLite DB, and the bundled UI reads straight from it (fastaiagent ui start) — no cloud account, nothing to configure.
 
-![Evaluation in the FastAIAgent Local UI](/posts/images/evals-1.png)
+![Evaluation in the FastAIAgent Local UI](/posts/images/evals-1.webp)
 
 Every run shows up — quality as a line over time, not a launch-day screenshot.
 
-![Evaluation in the FastAIAgent Local UI](/posts/images/evals-2.png)
+![Evaluation in the FastAIAgent Local UI](/posts/images/evals-2.webp)
 
 Click into a run: every case, its expected vs. actual output, and a pass/fail from each scorer
 
-![Evaluation in the FastAIAgent Local UI](/posts/images/evals-3.png)
+![Evaluation in the FastAIAgent Local UI](/posts/images/evals-3.webp)
 
 Compare two runs and the regression surfaces by itself — the exact input and the exact scorer that broke. And it isn't only a viewer — it's where you build the suite too:
 
-![Evaluation in the FastAIAgent Local UI](/posts/images/evals-4.png)
+![Evaluation in the FastAIAgent Local UI](/posts/images/evals-4.webp)
 
 Your datasets, created here or dropped in by eval curate.
 
-![Evaluation in the FastAIAgent Local UI](/posts/images/evals-5.png)
+![Evaluation in the FastAIAgent Local UI](/posts/images/evals-5.webp)
 
 Fill in a curated case's expected answer and hit Run eval — no script-edit-rerun loop. (Two cases here are still waiting for a gold answer.)
 

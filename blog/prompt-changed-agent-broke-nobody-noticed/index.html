@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="prompt-changed-agent-broke-nobody-noticed"</script>
-<title>The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days. — FastAIAgent</title>
+<title>Prompt Versioning and Regression Testing for AI Agents — FastAIAgent</title>
 <meta name="description" content="Code changes have PRs, reviews, CI and tests. Prompt changes have someone eyeballing three responses before they deploy. Here is the gate that catches a bad prompt before it ships.">
 <link rel="canonical" href="https://fastaiagent.net/blog/prompt-changed-agent-broke-nobody-noticed/">
 <meta property="og:type" content="article">
@@ -123,17 +125,17 @@ print(f&quot;Diverged at step: {comparison.diverged_at}&quot;)
 <p>Confirmed: the prompt change caused the regression. Save the failing case as a regression test. Fix. Eval. Deploy.</p>
 <h3>The same flow, in the browser</h3>
 <p><strong>1. Prompts page</strong> — see v1, v2 and v3 side by side with the diff.</p>
-<figure><img src="/posts/images/prompt-gate-1-prompts.png" alt="Prompt detail page in the Local UI" loading="lazy"><figcaption>Prompt detail: immutable versions on the left, the template being edited on the right.</figcaption></figure>
+<figure><img src="/posts/images/prompt-gate-1-prompts.webp" alt="Prompt detail page in the Local UI" loading="lazy"><figcaption>Prompt detail: immutable versions on the left, the template being edited on the right.</figcaption></figure>
 <p><strong>2. Lineage panel</strong> — see which traces used v2, click any failing trace.</p>
-<figure><img src="/posts/images/prompt-gate-2-lineage.png" alt="Lineage panel listing traces per prompt version" loading="lazy"><figcaption>Lineage: every trace that ran this prompt version, and every eval run that tested it.</figcaption></figure>
+<figure><img src="/posts/images/prompt-gate-2-lineage.webp" alt="Lineage panel listing traces per prompt version" loading="lazy"><figcaption>Lineage: every trace that ran this prompt version, and every eval run that tested it.</figcaption></figure>
 <p><strong>3. Replay</strong> — fork, swap the prompt back to v1, rerun, compare side by side.</p>
-<figure><img src="/posts/images/prompt-gate-3-replay-compare.png" alt="Replay comparison across prompt versions" loading="lazy"><figcaption>Replay across versions: the same input under v2 and v1, with the divergence point marked.</figcaption></figure>
+<figure><img src="/posts/images/prompt-gate-3-replay-compare.webp" alt="Replay comparison across prompt versions" loading="lazy"><figcaption>Replay across versions: the same input under v2 and v1, with the divergence point marked.</figcaption></figure>
 <p><strong>4. Save as regression test</strong> — one click.</p>
-<figure><img src="/posts/images/prompt-gate-4-save-test.png" alt="Save as regression test" loading="lazy"><figcaption>The confirmed regression becomes a permanent case in the suite.</figcaption></figure>
+<figure><img src="/posts/images/prompt-gate-4-save-test.webp" alt="Save as regression test" loading="lazy"><figcaption>The confirmed regression becomes a permanent case in the suite.</figcaption></figure>
 <p><strong>5. Playground</strong> — draft v3 and test it interactively.</p>
-<figure><img src="/posts/images/prompt-gate-5-playground.png" alt="Prompt Playground" loading="lazy"><figcaption>Playground: fill the variables, stream the response, iterate on a draft version.</figcaption></figure>
+<figure><img src="/posts/images/prompt-gate-5-playground.webp" alt="Prompt Playground" loading="lazy"><figcaption>Playground: fill the variables, stream the response, iterate on a draft version.</figcaption></figure>
 <p><strong>6. Eval Runs</strong> — run the regression suite against v3, all pass, deploy.</p>
-<figure><img src="/posts/images/prompt-gate-6-eval-runs.png" alt="Eval runs showing the v3 regression suite" loading="lazy"><figcaption>Eval Runs: v3 against the regression suite, with the quality trend across runs.</figcaption></figure>
+<figure><img src="/posts/images/prompt-gate-6-eval-runs.webp" alt="Eval runs showing the v3 regression suite" loading="lazy"><figcaption>Eval Runs: v3 against the regression suite, with the quality trend across runs.</figcaption></figure>
 <h3>Where this fits in the loop</h3>
 <p>The closed loop from <a href="/blog/every-production-failure-becomes-a-test/">Every Production Failure Should Become a Test</a> is: develop → trace → replay → fix → regression test → eval. That loop catches failures after they happen.</p>
 <p>This article adds the gate that catches failures before they happen: prompt change → eval → pass/fail → deploy or fix. The eval suite — built from real production failures — becomes the gate that blocks bad prompt changes from reaching production.</p>
@@ -185,7 +187,7 @@ print(f&quot;Diverged at step: {comparison.diverged_at}&quot;)
     <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
       <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
     </sc-if>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><span style="color:var(--accent)">{{ meta.tag }}</span><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
     <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance">{{ meta.title }}</h1>
     <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
     <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
@@ -232,7 +234,7 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = meta.title + ' — FastAIAgent';
+      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {
@@ -249,8 +251,10 @@ class Component extends DCLogic {
     const prev = i > 0 ? list[i - 1] : null;
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
     const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
     return {
       meta, body, error: this.state.error, related, hasRelated: related.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
       inSeries: i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,

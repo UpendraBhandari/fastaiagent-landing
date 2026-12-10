@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="see-everything-your-agent-does"</script>
-<title>I See Everything My Agent Does. In My Own Environment. No Cloud Account. — FastAIAgent</title>
+<title>Local AI Agent Observability: Free, No Cloud Account — FastAIAgent</title>
 <meta name="description" content="Your choices used to be free but heavy, easy but hosted, or self-hosted for an enterprise fee. Nobody offered the fourth option — free, easy and local. One pip install, one command, one SQLite file, nothing leaving your machine.">
 <link rel="canonical" href="https://fastaiagent.net/blog/see-everything-your-agent-does/">
 <meta property="og:type" content="article">
@@ -50,7 +52,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <pre><code class="lang-bash">pip install &quot;fastaiagent[ui]&quot;
 fastaiagent ui</code></pre>
 <p>Your browser opens to localhost:7842. Every trace, prompt, eval, and guardrail event your agent has produced is right there. No account. No API key. No data leaving your machine.</p>
-<figure><img src="/posts/images/local-ui-1-home.png" alt="The FastAIAgent Local UI home page" loading="lazy"><figcaption>The Local UI on first run — traces, eval runs, approvals and failures, with no account to create.</figcaption></figure>
+<figure><img src="/posts/images/local-ui-1-home.webp" alt="The FastAIAgent Local UI home page" loading="lazy"><figcaption>The Local UI on first run — traces, eval runs, approvals and failures, with no account to create.</figcaption></figure>
 <p>That difference isn't convenience. It's a different philosophy about whose data this is.</p>
 <h3>The infrastructure tax nobody mentions</h3>
 <p>The open-source observability tools are genuinely good. Real engineering, real features, permissive licenses. &quot;Self-hostable&quot; and &quot;free&quot; right on the box.</p>
@@ -81,17 +83,17 @@ fastaiagent ui</code></pre>
 <p>The Local UI has fifteen-plus surfaces. Here are the three that show why this approach matters.</p>
 <h4>Traces — the thing you actually came for</h4>
 <p>Every <code>agent.run()</code> produces a trace. Open the Traces page and you see the full list: trace name, status, duration, tokens, cost, and the framework that produced it. Click one and you get the span tree — every LLM call, tool invocation, and retrieval, with full inputs and outputs.</p>
-<figure><img src="/posts/images/local-ui-2-traces.png" alt="Traces list in the Local UI" loading="lazy"><figcaption>Every run, with status, spans, duration, tokens and cost.</figcaption></figure>
+<figure><img src="/posts/images/local-ui-2-traces.webp" alt="Traces list in the Local UI" loading="lazy"><figcaption>Every run, with status, spans, duration, tokens and cost.</figcaption></figure>
 <p>Full-text search works across span inputs and outputs. Type &quot;refund policy&quot; and you find every trace where that phrase appeared in what the agent sent or received. That search runs against a local FTS index — instant, no network round-trip, no per-query cost.</p>
-<figure><img src="/posts/images/local-ui-3-trace-detail.png" alt="Trace detail with the span tree" loading="lazy"><figcaption>Trace detail: the span tree, with full inputs and outputs on every step.</figcaption></figure>
+<figure><img src="/posts/images/local-ui-3-trace-detail.webp" alt="Trace detail with the span tree" loading="lazy"><figcaption>Trace detail: the span tree, with full inputs and outputs on every step.</figcaption></figure>
 <h4>Agent Replay — debug without redeploying</h4>
 <p>Find a trace where the agent went wrong. Click the failing span. Fork it. Change the prompt, the input, the tool response, or the LLM parameters. Rerun from that exact step. See the original and the new output side by side, with the divergence point highlighted.</p>
 <p>No other observability tool does this, cloud or local. They show you what happened. Replay lets you change what happened and see the result. (Earlier posts in this series go deep on it — it's the heart of the series.)</p>
-<figure><img src="/posts/images/local-ui-4-replay.png" alt="Agent Replay in the Local UI" loading="lazy"><figcaption>Replay: fork a failing step, change one variable, rerun from there.</figcaption></figure>
+<figure><img src="/posts/images/local-ui-4-replay.webp" alt="Agent Replay in the Local UI" loading="lazy"><figcaption>Replay: fork a failing step, change one variable, rerun from there.</figcaption></figure>
 <h4>Cost tracking — where your money goes</h4>
 <p>The Analytics page breaks down spend by model, by agent, and by node. You see that 80% of your cost is the research agent calling GPT-4o, and the summarizer on GPT-4o-mini is basically free. You optimize the expensive path and cut your bill.</p>
 <p>Computed on read, from the token counts already in your traces. No cloud aggregation, no data warehouse, no per-event pricing.</p>
-<figure><img src="/posts/images/local-ui-5-analytics.png" alt="Analytics page showing cost by model and agent" loading="lazy"><figcaption>Analytics: spend broken down by model, agent and node, computed from the tokens already in your traces.</figcaption></figure>
+<figure><img src="/posts/images/local-ui-5-analytics.webp" alt="Analytics page showing cost by model and agent" loading="lazy"><figcaption>Analytics: spend broken down by model, agent and node, computed from the tokens already in your traces.</figcaption></figure>
 <h3>One install, not eight</h3>
 <p>Step back from observability for a second and look at what you actually installed.</p>
 <p>To build a production agent today, the usual path is to assemble a stack: an orchestration framework, a separate observability platform, an eval tool, a prompt manager, a vector store for RAG, a guardrails library, and something for durability. Seven or eight tools. Seven or eight APIs to learn. Seven or eight integration points to wire together and keep working as each one ships breaking changes.</p>
@@ -103,7 +105,7 @@ fastaiagent ui</code></pre>
 <h4>But what about the observability tools I already use?</h4>
 <p>There's a fair objection here: there are already excellent open-source tools that give you tracing, eval, prompt management, and a gateway locally, for free, with a huge community. If one of those covers observability, why does it matter that ours is built into the SDK?</p>
 <p>Because those tools observe agents — they don't run them. They're the watching layer wrapped around a separate framework you still have to build and run your agent in. That's a perfectly good design, and they're more mature at pure observability than we are. But it has a hard ceiling: a tool that only watches can't fork a failed step, change one variable, and rerun it. It can't resume an execution after a crash, because it never controlled the execution. It can't block a bad action mid-flight — only flag it afterward. Replay, durability, and runtime guardrails all require owning the execution loop. An observability tool that wraps someone else's framework structurally cannot reach them, no matter how good its dashboards get.</p>
-<figure><img src="/posts/images/observability-vs-harness.png" alt="Observability tool versus agent harness" loading="lazy"><figcaption>Watching an agent is not the same as running it: only the system that owns the execution loop can fork, resume or block.</figcaption></figure>
+<figure><img src="/posts/images/observability-vs-harness.webp" alt="Observability tool versus agent harness" loading="lazy"><figcaption>Watching an agent is not the same as running it: only the system that owns the execution loop can fork, resume or block.</figcaption></figure>
 <p>That's the difference between an observability tool and an agent harness. One shows you what happened. The other ran it — which is why it can also rewind it, recover it, and guard it. We didn't bolt observability onto a framework, and we didn't build observability that wraps a framework. The running and the watching are the same system. That's the whole point.</p>
 <h3>Why this is the right default</h3>
 <p>There's a deeper reason this matters beyond compliance and convenience.</p>
@@ -159,7 +161,7 @@ fastaiagent ui</code></pre>
     <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
       <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
     </sc-if>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><span style="color:var(--accent)">{{ meta.tag }}</span><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
     <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance">{{ meta.title }}</h1>
     <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
     <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
@@ -206,7 +208,7 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = meta.title + ' — FastAIAgent';
+      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {
@@ -223,8 +225,10 @@ class Component extends DCLogic {
     const prev = i > 0 ? list[i - 1] : null;
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
     const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
     return {
       meta, body, error: this.state.error, related, hasRelated: related.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
       inSeries: i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,

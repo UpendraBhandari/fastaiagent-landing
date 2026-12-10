@@ -15,6 +15,8 @@ Upload the contents of this folder to the root of the GitHub Pages branch.
 - feed.xml, sitemap.xml, robots.txt, posts/series.js, blog/ — generated; do not hand-edit
 - blog.html — hand-written, except the post list between the posts:start / posts:end markers, which the build rewrites
 - 404.html — served by GitHub Pages for any missing URL
+- tools/prerender-pages.js — after editing a main page (or nav/footer), rewrites the plain-HTML copy crawlers read; needs Chrome
+- blog/topic/ — generated topic pages (Evaluation, Guardrails, Compliance); topics are declared in tools/build-blog-meta.js
 - .nojekyll — tells GitHub Pages not to run Jekyll
 
 ## Writing a blog post

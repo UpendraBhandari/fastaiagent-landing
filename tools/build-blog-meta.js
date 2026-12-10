@@ -63,6 +63,26 @@ for (let i = 1; i < posts.length; i++) {
   }
 }
 
+// --- topics ---------------------------------------------------------------
+// A topic page collects every post with the same `tag:` at one address, so the
+// site has a page about "AI agent evaluation" as a subject rather than thirty
+// pages each about one incident. Only tags listed here get a page, and only
+// once they have three posts — a page listing one post is a worse copy of it.
+// `name` is the heading and the search title; keep it the phrase people type.
+const TOPICS = {
+  Evaluation: { slug: 'evaluation', name: 'AI agent evaluation',
+    intro: 'How to test an AI agent before a change ships and keep testing it afterwards: datasets and scorers, release gates, LLM judges and how to check them, human review, and online evaluation of live traffic.' },
+  Guardrails: { slug: 'guardrails', name: 'AI agent guardrails',
+    intro: 'Guardrails that stop an agent\'s action instead of logging it afterwards: checks on input, tool calls and output, authored once on the control plane and enforced where the agent runs.' },
+  Compliance: { slug: 'compliance', name: 'AI agent compliance and the EU AI Act',
+    intro: 'What it takes to show an auditor that an AI control actually operated: EU AI Act obligations tied to the agents in production, and evidence produced by the system rather than attested in a meeting.' },
+};
+const topics = Object.entries(TOPICS)
+  .map(([tag, t]) => ({ tag, ...t, posts: posts.filter(p => p.meta.tag === tag),
+                        href: `/blog/topic/${t.slug}/`, url: `${SITE}/blog/topic/${t.slug}/` }))
+  .filter(t => t.posts.length >= 3);
+const topicOf = p => topics.find(t => t.tag === p.meta.tag);
+
 // --- related posts --------------------------------------------------------
 // Half the posts linked to no other post, so a reader (and a crawler) arriving
 // on one had nowhere to go but the index. Each post gets three "Keep reading"
@@ -183,7 +203,7 @@ posts.forEach(p => {
 <article>
 <h1>${esc2(meta.title)}</h1>
 <p>${esc2(desc)}</p>
-<p>${esc2(meta.date)} · ${esc2(meta.author || '')}${meta.tag ? ' · ' + esc2(meta.tag) : ''}</p>
+<p>${esc2(meta.date)} · ${esc2(meta.author || '')}${meta.tag ? ' · ' + (topicOf(p) ? `<a href="${topicOf(p).href}">${esc2(meta.tag)}</a>` : esc2(meta.tag)) : ''}</p>
 ${meta.cover && meta.hero !== 'false' ? `<img src="${esc2(meta.cover.replace(/^\./, ''))}" alt="${esc2(meta.title)}">` : ''}
 ${renderMarkdown(body)}
 </article>
@@ -250,7 +270,9 @@ fs.writeFileSync(path.join(ROOT, 'posts/series.js'),
                              of: Math.max(list.length, ...list.map(q => Number(q.meta.parts) || 0)) })),
     ])), null, 2) + ';\n' +
   'window.FA_RELATED = ' + JSON.stringify(
-    Object.fromEntries(posts.map(p => [p.slug, p.related])), null, 2) + ';\n');
+    Object.fromEntries(posts.map(p => [p.slug, p.related])), null, 2) + ';\n' +
+  'window.FA_TOPICS = ' + JSON.stringify(
+    Object.fromEntries(topics.map(t => [t.tag, { slug: t.slug, name: t.name, count: t.posts.length }])), null, 2) + ';\n');
 
 // --- blog index -----------------------------------------------------------
 // blog.html builds its cards in the browser, so a crawler that does not run
@@ -264,19 +286,72 @@ const indexPath = path.join(ROOT, 'blog.html');
 let index = fs.readFileSync(indexPath, 'utf8');
 const a = index.indexOf(START), b = index.indexOf(END);
 if (a < 0 || b < a) throw new Error('blog.html has lost its posts:start / posts:end markers');
-index = index.slice(0, a) + START + `
+const li = p => `<li><a href="/blog/${p.slug}/">${esc2(p.meta.title)}</a> — ${esc2(p.meta.date)}${p.meta.tag ? ' · ' + esc2(p.meta.tag) : ''}<br>${esc2((p.meta.summary || '').replace(/\s+/g, ' ').trim())}</li>`;
+const listing = (heading, intro, list, links) => START + `
 <div id="prerender">
-<h1>${esc2(TITLE)}</h1>
-<p>${esc2(DESC)}</p>
+<h1>${esc2(heading)}</h1>
+<p>${esc2(intro)}</p>
+<p>${links}</p>
 <ul>
-${posts.map(p => `<li><a href="/blog/${p.slug}/">${esc2(p.meta.title)}</a> — ${esc2(p.meta.date)}${p.meta.tag ? ' · ' + esc2(p.meta.tag) : ''}<br>${esc2((p.meta.summary || '').replace(/\s+/g, ' ').trim())}</li>`).join('\n')}
+${list.map(li).join('\n')}
 </ul>
 </div>
-` + index.slice(b);
+`;
+index = index.slice(0, a) + listing(TITLE, DESC, posts,
+  'Topics: ' + topics.map(t => `<a href="${t.href}">${esc2(t.name)}</a>`).join(' · ')) + index.slice(b);
 fs.writeFileSync(indexPath, index);
-fs.writeFileSync(path.join(ROOT, 'blog', 'index.html'), index
+const rebase = html => html
   .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">')
-  .replace(/(src|href)="\.\//g, '$1="/'));
+  .replace(/(src|href)="\.\//g, '$1="/');
+fs.writeFileSync(path.join(ROOT, 'blog', 'index.html'), rebase(index));
+
+// Topic pages are blog.html with a different head, heading and post list.
+// FA_TOPIC tells the page's own script which posts to show, the same way
+// FA_POST_SLUG tells post.html which article it is.
+const H1 = '>Notes from the harness.</h1>';
+const LEDE = '>Replay, guardrails, evaluation, and what it takes to operate agents in production.</p>';
+const HEAD = /<title>[\s\S]*?(?=<style>\.js #prerender)/;
+[H1, LEDE].forEach(x => { if (index.split(x).length !== 2) throw new Error('blog.html no longer contains exactly one: ' + x); });
+if (!HEAD.test(index)) throw new Error('blog.html head block not found (title … prerender style)');
+topics.forEach(t => {
+  const title = `${t.name.charAt(0).toUpperCase() + t.name.slice(1)} — FastAIAgent Blog`;
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'CollectionPage', name: title, url: t.url, description: t.intro,
+      isPartOf: { '@type': 'Blog', name: TITLE, url: SITE + '/blog.html' },
+      hasPart: t.posts.map(p => ({ '@type': 'BlogPosting', headline: p.meta.title, url: p.url })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'FastAIAgent', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE + '/blog.html' },
+      { '@type': 'ListItem', position: 3, name: t.name, item: t.url } ] },
+  ] }).replace(/</g, '\\u003c');
+  const head = [
+    `<title>${esc2(title)}</title>`,
+    `<meta name="description" content="${esc2(t.intro)}">`,
+    `<link rel="canonical" href="${t.url}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:title" content="${esc2(title)}">`,
+    `<meta property="og:description" content="${esc2(t.intro)}">`,
+    `<meta property="og:url" content="${t.url}">`,
+    `<meta property="og:image" content="${SITE}/assets/social-default.jpg">`,
+    `<meta property="og:site_name" content="FastAIAgent">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${esc2(title)}">`,
+    `<meta name="twitter:description" content="${esc2(t.intro)}">`,
+    `<meta name="twitter:image" content="${SITE}/assets/social-default.jpg">`,
+    `<script type="application/ld+json">${ld}</script>`,
+    `<script>window.FA_TOPIC=${JSON.stringify(t.tag)}</script>`,
+  ].join('\n') + '\n';
+  const a2 = index.indexOf(START), b2 = index.indexOf(END);
+  const page = (index.slice(0, a2) + listing(t.name, t.intro, t.posts,
+      '<a href="/blog.html">All posts</a>') + index.slice(b2))
+    .replace(HEAD, () => head)
+    .replace(H1, () => '>' + esc2(t.name.charAt(0).toUpperCase() + t.name.slice(1)) + '.</h1>')
+    .replace(LEDE, () => '>' + esc2(t.intro) + '</p>');
+  const dir = path.join(ROOT, 'blog', 'topic', t.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), rebase(page));
+});
+console.log(`blog/topic/  ${topics.map(t => `${t.slug} (${t.posts.length})`).join(', ')}`);
 console.log(`blog.html    ${posts.length} crawlable links, also served at /blog/`);
 
 // --- feed.xml -------------------------------------------------------------
@@ -311,6 +386,12 @@ const urls = [
     <changefreq>weekly</changefreq>
     <priority>${pri}</priority>
   </url>`),
+  ...topics.map(t => `  <url>
+    <loc>${esc(t.url)}</loc>
+    <lastmod>${new Date(Math.max(...t.posts.map(p => p.updated))).toISOString().slice(0, 10)}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>`),
   ...posts.map(p => `  <url>
     <loc>${esc(p.url)}</loc>
     <lastmod>${p.updated.toISOString().slice(0, 10)}</lastmod>
@@ -329,8 +410,14 @@ ${urls}
 fs.writeFileSync(path.join(ROOT, 'robots.txt'),
   `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
+// The main pages carry a pre-rendered copy too, written by a separate tool
+// because it needs Chrome. Nothing else notices when one goes stale.
+const pre = require('./prerender-pages.js');
+pre.PAGES.filter(pre.stale).forEach(f =>
+  console.warn(`WARNING      ${f} changed since its crawler copy was made — run: node tools/prerender-pages.js`));
+
 console.log(`feed.xml     ${posts.length} posts`);
-console.log(`sitemap.xml  ${PAGES.length + posts.length} urls`);
+console.log(`sitemap.xml  ${PAGES.length + topics.length + posts.length} urls`);
 console.log('robots.txt   written');
 Object.entries(series).forEach(([name, list]) =>
   console.log(`series.js    ${list.length} parts — ${name}`));

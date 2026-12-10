@@ -595,3 +595,20 @@ window.FA_RELATED = {
     }
   ]
 };
+window.FA_TOPICS = {
+  "Evaluation": {
+    "slug": "evaluation",
+    "name": "AI agent evaluation",
+    "count": 7
+  },
+  "Guardrails": {
+    "slug": "guardrails",
+    "name": "AI agent guardrails",
+    "count": 4
+  },
+  "Compliance": {
+    "slug": "compliance",
+    "name": "AI agent compliance and the EU AI Act",
+    "count": 4
+  }
+};

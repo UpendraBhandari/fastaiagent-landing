@@ -1,5 +1,6 @@
 ---
 title: Guardrails Aren't Just About What Goes Into Your Agent
+seo_title: AI Agent Guardrails for Input, Tool Calls and Output
 date: Aug 27, 2026
 tag: Guardrails
 kind: video

@@ -1,5 +1,6 @@
 ---
 title: Every Agent Run Has a Flight Recorder
+seo_title: AI Agent Tracing: Every Model Call, Tool Call and Cost
 date: Sep 25, 2026
 tag: Observability
 kind: video

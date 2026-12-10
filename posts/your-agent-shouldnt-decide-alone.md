@@ -1,5 +1,6 @@
 ---
 title: Your Agent Shouldn't Decide Alone. Here's How to Keep a Human in Command.
+seo_title: Human-in-the-Loop AI Agents: Long-Running Approvals
 date: Jun 18, 2026
 tag: HITL
 minutes: 8
@@ -30,7 +31,7 @@ Most frameworks give you only the first. FastAIAgent gives you both.
 
 ## Approach 1: blocking HITL, for fast approvals
 
-![Blocking approval flow](/posts/images/hitl-1-blocking.png "Blocking approval: fine for seconds, painful for long waits. The process stays live — session open, threads occupied, cost accruing — while the approver is in another timezone.")
+![Blocking approval flow](/posts/images/hitl-1-blocking.webp "Blocking approval: fine for seconds, painful for long waits. The process stays live — session open, threads occupied, cost accruing — while the approver is in another timezone.")
 
 When a human is in the loop in real time, you attach an approval gate as a node and hand the executor a handler. The handler runs in-process and blocks until it returns a decision.
 
@@ -58,7 +59,7 @@ But a blocking handler cannot wait three days. For that, you suspend.
 
 ## Approach 2: suspending interrupt, for long waits
 
-![Suspend and resume flow](/posts/images/hitl-2-suspend-resume.png "Suspend and resume: the workflow checkpoints, the process exits, and hours or days later it picks up exactly where it left off.")
+![Suspend and resume flow](/posts/images/hitl-2-suspend-resume.webp "Suspend and resume: the workflow checkpoints, the process exits, and hours or days later it picks up exactly where it left off.")
 
 `interrupt()` doesn't block. It suspends the entire workflow, writes a checkpoint, records a pending interrupt, and lets the process exit cleanly. The agent is frozen, on disk, costing nothing. A separate signal — hours or days later — resumes it.
 
@@ -106,7 +107,7 @@ On resume, the workflow re-enters the same node. This time `interrupt()` doesn't
 
 A suspended execution can be resumed through whichever channel fits your system.
 
-![The three resume channels](/posts/images/hitl-3-resume-channels.png "One suspended execution, three ways to resume it: Python for code-driven flows, HTTP for a web app or approval service, CLI for an operator at a terminal.")
+![The three resume channels](/posts/images/hitl-3-resume-channels.webp "One suspended execution, three ways to resume it: Python for code-driven flows, HTTP for a web app or approval service, CLI for an operator at a terminal.")
 
 Python, for code-driven flows:
 
@@ -137,7 +138,7 @@ That matters in production, where a single request can fan out across several ag
 
 ## The production details that actually bite
 
-![Built for production: atomic claim, durable state, no double approval](/posts/images/hitl-4-production.png "Two approval attempts, one atomic claim, exactly one winner — and durable state that survives a restart.")
+![Built for production: atomic claim, durable state, no double approval](/posts/images/hitl-4-production.webp "Two approval attempts, one atomic claim, exactly one winner — and durable state that survives a restart.")
 
 Three things separate a demo from something you'd run for real.
 

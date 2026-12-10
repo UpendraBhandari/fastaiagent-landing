@@ -1,5 +1,6 @@
 ---
 title: Guarded at the Edge. Governed from the Plane.
+seo_title: AI Agent Guardrails: Central Policy, Edge Enforcement
 date: Sep 30, 2026
 tag: Guardrails
 kind: video

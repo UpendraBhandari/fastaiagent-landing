@@ -1,5 +1,6 @@
 ---
 title: Everyone in the room said yes.
+seo_title: How Enterprise AI Compliance Actually Works Today
 date: Oct 18, 2026
 tag: Compliance
 kind: video

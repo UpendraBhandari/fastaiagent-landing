@@ -1,5 +1,6 @@
 ---
 title: Every Eval Trusts an LLM Judge. Who Checks the Judge?
+seo_title: How to Calibrate an LLM Judge Against Human Labels
 date: Oct 14, 2026
 tag: AutoLLM · SDK
 kind: video

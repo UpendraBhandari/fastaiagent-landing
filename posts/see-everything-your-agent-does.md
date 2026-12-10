@@ -1,5 +1,6 @@
 ---
 title: I See Everything My Agent Does. In My Own Environment. No Cloud Account.
+seo_title: Local AI Agent Observability: Free, No Cloud Account
 date: Jun 4, 2026
 tag: Observability
 minutes: 9
@@ -23,7 +24,7 @@ fastaiagent ui
 
 Your browser opens to localhost:7842. Every trace, prompt, eval, and guardrail event your agent has produced is right there. No account. No API key. No data leaving your machine.
 
-![The FastAIAgent Local UI home page](/posts/images/local-ui-1-home.png "The Local UI on first run — traces, eval runs, approvals and failures, with no account to create.")
+![The FastAIAgent Local UI home page](/posts/images/local-ui-1-home.webp "The Local UI on first run — traces, eval runs, approvals and failures, with no account to create.")
 
 That difference isn't convenience. It's a different philosophy about whose data this is.
 
@@ -87,11 +88,11 @@ The Local UI has fifteen-plus surfaces. Here are the three that show why this ap
 
 Every `agent.run()` produces a trace. Open the Traces page and you see the full list: trace name, status, duration, tokens, cost, and the framework that produced it. Click one and you get the span tree — every LLM call, tool invocation, and retrieval, with full inputs and outputs.
 
-![Traces list in the Local UI](/posts/images/local-ui-2-traces.png "Every run, with status, spans, duration, tokens and cost.")
+![Traces list in the Local UI](/posts/images/local-ui-2-traces.webp "Every run, with status, spans, duration, tokens and cost.")
 
 Full-text search works across span inputs and outputs. Type "refund policy" and you find every trace where that phrase appeared in what the agent sent or received. That search runs against a local FTS index — instant, no network round-trip, no per-query cost.
 
-![Trace detail with the span tree](/posts/images/local-ui-3-trace-detail.png "Trace detail: the span tree, with full inputs and outputs on every step.")
+![Trace detail with the span tree](/posts/images/local-ui-3-trace-detail.webp "Trace detail: the span tree, with full inputs and outputs on every step.")
 
 ### Agent Replay — debug without redeploying
 
@@ -99,7 +100,7 @@ Find a trace where the agent went wrong. Click the failing span. Fork it. Change
 
 No other observability tool does this, cloud or local. They show you what happened. Replay lets you change what happened and see the result. (Earlier posts in this series go deep on it — it's the heart of the series.)
 
-![Agent Replay in the Local UI](/posts/images/local-ui-4-replay.png "Replay: fork a failing step, change one variable, rerun from there.")
+![Agent Replay in the Local UI](/posts/images/local-ui-4-replay.webp "Replay: fork a failing step, change one variable, rerun from there.")
 
 ### Cost tracking — where your money goes
 
@@ -107,7 +108,7 @@ The Analytics page breaks down spend by model, by agent, and by node. You see th
 
 Computed on read, from the token counts already in your traces. No cloud aggregation, no data warehouse, no per-event pricing.
 
-![Analytics page showing cost by model and agent](/posts/images/local-ui-5-analytics.png "Analytics: spend broken down by model, agent and node, computed from the tokens already in your traces.")
+![Analytics page showing cost by model and agent](/posts/images/local-ui-5-analytics.webp "Analytics: spend broken down by model, agent and node, computed from the tokens already in your traces.")
 
 ## One install, not eight
 
@@ -131,7 +132,7 @@ There's a fair objection here: there are already excellent open-source tools tha
 
 Because those tools observe agents — they don't run them. They're the watching layer wrapped around a separate framework you still have to build and run your agent in. That's a perfectly good design, and they're more mature at pure observability than we are. But it has a hard ceiling: a tool that only watches can't fork a failed step, change one variable, and rerun it. It can't resume an execution after a crash, because it never controlled the execution. It can't block a bad action mid-flight — only flag it afterward. Replay, durability, and runtime guardrails all require owning the execution loop. An observability tool that wraps someone else's framework structurally cannot reach them, no matter how good its dashboards get.
 
-![Observability tool versus agent harness](/posts/images/observability-vs-harness.png "Watching an agent is not the same as running it: only the system that owns the execution loop can fork, resume or block.")
+![Observability tool versus agent harness](/posts/images/observability-vs-harness.webp "Watching an agent is not the same as running it: only the system that owns the execution loop can fork, resume or block.")
 
 That's the difference between an observability tool and an agent harness. One shows you what happened. The other ran it — which is why it can also rewind it, recover it, and guard it. We didn't bolt observability onto a framework, and we didn't build observability that wraps a framework. The running and the watching are the same system. That's the whole point.
 

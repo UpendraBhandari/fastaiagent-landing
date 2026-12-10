@@ -1,5 +1,6 @@
 ---
 title: Your Agent Needs Transactions, Not Just Tools
+seo_title: ACID Transactions for AI Agents: Durable Tool Calls
 date: May 29, 2026
 tag: Durability
 minutes: 7

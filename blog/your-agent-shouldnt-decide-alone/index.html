@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="your-agent-shouldnt-decide-alone"</script>
-<title>Your Agent Shouldn't Decide Alone. Here's How to Keep a Human in Command. — FastAIAgent</title>
+<title>Human-in-the-Loop AI Agents: Long-Running Approvals — FastAIAgent</title>
 <meta name="description" content="The hard part of human-in-the-loop isn't letting a human approve. It's letting them approve later — hours or days later, on a different machine — without holding a live process hostage the whole time.">
 <link rel="canonical" href="https://fastaiagent.net/blog/your-agent-shouldnt-decide-alone/">
 <meta property="og:type" content="article">
@@ -54,7 +56,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <p><strong>Hours or days:</strong> the approver is in another timezone, in a meeting, asleep. No process can or should stay alive that long. You need to suspend the agent entirely — persist its state, let the process exit — and resume it later when the human responds.</p>
 <p>Most frameworks give you only the first. FastAIAgent gives you both.</p>
 <h3>Approach 1: blocking HITL, for fast approvals</h3>
-<figure><img src="/posts/images/hitl-1-blocking.png" alt="Blocking approval flow" loading="lazy"><figcaption>Blocking approval: fine for seconds, painful for long waits. The process stays live — session open, threads occupied, cost accruing — while the approver is in another timezone.</figcaption></figure>
+<figure><img src="/posts/images/hitl-1-blocking.webp" alt="Blocking approval flow" loading="lazy"><figcaption>Blocking approval: fine for seconds, painful for long waits. The process stays live — session open, threads occupied, cost accruing — while the approver is in another timezone.</figcaption></figure>
 <p>When a human is in the loop in real time, you attach an approval gate as a node and hand the executor a handler. The handler runs in-process and blocks until it returns a decision.</p>
 <pre><code class="lang-python">from fastaiagent import Chain
 
@@ -74,7 +76,7 @@ result = chain.execute(
 <p>The handler blocks the run until the human decides. If you don't supply one, the gate auto-approves — useful for tests and local development. This is the right tool when the wait is measured in seconds and a live process is no burden.</p>
 <p>But a blocking handler cannot wait three days. For that, you suspend.</p>
 <h3>Approach 2: suspending interrupt, for long waits</h3>
-<figure><img src="/posts/images/hitl-2-suspend-resume.png" alt="Suspend and resume flow" loading="lazy"><figcaption>Suspend and resume: the workflow checkpoints, the process exits, and hours or days later it picks up exactly where it left off.</figcaption></figure>
+<figure><img src="/posts/images/hitl-2-suspend-resume.webp" alt="Suspend and resume flow" loading="lazy"><figcaption>Suspend and resume: the workflow checkpoints, the process exits, and hours or days later it picks up exactly where it left off.</figcaption></figure>
 <p><code>interrupt()</code> doesn't block. It suspends the entire workflow, writes a checkpoint, records a pending interrupt, and lets the process exit cleanly. The agent is frozen, on disk, costing nothing. A separate signal — hours or days later — resumes it.</p>
 <pre><code class="lang-python">from fastaiagent import Chain, Resume, interrupt
 
@@ -108,7 +110,7 @@ print(result.status)   # &quot;completed&quot;</code></pre>
 <p>On resume, the workflow re-enters the same node. This time <code>interrupt()</code> doesn't raise — it returns the <code>Resume</code> you supplied. The agent continues as if the human had answered instantly, except no process waited and no compute was burned in between.</p>
 <h3>Driving the resume — three ways</h3>
 <p>A suspended execution can be resumed through whichever channel fits your system.</p>
-<figure><img src="/posts/images/hitl-3-resume-channels.png" alt="The three resume channels" loading="lazy"><figcaption>One suspended execution, three ways to resume it: Python for code-driven flows, HTTP for a web app or approval service, CLI for an operator at a terminal.</figcaption></figure>
+<figure><img src="/posts/images/hitl-3-resume-channels.webp" alt="The three resume channels" loading="lazy"><figcaption>One suspended execution, three ways to resume it: Python for code-driven flows, HTTP for a web app or approval service, CLI for an operator at a terminal.</figcaption></figure>
 <p>Python, for code-driven flows:</p>
 <pre><code class="lang-python">chain.aresume(&quot;refund-abc&quot;, resume_value=Resume(approved=True, metadata={&quot;approver&quot;: &quot;alice&quot;}))</code></pre>
 <p>HTTP, for a web app or an external approval service:</p>
@@ -121,7 +123,7 @@ print(result.status)   # &quot;completed&quot;</code></pre>
 <p>The interrupt isn't a Chain-only feature. It fires the same way inside an Agent, a Swarm, and a Supervisor team. When the agent that pauses is nested — a worker under a supervisor, calling a tool — the pending interrupt records the full path, so you know exactly which agent, in which team, is waiting on which action.</p>
 <p>That matters in production, where a single request can fan out across several agents and you need to know precisely where the human is in command.</p>
 <h3>The production details that actually bite</h3>
-<figure><img src="/posts/images/hitl-4-production.png" alt="Built for production: atomic claim, durable state, no double approval" loading="lazy"><figcaption>Two approval attempts, one atomic claim, exactly one winner — and durable state that survives a restart.</figcaption></figure>
+<figure><img src="/posts/images/hitl-4-production.webp" alt="Built for production: atomic claim, durable state, no double approval" loading="lazy"><figcaption>Two approval attempts, one atomic claim, exactly one winner — and durable state that survives a restart.</figcaption></figure>
 <p>Three things separate a demo from something you'd run for real.</p>
 <p><strong>Two people can't double-approve.</strong> If a manager clicks approve in the UI at the same moment an automated service calls the resume endpoint, you cannot run the workflow twice. When a resume fires, the first operation is an <a href="/blog/your-agent-needs-transactions/">atomic claim</a> of the pending interrupt — <code>DELETE ... RETURNING</code> on Postgres, a guarded transaction on SQLite. Exactly one caller wins. The loser gets an <code>AlreadyResumed</code> error, and the HTTP route returns a 409. No double refund from a resume race.</p>
 <p><strong>It survives restarts.</strong> Because the suspended state is a checkpoint on disk, not memory, the resume can happen on a different process than the one that paused. Pause on one pod, approve through the UI, resume on whatever pod picks it up. The store doesn't care which.</p>
@@ -184,7 +186,7 @@ print(result.status)   # &quot;completed&quot;</code></pre>
     <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
       <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
     </sc-if>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><span style="color:var(--accent)">{{ meta.tag }}</span><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
     <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance">{{ meta.title }}</h1>
     <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
     <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
@@ -231,7 +233,7 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = meta.title + ' — FastAIAgent';
+      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {
@@ -248,8 +250,10 @@ class Component extends DCLogic {
     const prev = i > 0 ? list[i - 1] : null;
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
     const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
     return {
       meta, body, error: this.state.error, related, hasRelated: related.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
       inSeries: i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,

@@ -1,5 +1,6 @@
 ---
 title: Your Labels Already Know the Better Prompt
+seo_title: Prompt Optimization from Human Labels with AutoLLM
 date: Oct 11, 2026
 tag: AutoLLM · SDK
 kind: video

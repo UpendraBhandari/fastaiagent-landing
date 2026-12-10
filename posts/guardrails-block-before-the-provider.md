@@ -1,5 +1,6 @@
 ---
 title: Guardrails That Log Violations After the Fact Are Just Dashboards
+seo_title: LLM Guardrails That Block Before the Provider Sees Data
 date: Aug 20, 2026
 tag: Guardrails
 kind: video

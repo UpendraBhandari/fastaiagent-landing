@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="every-production-failure-becomes-a-test"</script>
-<title>Every Production Failure Should Become a Test. One Click. — FastAIAgent</title>
+<title>Turn AI Agent Production Failures into Regression Tests — FastAIAgent</title>
 <meta name="description" content="Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.">
 <link rel="canonical" href="https://fastaiagent.net/blog/every-production-failure-becomes-a-test/">
 <meta property="og:type" content="article">
@@ -172,17 +174,17 @@ print(results.summary())
 <h3>The same loop, in the browser</h3>
 <p>Everything above works in the Local UI too. No code required for the debugging-to-test flow.</p>
 <p><strong>1. Traces page</strong> — find the failing trace, click to open.</p>
-<figure><img src="/posts/images/replay-loop-1-traces.png" alt="Local UI traces list" loading="lazy"><figcaption>Traces page: every run with status, spans, duration, tokens and cost.</figcaption></figure>
+<figure><img src="/posts/images/replay-loop-1-traces.webp" alt="Local UI traces list" loading="lazy"><figcaption>Traces page: every run with status, spans, duration, tokens and cost.</figcaption></figure>
 <p><strong>2. Replay view</strong> — click the failing span, then Fork here.</p>
-<figure><img src="/posts/images/replay-loop-2-fork-span.png" alt="Replay view with a span selected" loading="lazy"><figcaption>Replay view: step through the span tree and fork at the step that went wrong.</figcaption></figure>
+<figure><img src="/posts/images/replay-loop-2-fork-span.webp" alt="Replay view with a span selected" loading="lazy"><figcaption>Replay view: step through the span tree and fork at the step that went wrong.</figcaption></figure>
 <p><strong>3. Fork dialog</strong> — edit the prompt (or input, or tool response, or LLM params), then rerun from this step.</p>
-<figure><img src="/posts/images/replay-loop-3-fork-dialog.png" alt="Fork dialog" loading="lazy"><figcaption>Fork dialog: change the prompt, the input, the tool response or the model params, then rerun from that step.</figcaption></figure>
+<figure><img src="/posts/images/replay-loop-3-fork-dialog.webp" alt="Fork dialog" loading="lazy"><figcaption>Fork dialog: change the prompt, the input, the tool response or the model params, then rerun from that step.</figcaption></figure>
 <p><strong>4. Comparison view</strong> — original vs fixed output, side by side, with &quot;diverged at step N&quot;.</p>
-<figure><img src="/posts/images/replay-loop-4-comparison.png" alt="Comparison view" loading="lazy"><figcaption>Comparison view: original and fixed output side by side, with the divergence point marked.</figcaption></figure>
+<figure><img src="/posts/images/replay-loop-4-comparison.webp" alt="Comparison view" loading="lazy"><figcaption>Comparison view: original and fixed output side by side, with the divergence point marked.</figcaption></figure>
 <p><strong>5. Save as regression test</strong> — one button, appended to the regression dataset.</p>
-<figure><img src="/posts/images/replay-loop-5-save-test.png" alt="Save as regression test" loading="lazy"><figcaption>One button turns the verified fix into a permanent case in the regression dataset.</figcaption></figure>
+<figure><img src="/posts/images/replay-loop-5-save-test.webp" alt="Save as regression test" loading="lazy"><figcaption>One button turns the verified fix into a permanent case in the regression dataset.</figcaption></figure>
 <p><strong>6. Eval Runs page</strong> — run the eval, see the new case.</p>
-<figure><img src="/posts/images/replay-loop-6-eval-runs.png" alt="Eval runs page" loading="lazy"><figcaption>Eval Runs: the regression suite with its pass rate and quality trend over time.</figcaption></figure>
+<figure><img src="/posts/images/replay-loop-6-eval-runs.webp" alt="Eval runs page" loading="lazy"><figcaption>Eval Runs: the regression suite with its pass rate and quality trend over time.</figcaption></figure>
 <p>The whole flow is visual, interactive, and produces a permanent artifact. An engineer who has never written a JSONL line in their life can contribute to the regression suite.</p>
 <h3>What this means for your team</h3>
 <p>The difference between &quot;we test our agents&quot; and &quot;our agents get better from every failure&quot; is the automation of step 4 — turning a debugging session into a test case without friction.</p>
@@ -238,7 +240,7 @@ print(results.summary())
     <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
       <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
     </sc-if>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><span style="color:var(--accent)">{{ meta.tag }}</span><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
     <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance">{{ meta.title }}</h1>
     <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
     <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
@@ -285,7 +287,7 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = meta.title + ' — FastAIAgent';
+      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {
@@ -302,8 +304,10 @@ class Component extends DCLogic {
     const prev = i > 0 ? list[i - 1] : null;
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
     const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
     return {
       meta, body, error: this.state.error, related, hasRelated: related.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
       inSeries: i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,

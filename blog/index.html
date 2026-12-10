@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>FastAIAgent Blog — AI Agent Evaluation, Guardrails, Observability</title>
 <meta name="description" content="Notes from building the open agent harness: replay, guardrails, evaluation, and operating agents in production.">
 <link rel="canonical" href="https://fastaiagent.net/blog.html">
@@ -28,6 +30,7 @@
 <div id="prerender">
 <h1>FastAIAgent Blog</h1>
 <p>Notes from the harness: replay, guardrails, evaluation, and what it takes to operate agents in production.</p>
+<p>Topics: <a href="/blog/topic/evaluation/">AI agent evaluation</a> · <a href="/blog/topic/guardrails/">AI agent guardrails</a> · <a href="/blog/topic/compliance/">AI agent compliance and the EU AI Act</a></p>
 <ul>
 <li><a href="/blog/five-real-cases-in-a-hundred-tests-out/">Five real cases in. A hundred tests out.</a> — Nov 6, 2026 · Evaluation<br>Your best test data is already in production. Here is how FastAIAgent Enterprise turns a handful of real traces into a test set, in screenshots from a real run.</li>
 <li><a href="/blog/frameworks-on-the-plane/">Keep your LangChain and CrewAI agents. Govern them anyway.</a> — Nov 3, 2026 · Integrations<br>You don't have to rewrite an agent to put it under central control. LangChain, LangGraph and CrewAI agents on the FastAIAgent plane, observed with stock OpenTelemetry and governed with the SDK as a library — in screenshots from a real run.</li>
@@ -81,6 +84,11 @@
       <h1 style="font-family:var(--display);font-size:clamp(42px,6vw,80px);font-weight:700;letter-spacing:-.04em;line-height:.96;margin:18px 0 0;max-width:18ch;text-wrap:balance">Notes from the harness.</h1>
       <p style="font-size:17px;line-height:1.55;color:var(--ink-2);max-width:54ch;margin:22px 0 0">Replay, guardrails, evaluation, and what it takes to operate agents in production.</p>
       <a href="/feed.xml" style="display:inline-flex;align-items:center;gap:7px;margin-top:18px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)" style-hover="color:var(--accent)">RSS feed →</a>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:28px">
+        <sc-for list="{{ topics }}" as="t" hint-placeholder-count="4">
+          <a href="{{ t.href }}" style="padding:7px 13px;border:1px solid {{ t.border }};border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:{{ t.color }}" style-hover="border-color:var(--accent);color:var(--accent)">{{ t.label }}</a>
+        </sc-for>
+      </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:56px">
       <sc-for list="{{ posts }}" as="p" hint-placeholder-count="3">
@@ -112,13 +120,19 @@ class Component extends DCLogic {
   }
   renderVals() {
     const S = window.FA_SERIES || {};
-    const posts = this.state.posts.map(m => {
+    // Topic pages (/blog/topic/<slug>/) are this page with FA_TOPIC set by the build.
+    const topic = window.FA_TOPIC || '';
+    const T = window.FA_TOPICS || {};
+    const chip = (label, href, on) => ({ label, href, border: on ? 'var(--accent)' : 'var(--line-2)', color: on ? 'var(--accent)' : 'var(--ink-2)' });
+    const topics = Object.keys(T).length ? [chip('All posts', '/blog.html', !topic),
+      ...Object.entries(T).map(([tag, t]) => chip(tag + ' · ' + t.count, '/blog/topic/' + t.slug + '/', tag === topic))] : [];
+    const posts = this.state.posts.filter(m => !topic || m.tag === topic).map(m => {
       const list = (m.series && S[m.series]) || [];
       return { ...m, href: '/blog/' + m.slug + '/', hasCover: !!m.cover,
                inSeries: list.length > 0, seriesTotal: (list[0] && list[0].of) || list.length,
                isVideo: m.kind === 'video' };
     });
-    return { posts, empty: this.state.loaded && posts.length === 0 };
+    return { posts, topics, empty: this.state.loaded && posts.length === 0 };
   }
 }
 </script>

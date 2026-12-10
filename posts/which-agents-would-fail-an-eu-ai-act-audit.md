@@ -1,5 +1,6 @@
 ---
 title: Which of Your AI Agents Would Fail an EU AI Act Audit Today?
+seo_title: EU AI Act Audit for AI Agents: Evidence from Production
 date: Sep 13, 2026
 tag: Compliance
 kind: video

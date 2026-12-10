@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="evidence-not-attestation"</script>
-<title>Evidence, not attestation — FastAIAgent</title>
+<title>EU AI Act Compliance Evidence, Not Attestation — FastAIAgent</title>
 <meta name="description" content="An auditor does not want a signed claim that a control exists. They want the record that it ran. Compliance evidence produced by the system rather than asserted about it.">
 <link rel="canonical" href="https://fastaiagent.net/blog/evidence-not-attestation/">
 <meta property="og:type" content="article">
@@ -42,7 +44,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <article>
 <h1>Evidence, not attestation</h1>
 <p>An auditor does not want a signed claim that a control exists. They want the record that it ran. Compliance evidence produced by the system rather than asserted about it.</p>
-<p>Sep 6, 2026 · Upendra Bhandari · Compliance</p>
+<p>Sep 6, 2026 · Upendra Bhandari · <a href="/blog/topic/compliance/">Compliance</a></p>
 <img src="/posts/images/evidence-cover.jpg" alt="Evidence, not attestation">
 <h3>EU AI Act obligations bound to the agents actually running</h3>
 <p>When a supervisor asks &quot;show me that this control was operating on 14 March&quot;, most AI Act compliance programme cannot answer. Not because nobody did the work — because the work lives in documents that were never connected to the systems they describe.</p>
@@ -50,16 +52,16 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <p>The AI Act makes it harder still, because Articles 12, 14 and 72 do not ask for descriptions. Record-keeping, human oversight and post-market monitoring are runtime properties. You cannot document human oversight into existence: either a run paused, a named person decided, and there is a record of it — or it did not happen.</p>
 <h3>How it works</h3>
 <p>An agent runs, and its traces, guardrail checks, evaluation runs and human approvals arrive in the plane — the same telemetry your platform team already uses for debugging. That agent belongs to a registered AI system, classified once, and the classification decides which obligations apply. A compliance lead records a verdict on each and attaches the runs behind it.</p>
-<figure><img src="/posts/images/evidence-1.png" alt="Compliance evidence in the FastAIAgent console" loading="lazy"></figure>
+<figure><img src="/posts/images/evidence-1.webp" alt="Compliance evidence in the FastAIAgent console" loading="lazy"></figure>
 <h3>1 · The register is the running system</h3>
 <p>Not a spreadsheet row that may no longer correspond to anything. An AI system is a named group of the agents and chains that actually run — here the whole Hiring project, so new agents added to it follow automatically. One agent belongs to exactly one system, enforced by a database constraint.</p>
-<figure><img src="/posts/images/evidence-2.png" alt="Compliance evidence in the FastAIAgent console" loading="lazy"><figcaption>Member chips are live agents and chains; dashed chips follow via a project scope.</figcaption></figure>
+<figure><img src="/posts/images/evidence-2.webp" alt="Compliance evidence in the FastAIAgent console" loading="lazy"><figcaption>Member chips are live agents and chains; dashed chips follow via a project scope.</figcaption></figure>
 <h3>2 · Obligations are derived, and the derivation is on the record</h3>
 <p>The classification comes from a deterministic rule engine — keyword matching plus a five-question assessment, no model, no LLM — so it re-runs to the same answer in front of a regulator. Stored with it: the tier, the confidence, and the reasoning in plain words. That classification then decides the obligation set — 58 of 65 controls for a high-risk provider, 22 for a deployer, 10 for limited-risk.</p>
-<figure><img src="/posts/images/evidence-3.png" alt="Compliance evidence in the FastAIAgent console" loading="lazy"><figcaption>Classification, reasoning and confidence; the derived obligation count; the members it applies to.</figcaption></figure>
+<figure><img src="/posts/images/evidence-3.webp" alt="Compliance evidence in the FastAIAgent console" loading="lazy"><figcaption>Classification, reasoning and confidence; the derived obligation count; the members it applies to.</figcaption></figure>
 <h3>3 · Evidence is the actual run</h3>
 <p>Left: every runtime record the plane ingested from this system's own members, not a global list to search. Right: what is attached, grouped by the obligation it backs — Article 14 human oversight backed by an actual human-in-the-loop approval, Article 13 by a real prompt approval. Each item says &quot;snapshot frozen at tag time&quot;: the record is copied server-side by re-reading the source, so a browser can never assert what a run said.</p>
-<figure><img src="/posts/images/evidence-4.png" alt="Compliance evidence in the FastAIAgent console" loading="lazy"><figcaption>The member-scoped signal feed on the left, obligations and their attached records on the right.</figcaption></figure>
+<figure><img src="/posts/images/evidence-4.webp" alt="Compliance evidence in the FastAIAgent console" loading="lazy"><figcaption>The member-scoped signal feed on the left, obligations and their attached records on the right.</figcaption></figure>
 <p>Evidence is also protected. Deleting a record that backs an obligation is refused, and the refusal names what it would break — this is the live response:</p>
 <pre><code>DELETE /api/v1/agents/{agent_id}/eval-runs/{run_id}   →  HTTP 409
 
@@ -78,16 +80,16 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <p>Months later the judge call starts timing out. Nothing throws, nothing pages anyone, and the agent keeps answering. What reaches the plane is errored = True and passed = True — passed only because the policy says allow.</p>
 <p>The trace says passed. Only errored reveals that nothing was actually checked while output kept going to candidates. Any dashboard reading the verdict alone shows green. The plane joins errored to the guardrail's registered on_error policy, and that combination — degraded check, fail-open policy, traffic still flowing — becomes the finding below.</p>
 <p>Nothing on this screen was typed by a person. A sweep runs every fifteen minutes, and severity is scaled by the system's own risk tier — which is why the same class of failure is critical on the high-risk Hiring Assistant and medium on the limited-risk Support Desk. A guardrail that blocks is the control working and produces no finding; only a degraded one does.</p>
-<figure><img src="/posts/images/evidence-5.png" alt="Compliance evidence in the FastAIAgent console" loading="lazy"><figcaption>Two findings, neither filed by a human, each naming its system, article and control.</figcaption></figure>
+<figure><img src="/posts/images/evidence-5.webp" alt="Compliance evidence in the FastAIAgent console" loading="lazy"><figcaption>Two findings, neither filed by a human, each naming its system, article and control.</figcaption></figure>
 <h3>5 · The record itself is verifiable</h3>
 <p>Every compliance act — registration, classification, each verdict, each evidence attach or detach, each finding — is appended to a per-tenant SHA-256 hash chain, in the same database transaction as the act itself. You cannot do the thing without creating the record.</p>
-<figure><img src="/posts/images/evidence-6.png" alt="Compliance evidence in the FastAIAgent console" loading="lazy"><figcaption>The ledger, with the integrity check re-run on load.</figcaption></figure>
+<figure><img src="/posts/images/evidence-6.webp" alt="Compliance evidence in the FastAIAgent console" loading="lazy"><figcaption>The ledger, with the integrity check re-run on load.</figcaption></figure>
 <p>The integrity check is an endpoint, not a claim in a brochure. It walks the chain and reports the first row where a hash or a link fails — catching an edit, a deletion or a reordering:</p>
 <pre><code>GET /api/v1/compliance/event-log/verify
   →  {&quot;valid&quot;: true, &quot;total&quot;: 293, &quot;broken_at&quot;: null}</code></pre>
 <p>Stated precisely: this is tamper-evident, not tamper-proof. Nothing physically stops a database administrator from editing a row — the chain is what makes it impossible to do so undetected, which is what an auditor actually needs.</p>
 <h3>What this does not do</h3>
-<figure><img src="/posts/images/evidence-7.png" alt="Compliance evidence in the FastAIAgent console" loading="lazy"></figure>
+<figure><img src="/posts/images/evidence-7.webp" alt="Compliance evidence in the FastAIAgent console" loading="lazy"></figure>
 <p>What a compliance officer can demonstrate here that a spreadsheet cannot: that the thing being assessed is the thing that runs; that the obligation set was derived rather than chosen; that the evidence is the actual record, linked and frozen; that evidence cannot vanish unnoticed; that some breaches surface without anyone looking; and that the record of all of it is verifiable.</p>
 <p>FastAIAgent Enterprise — a control plane for governing AI agents, deployable on-premises or as managed SaaS.</p>
 <p>Check out : <a href="https://fastaiagent.net/" target="_blank" rel="noopener">https://fastaiagent.net/</a></p>
@@ -139,7 +141,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
     <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
       <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
     </sc-if>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><span style="color:var(--accent)">{{ meta.tag }}</span><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
     <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance">{{ meta.title }}</h1>
     <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
     <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
@@ -186,7 +188,7 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = meta.title + ' — FastAIAgent';
+      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {
@@ -203,8 +205,10 @@ class Component extends DCLogic {
     const prev = i > 0 ? list[i - 1] : null;
     const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
     const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
     return {
       meta, body, error: this.state.error, related, hasRelated: related.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
       inSeries: i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,

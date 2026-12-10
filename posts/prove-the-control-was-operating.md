@@ -1,5 +1,6 @@
 ---
 title: Can You Prove That Control Actually Operated?
+seo_title: How to Prove an AI Control Operated at Runtime
 date: Sep 6, 2026
 tag: Compliance
 kind: video

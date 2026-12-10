@@ -1,5 +1,6 @@
 ---
 title: Tests Passed. Production Is Different.
+seo_title: Evaluating AI Agents in Production, After Release
 date: Oct 9, 2026
 tag: Evaluation
 kind: video
