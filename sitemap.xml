@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://fastaiagent.net/blog/topic/evaluation/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -58,6 +58,12 @@
     <loc>https://fastaiagent.net/blog/topic/online-evaluation/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>

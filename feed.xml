@@ -6,7 +6,16 @@
     <description>Notes from the harness: replay, guardrails, evaluation, and what it takes to operate agents in production.</description>
     <language>en</language>
     <atom:link href="https://fastaiagent.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent</title>
+      <link>https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/</link>
+      <guid isPermaLink="true">https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <description>An eval is a dataset, a scorer and a result. Build all three for a support agent — six test cases, built-in scorers, one scorer of your own, and a scorecard that tells a wrong answer from a crash. Runs in minutes, no API key needed.</description>
+      <category>AI Evals</category>
+      <dc:creator>Upendra Bhandari</dc:creator>
+    </item>
     <item>
       <title>What the EU AI Act Requires of Your AI Agents</title>
       <link>https://fastaiagent.net/blog/eu-ai-act-requirements-for-ai-agents/</link>
