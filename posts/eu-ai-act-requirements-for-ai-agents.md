@@ -2,9 +2,14 @@
 title: What the EU AI Act Requires of Your AI Agents
 seo_title: EU AI Act Requirements for AI Agents: What to Log and Prove
 date: Dec 10, 2026
+updated: Dec 11, 2026
 tag: Compliance
 summary: The Act never uses the word agent, and it applies to them anyway. Which of your agents are high-risk, what Articles 12, 14 and 26 ask for while the agent runs, and where the deadlines stand after the 2026 delay.
+seo_description: What the EU AI Act requires of AI agents: which agents are high-risk, what Articles 12, 14 and 26 ask for at runtime, and the deadlines after the 2026 delay.
+keywords: EU AI Act AI agents, high-risk AI systems, Article 12 logging, Article 14 human oversight, Article 26 deployer obligations, AI compliance
 author: Upendra Bhandari
+cover: ./posts/images/eu-ai-act-requirements-for-ai-agents-cover.jpg
+hero: false
 ---
 Does the EU AI Act apply to AI agents? Yes. The Act never uses the word "agent". It regulates AI systems by what they are used for, and an agent is an AI system that also acts. An agent that screens job applicants is high-risk. An agent that answers delivery questions is not — but it still has to tell people they are talking to a machine.
 
@@ -38,7 +43,7 @@ Three things are specific to agents:
 The articles are short. Read for an agent, they come to this:
 
 - **Article 9, risk management.** A continuous process across the system's life, not a document signed at launch. For an agent: an evaluation that re-runs every time the prompt, the model or the tools change.
-- **Article 12, record-keeping.** The system must record events automatically while it operates. For an agent: every model call, every tool call and its arguments, every retrieval, every guardrail verdict — tied to the prompt and model version that produced it.
+- **Article 12, record-keeping.** The system must record events automatically while it operates. For an agent: every model call, every tool call and its arguments, every retrieval, every [guardrail](https://docs.fastaiagent.net/guardrails/) verdict — tied to the prompt and model version that produced it.
 - **Article 13, transparency to deployers.** Whoever uses the system must be told what it can do, what it cannot, and how to read its output.
 - **Article 14, human oversight.** A person must be able to understand the system, override it and stop it. For an agent that acts, that means a named person approving the consequential action before it happens, and a record that they did.
 - **Article 15, accuracy, robustness and cybersecurity.** Consistent performance through the lifecycle, and resistance to manipulation. For an agent: evaluation evidence, and guardrails that hold against prompt injection.
@@ -100,3 +105,21 @@ The classification is a reasoned starting point, not a legal opinion. The ledger
 If you can answer all five from a system rather than from memory, you are ahead of most.
 
 To see it against a real agent: [Which of your AI agents would fail an EU AI Act audit today?](/blog/which-agents-would-fail-an-eu-ai-act-audit/) and [Can you prove that control actually operated?](/blog/prove-the-control-was-operating/). The [Enterprise page](/enterprise.html) covers the governance layer in full.
+
+## Questions and answers
+
+### Does the EU AI Act apply to AI agents?
+
+Yes: the Act never uses the word agent, but it regulates AI systems by what they are used for, and an agent is an AI system that also acts. An agent that screens job applicants is high-risk. One that answers delivery questions is not, but it still has to tell people they are talking to a machine.
+
+### Which AI agents are high-risk under the EU AI Act?
+
+Risk follows what the agent is used for, not the technology. Annex III lists the high-risk uses, including employment, education, access to essential services such as credit and insurance, and law enforcement. Classify an agent by what its tools allow it to do, and again when a tool or a new use is added.
+
+### What does the EU AI Act require a high-risk AI agent to log?
+
+Article 12 requires a high-risk system to record events automatically while it operates. Read for an agent, that comes to every model call, every tool call and its arguments, every retrieval and every guardrail verdict, tied to the prompt and model version that produced it. Under Article 26, a deployer keeps those logs for at least six months.
+
+### When do the EU AI Act rules for high-risk AI systems apply?
+
+The obligations for high-risk systems listed in Annex III apply from 2 December 2027. Before the Digital Omnibus on AI, Regulation (EU) 2026/1744, that date was 2 August 2026. High-risk AI built into regulated products under Annex I follows on 2 August 2028.

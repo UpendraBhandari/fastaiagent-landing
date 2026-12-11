@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="calibrate-your-llm-judge"</script>
-<title>How to Calibrate an LLM Judge Against Human Labels — FastAIAgent</title>
-<meta name="description" content="A naive LLM judge passes a warm reply that promises a refund support can't grant, and fails a blunt one that's exactly right. Calibrate the judge against your reviewers first — then let it tune your agent.">
+<title>How to Calibrate an LLM Judge Against Human Labels</title>
+<meta name="description" content="How to calibrate an LLM judge against human labels: a naive judge passes a wrong reply and fails a right one. Tune the judge first, then the agent.">
 <link rel="canonical" href="https://fastaiagent.net/blog/calibrate-your-llm-judge/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Every Eval Trusts an LLM Judge. Who Checks the Judge?">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="A naive LLM judge passes a warm reply that promises a refund support can't grant, and fails a blunt one that's exactly right. Calibrate the judge against your reviewers first — then let it tune your agent.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/calibrate-your-llm-judge-cover.jpg">
 <meta property="og:image:alt" content="Every Eval Trusts an LLM Judge. Who Checks the Judge?">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/calibrate-your-llm-judge/#article","mainEntityOfPage":"https://fastaiagent.net/blog/calibrate-your-llm-judge/","headline":"Every Eval Trusts an LLM Judge. Who Checks the Judge?","description":"A naive LLM judge passes a warm reply that promises a refund support can't grant, and fails a blunt one that's exactly right. Calibrate the judge against your reviewers first — then let it tune your agent.","image":["https://fastaiagent.net/posts/images/calibrate-your-llm-judge-cover.jpg"],"datePublished":"2026-10-14T12:00:00.000Z","dateModified":"2026-10-14T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"AutoLLM · SDK","wordCount":339,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Every Eval Trusts an LLM Judge. Who Checks the Judge?","item":"https://fastaiagent.net/blog/calibrate-your-llm-judge/"}]},{"@type":"VideoObject","name":"Calibrating an LLM judge with AutoLLM","description":"The same two replies: the naive judge wrong on both, the calibrated judge right on both.","thumbnailUrl":["https://fastaiagent.net/posts/videos/calibrate-your-llm-judge.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/calibrate-your-llm-judge.mp4","uploadDate":"2026-10-14T12:00:00.000Z"}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/calibrate-your-llm-judge/#article","mainEntityOfPage":"https://fastaiagent.net/blog/calibrate-your-llm-judge/","headline":"Every Eval Trusts an LLM Judge. Who Checks the Judge?","description":"How to calibrate an LLM judge against human labels: a naive judge passes a wrong reply and fails a right one. Tune the judge first, then the agent.","image":["https://fastaiagent.net/posts/images/calibrate-your-llm-judge-cover.jpg"],"datePublished":"2026-10-14T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"AutoLLM · SDK","wordCount":339,"keywords":"LLM judge calibration, LLM as a judge, human labels, AutoLLM, judge alignment","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Every Eval Trusts an LLM Judge. Who Checks the Judge?","item":"https://fastaiagent.net/blog/calibrate-your-llm-judge/"}]},{"@type":"VideoObject","name":"Calibrating an LLM judge with AutoLLM","description":"The same two replies: the naive judge wrong on both, the calibrated judge right on both.","thumbnailUrl":["https://fastaiagent.net/posts/videos/calibrate-your-llm-judge.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/calibrate-your-llm-judge.mp4","uploadDate":"2026-10-14T12:00:00.000Z"}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -61,11 +62,11 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <nav>
 <h2>Keep reading</h2>
 <ul>
-<li><a href="/blog/labels-know-the-better-prompt/">Your Labels Already Know the Better Prompt</a></li>
 <li><a href="/blog/ai-evals-tutorial-part-2-llm-as-a-judge/">AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge</a></li>
 <li><a href="/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/">AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took</a></li>
+<li><a href="/blog/how-many-answers-has-anyone-read/">Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?</a></li>
 </ul>
-<p><a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -158,7 +159,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

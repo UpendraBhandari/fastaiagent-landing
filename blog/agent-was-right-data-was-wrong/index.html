@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="agent-was-right-data-was-wrong"</script>
-<title>Debugging RAG Retrieval: Right Reasoning, Wrong Document — FastAIAgent</title>
-<meta name="description" content="Perfect reasoning over the wrong document is the most dangerous kind of agent bug — no hallucination, no error, green across every dashboard. To find it you have to look at what the agent actually retrieved.">
+<title>Debugging RAG Retrieval: Right Reasoning, Wrong Document</title>
+<meta name="description" content="Debugging RAG retrieval: the agent reasoned correctly over the wrong document. How to see what it retrieved, fix it, and prove the fix.">
 <link rel="canonical" href="https://fastaiagent.net/blog/agent-was-right-data-was-wrong/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Agent Was Right. The Data Was Wrong.">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="Perfect reasoning over the wrong document is the most dangerous kind of agent bug — no hallucination, no error, green across every dashboard. To find it you have to look at what the agent actually retrieved.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/context-cover.jpg">
 <meta property="og:image:alt" content="The Agent Was Right. The Data Was Wrong.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/agent-was-right-data-was-wrong/#article","mainEntityOfPage":"https://fastaiagent.net/blog/agent-was-right-data-was-wrong/","headline":"The Agent Was Right. The Data Was Wrong.","description":"Perfect reasoning over the wrong document is the most dangerous kind of agent bug — no hallucination, no error, green across every dashboard. To find it you have to look at what the agent actually retrieved.","image":["https://fastaiagent.net/posts/images/context-cover.jpg"],"datePublished":"2026-06-11T12:00:00.000Z","dateModified":"2026-06-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Knowledge Base","wordCount":1311,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":5},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"The Agent Was Right. The Data Was Wrong.","item":"https://fastaiagent.net/blog/agent-was-right-data-was-wrong/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/agent-was-right-data-was-wrong/#article","mainEntityOfPage":"https://fastaiagent.net/blog/agent-was-right-data-was-wrong/","headline":"The Agent Was Right. The Data Was Wrong.","description":"Debugging RAG retrieval: the agent reasoned correctly over the wrong document. How to see what it retrieved, fix it, and prove the fix.","image":["https://fastaiagent.net/posts/images/context-cover.jpg"],"datePublished":"2026-06-11T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Knowledge Base","wordCount":1562,"keywords":"RAG debugging, retrieval errors, knowledge base, agent observability, Agent Replay","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":5},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"The Agent Was Right. The Data Was Wrong.","item":"https://fastaiagent.net/blog/agent-was-right-data-was-wrong/"}]},{"@type":"FAQPage","@id":"https://fastaiagent.net/blog/agent-was-right-data-was-wrong/#faq","mainEntity":[{"@type":"Question","name":"Why does a RAG agent give a confident wrong answer?","acceptedAnswer":{"@type":"Answer","text":"Often the agent retrieved the wrong document and reasoned correctly over it. It faithfully reports what it was given, and that can be stale, incomplete or simply the wrong document. Nothing looks broken: there is no hallucination and no error, and the answer is a correct deduction from incorrect premises."}},{"@type":"Question","name":"How do you debug RAG retrieval?","acceptedAnswer":{"@type":"Answer","text":"Look at what the agent retrieved, not only at its final answer. Record each retrieval as its own step in the trace, with the query, the documents that came back, the backend and the top-k. In the example above, the document ids showed that an old refund policy had been retrieved instead of the current one."}},{"@type":"Question","name":"How do you prove that a wrong answer came from the retrieved data and not the model?","acceptedAnswer":{"@type":"Answer","text":"Rerun the same run with a corrected retriever that returns the right document, then compare the two answers. If the answer flips from wrong to right with the same agent and the same model, the failure was the data. Save the case as a regression test afterwards."}},{"@type":"Question","name":"Can vector search return an outdated document?","acceptedAnswer":{"@type":"Answer","text":"Yes: a vector search returns the most similar chunk, and similar is not the same as right. A stale policy can be more textually similar to a question than the current one. It is a context-quality problem, which no vector store solves because it is not a retrieval problem."}}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -57,7 +58,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <p>You cannot catch this by reading the final answer. The answer looks reasonable — it's a correct deduction from incorrect premises. To find the bug, you have to look at something most tools flatten or hide: what the agent actually retrieved.</p>
 <figure><img src="/posts/images/context-1-agent-answer.webp" alt="Trace showing the agent's confident but wrong refund answer" loading="lazy"><figcaption>The agent's answer in the trace — eligible for a refund, within 30 days, including digital products. Confident, well-reasoned, and wrong. Every model-level metric here is green.</figcaption></figure>
 <h3>Seeing what the agent retrieved</h3>
-<p>In FastAIAgent, retrieval is a first-class step in the trace. Every time an agent queries a knowledge base, the trace records a retrieval span: the query that was issued, the documents that came back, the backend, the top-k, the search type, the latency.</p>
+<p>In FastAIAgent, retrieval is a first-class step in the trace. Every time an agent queries a <a href="https://docs.fastaiagent.net/knowledge-base/" target="_blank" rel="noopener">knowledge base</a>, the trace records a retrieval span: the query that was issued, the documents that came back, the backend, the top-k, the search type, the latency.</p>
 <p>So when the agent confidently quotes the wrong refund policy, you don't guess. You open the retrieval span and look:</p>
 <pre><code>retrieval.support-kb
   query:        &quot;refund policy digital purchases&quot;
@@ -114,16 +115,26 @@ print(f&quot;Diverged at step: {comparison.diverged_at}&quot;)
 <p>And that's the harder question. A vector search returns the most similar chunk — but similar isn't the same as right. The stale 2023 policy can be more textually similar to a question than the correct 2024 one. Two systems can hold contradictory facts about the same customer, both retrievable, both confident. The document can be current and still be missing the one detail that was decided in a meeting last week and never written down. No vector store solves this, because it isn't a retrieval problem. It's a context-quality problem — whether the information an agent is given is correct, current, and trustworthy in the first place.</p>
 <p>That's a deeper problem than this article, and a different kind of system to solve it. We'll come back to it.</p>
 <p>For now: when your agent is confidently, inexplicably wrong, don't start with the model. Start with what it retrieved. The bug is usually right there in the data.</p>
+<h3>Questions and answers</h3>
+<h4>Why does a RAG agent give a confident wrong answer?</h4>
+<p>Often the agent retrieved the wrong document and reasoned correctly over it. It faithfully reports what it was given, and that can be stale, incomplete or simply the wrong document. Nothing looks broken: there is no hallucination and no error, and the answer is a correct deduction from incorrect premises.</p>
+<h4>How do you debug RAG retrieval?</h4>
+<p>Look at what the agent retrieved, not only at its final answer. Record each retrieval as its own step in the trace, with the query, the documents that came back, the backend and the top-k. In the example above, the document ids showed that an old refund policy had been retrieved instead of the current one.</p>
+<h4>How do you prove that a wrong answer came from the retrieved data and not the model?</h4>
+<p>Rerun the same run with a corrected retriever that returns the right document, then compare the two answers. If the answer flips from wrong to right with the same agent and the same model, the failure was the data. Save the case as a regression test afterwards.</p>
+<h4>Can vector search return an outdated document?</h4>
+<p>Yes: a vector search returns the most similar chunk, and similar is not the same as right. A stale policy can be more textually similar to a question than the current one. It is a context-quality problem, which no vector store solves because it is not a retrieval problem.</p>
+<hr>
 <blockquote>FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. <code>pip install fastaiagent</code> — the SDK is on <a href="https://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">GitHub</a>.</blockquote>
 </article>
 <nav>
 <h2>Keep reading</h2>
 <ul>
 <li><a href="/blog/every-production-failure-becomes-a-test/">Every Production Failure Should Become a Test. One Click.</a></li>
-<li><a href="/blog/prompt-changed-agent-broke-nobody-noticed/">The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.</a></li>
-<li><a href="/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/">AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took</a></li>
+<li><a href="/blog/frameworks-on-the-plane/">Keep your LangChain and CrewAI agents. Govern them anyway.</a></li>
+<li><a href="/blog/traces-the-flight-recorder/">Every Agent Run Has a Flight Recorder</a></li>
 </ul>
-<p>More on <a href="/blog/topic/agent-replay/">Agent Replay</a> · <a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/agent-replay/">Agent Replay</a> · More on <a href="/blog/topic/observability/">AI agent observability and tracing</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -216,7 +227,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

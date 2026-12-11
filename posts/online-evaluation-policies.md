@@ -2,18 +2,21 @@
 title: Your Evals Test the Dataset. Production Tests the Agent.
 seo_title: Online Evaluation for AI Agents: Scoring Live Traffic
 date: Sep 21, 2026
+updated: Dec 11, 2026
 tag: Online Evaluation
 topics: Evaluation
 kind: video
 minutes: 3
 summary: An offline eval tells you how your agent handles the cases you thought of. Online evaluation policies score what actually happened — sampled from live traffic, on a schedule, with the failures surfaced rather than averaged away.
+seo_description: Online evaluation for AI agents: policies that sample live traffic, score it on a schedule, and surface the failures instead of averaging them away.
+keywords: online evaluation, live traffic scoring, evaluation policies, production monitoring, AI agent evaluation
 author: Upendra Bhandari
 cover: ./posts/images/online-eval-cover.jpg
 ---
 
 An offline eval suite tells you how your agent handles the cases you thought of. It says nothing about the customer who phrased the question a way nobody anticipated, at 2am, three weeks after you last ran the suite.
 
-Online evaluation policies close that gap. You pick the agents to watch, the scorers to run and a sampling rate, and from the moment you save, production traffic gets scored continuously.
+Online [evaluation](https://docs.fastaiagent.net/evaluation/) policies close that gap. You pick the agents to watch, the scorers to run and a sampling rate, and from the moment you save, production traffic gets scored continuously.
 
 ## Auto-scoring live traffic
 
@@ -27,4 +30,4 @@ Three details in there matter more than the feature itself.
 
 **A policy that sampled nothing gets flagged.** A monitor watching no traffic looks exactly like a monitor seeing no problems. The one that has matched nothing for seven days is called out, so a broken agent filter cannot pass as a clean bill of health.
 
-Offline evals gate the change. Online policies watch what the change actually did.
+Offline [evals](/blog/topic/ai-evals-tutorial/) gate the change. Online policies watch what the change actually did.

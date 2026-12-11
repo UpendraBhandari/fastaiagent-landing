@@ -2,8 +2,12 @@
 title: Give Your Agent Memory It Won't Lie to You
 seo_title: AI Agent Memory: Scopes, Recall and Provenance
 date: Jul 2, 2026
+updated: Dec 11, 2026
 tag: Memory
+topics: Architecture
 summary: Your agent references a customer trip that never happened. It came from memory — a fact recalled from someone else's conversation. Memory as one object, with scopes you can see.
+seo_description: AI agent memory with scopes, recall and provenance: see what the agent remembered, for whom, and where each remembered fact came from.
+keywords: AI agent memory, memory scopes, memory provenance, long-term memory, agent recall
 author: Upendra Bhandari
 series: The Agent Debugging Manifesto
 part: 8
@@ -11,7 +15,7 @@ cover: /posts/images/memory-cover.jpg
 ---
 Your agent is three messages into a customer's billing issue when it references their "recent trip to Portland." There was no trip. Reasoning: sound. Knowledge-base retrieval: clean. The model did nothing wrong.
 
-It came from memory. Several conversations ago a different customer mentioned Portland, semantic recall embedded it, and this turn it surfaced with a similarity score just high enough to clear the bar. The agent faithfully used what memory handed it — and until recently, that was the one part of an agent you couldn't see. You could trace the model call, the tool call, the knowledge-base lookup. Memory just silently edited the prompt every turn and left no trace at all.
+It came from [memory](https://docs.fastaiagent.net/agents/memory/). Several conversations ago a different customer mentioned Portland, semantic recall embedded it, and this turn it surfaced with a similarity score just high enough to clear the bar. The agent faithfully used what memory handed it — and until recently, that was the one part of an agent you couldn't see. You could trace the model call, the tool call, the knowledge-base lookup. Memory just silently edited the prompt every turn and left no trace at all.
 
 This article is about building memory into your agent — and, just as importantly, finally seeing it.
 
@@ -107,4 +111,4 @@ The honest edge, stated as plainly as the strength: if memory is your hardest pr
 
 Give your agent memory. Just don't give it memory you can't see — because your agent remembered the wrong thing once, and now you can finally catch it.
 
-FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. pip install fastaiagent → [github.com/fastaifoundry/fastaiagent-sdk](https://github.com/fastaifoundry/fastaiagent-sdk)
+FastAIAgent is an open-source agent harness with [Agent Replay](/blog/topic/agent-replay/), crash-proof durability, and a local-first UI. pip install fastaiagent → [github.com/fastaifoundry/fastaiagent-sdk](https://github.com/fastaifoundry/fastaiagent-sdk)

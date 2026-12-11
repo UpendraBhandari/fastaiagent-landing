@@ -2,10 +2,13 @@
 title: Five real cases in. A hundred tests out.
 seo_title: Generate AI Agent Test Cases from Production Traces
 date: Nov 6, 2026
+updated: Dec 11, 2026
 tag: Evaluation
 kind: video
 minutes: 4
 summary: Your best test data is already in production. Here is how FastAIAgent Enterprise turns a handful of real traces into a test set, in screenshots from a real run.
+seo_description: Generate AI agent test cases from production traces: turn five real traces into a hundred-case test set and run it against the agent. With screenshots.
+keywords: AI agent test cases, synthetic test data, production traces, eval dataset generation, AI agent evaluation
 author: Upendra Bhandari
 cover: ./posts/images/synthetic-cover.jpg
 hero: false
@@ -41,7 +44,7 @@ Generation runs in the background on the model already configured for the projec
 
 ![The job: 100 generated rows, and the export form with input and expected_output preselected and the five seed cases included.](/posts/images/synthetic-04-generated-rows.webp "The job: 100 generated rows, and the export form with input and expected_output preselected and the five seed cases included.")
 
-One click saves them as an eval dataset. The real cases are tagged `seed` and the new ones `synthetic`, so a run can use either.
+One click saves them as an [eval](https://docs.fastaiagent.net/evaluation/) dataset. The real cases are tagged `seed` and the new ones `synthetic`, so a run can use either.
 
 ## Run it where the agent runs
 

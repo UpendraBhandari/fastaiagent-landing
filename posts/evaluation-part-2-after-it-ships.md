@@ -2,11 +2,14 @@
 title: Tests Passed. Production Is Different.
 seo_title: Evaluating AI Agents in Production, After Release
 date: Oct 9, 2026
+updated: Dec 11, 2026
 tag: Evaluation
-topics: Online Evaluation
+topics: Online Evaluation, HITL
 kind: video
 minutes: 3
 summary: Part 2 of the Evaluation Series. Once a change ships, your test suite goes blind and the judge reports that all is well. Here is how a failure in production gets found, settled by a person, and turned into a test so it never ships twice.
+seo_description: Evaluating AI agents in production: how a failure after release is found, settled by a person, and turned into a test so it never ships twice.
+keywords: production evaluation, online evaluation, human review, regression test, AI agent evaluation
 author: Upendra Bhandari
 series: The Evaluation Series
 part: 2
@@ -20,7 +23,7 @@ cover: ./posts/images/evaluation-part2-cover.jpg
 
 A test suite only knows the cases it was given. The moment a change ships, it is answering questions the suite has never seen, and the suite cannot tell you how that is going.
 
-The usual fix is to point an LLM judge at production. That helps, but it inherits the judge's blind spot. Production answers that are correct but wrong for whatever consumes them still score perfectly, and the dashboard says all is well.
+The usual fix is to point an [LLM judge](https://docs.fastaiagent.net/evaluation/llm-judge/) at production. That helps, but it inherits the judge's blind spot. Production answers that are correct but wrong for whatever consumes them still score perfectly, and the dashboard says all is well.
 
 And when someone does notice, the fix lands without a test. The same failure is free to come back with the next change.
 

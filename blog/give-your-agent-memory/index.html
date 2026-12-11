@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="give-your-agent-memory"</script>
 <title>AI Agent Memory: Scopes, Recall and Provenance — FastAIAgent</title>
-<meta name="description" content="Your agent references a customer trip that never happened. It came from memory — a fact recalled from someone else's conversation. Memory as one object, with scopes you can see.">
+<meta name="description" content="AI agent memory with scopes, recall and provenance: see what the agent remembered, for whom, and where each remembered fact came from.">
 <link rel="canonical" href="https://fastaiagent.net/blog/give-your-agent-memory/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Give Your Agent Memory It Won't Lie to You">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="Your agent references a customer trip that never happened. It came from memory — a fact recalled from someone else's conversation. Memory as one object, with scopes you can see.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/memory-cover.jpg">
 <meta property="og:image:alt" content="Give Your Agent Memory It Won't Lie to You">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/give-your-agent-memory/#article","mainEntityOfPage":"https://fastaiagent.net/blog/give-your-agent-memory/","headline":"Give Your Agent Memory It Won't Lie to You","description":"Your agent references a customer trip that never happened. It came from memory — a fact recalled from someone else's conversation. Memory as one object, with scopes you can see.","image":["https://fastaiagent.net/posts/images/memory-cover.jpg"],"datePublished":"2026-07-02T12:00:00.000Z","dateModified":"2026-07-02T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Memory","wordCount":1108,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":8},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Give Your Agent Memory It Won't Lie to You","item":"https://fastaiagent.net/blog/give-your-agent-memory/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/give-your-agent-memory/#article","mainEntityOfPage":"https://fastaiagent.net/blog/give-your-agent-memory/","headline":"Give Your Agent Memory It Won't Lie to You","description":"AI agent memory with scopes, recall and provenance: see what the agent remembered, for whom, and where each remembered fact came from.","image":["https://fastaiagent.net/posts/images/memory-cover.jpg"],"datePublished":"2026-07-02T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Memory","wordCount":1108,"keywords":"AI agent memory, memory scopes, memory provenance, long-term memory, agent recall","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":8},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Give Your Agent Memory It Won't Lie to You","item":"https://fastaiagent.net/blog/give-your-agent-memory/"}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -47,7 +48,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <p>Jul 2, 2026 · Upendra Bhandari · Memory</p>
 <img src="/posts/images/memory-cover.jpg" alt="Give Your Agent Memory It Won't Lie to You">
 <p>Your agent is three messages into a customer's billing issue when it references their &quot;recent trip to Portland.&quot; There was no trip. Reasoning: sound. Knowledge-base retrieval: clean. The model did nothing wrong.</p>
-<p>It came from memory. Several conversations ago a different customer mentioned Portland, semantic recall embedded it, and this turn it surfaced with a similarity score just high enough to clear the bar. The agent faithfully used what memory handed it — and until recently, that was the one part of an agent you couldn't see. You could trace the model call, the tool call, the knowledge-base lookup. Memory just silently edited the prompt every turn and left no trace at all.</p>
+<p>It came from <a href="https://docs.fastaiagent.net/agents/memory/" target="_blank" rel="noopener">memory</a>. Several conversations ago a different customer mentioned Portland, semantic recall embedded it, and this turn it surfaced with a similarity score just high enough to clear the bar. The agent faithfully used what memory handed it — and until recently, that was the one part of an agent you couldn't see. You could trace the model call, the tool call, the knowledge-base lookup. Memory just silently edited the prompt every turn and left no trace at all.</p>
 <p>This article is about building memory into your agent — and, just as importantly, finally seeing it.</p>
 <h3>One object, not a bolted-on service</h3>
 <p>In most stacks, memory is something you assemble in application code: a fact store, an extractor, per-user isolation, a retrieval system — four subsystems, each easy to get wrong. Here memory is a peer of the model and the tools, declared once on the agent:</p>
@@ -99,16 +100,16 @@ mem.retrieve(tier=&quot;user&quot;, id=&quot;&quot;)        # -&gt; []   (no id,
 <p>The common cases this is built for are the ones nearly every real agent hits: remember me between conversations, don't confuse my customers, bring back what's relevant, correct a wrong belief, and — why did it say that? For those, the strength is that you assemble nothing: one object on the database you already run, observable in the trace you already read. That integration is the product.</p>
 <p>The honest edge, stated as plainly as the strength: if memory is your hardest problem — knowledge-graph relationships, temporal reasoning, best-in-class extraction accuracy — reach for a dedicated memory engine; those go deeper on memory itself. The difference isn't better vs. worse memory; it's native and observable vs. specialized and separate. And for that last 10%, you don't leave — location= takes Postgres/Redis or a custom store, recall= and semantic= take any VectorStore you bring, so the retrieval engine is yours while the memory.* spans, tiers, and lineage stay yours too.</p>
 <p>Give your agent memory. Just don't give it memory you can't see — because your agent remembered the wrong thing once, and now you can finally catch it.</p>
-<p>FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. pip install fastaiagent → <a href="https://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">github.com/fastaifoundry/fastaiagent-sdk</a></p>
+<p>FastAIAgent is an open-source agent harness with <a href="/blog/topic/agent-replay/">Agent Replay</a>, crash-proof durability, and a local-first UI. pip install fastaiagent → <a href="https://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">github.com/fastaifoundry/fastaiagent-sdk</a></p>
 </article>
 <nav>
 <h2>Keep reading</h2>
 <ul>
-<li><a href="/blog/online-evaluation-policies/">Your Evals Test the Dataset. Production Tests the Agent.</a></li>
-<li><a href="/blog/how-many-answers-has-anyone-read/">Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?</a></li>
-<li><a href="/blog/prompt-changed-agent-broke-nobody-noticed/">The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.</a></li>
+<li><a href="/blog/where-should-ai-actually-be/">Where Should AI Actually Be in the System?</a></li>
+<li><a href="/blog/five-people-evaluating-your-agent-platform/">Five People Are Evaluating Your Agent Platform. One of Them Is You.</a></li>
+<li><a href="/blog/agent-framework-is-not-a-harness/">An Agent Framework Is Not an Agent Harness</a></li>
 </ul>
-<p><a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/agent-architecture/">AI agent architecture</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -201,7 +202,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

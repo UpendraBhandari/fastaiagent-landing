@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="every-production-failure-becomes-a-test"</script>
-<title>Agent Replay: Turn a Failing Trace into a Regression Test — FastAIAgent</title>
-<meta name="description" content="Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.">
+<title>Agent Replay: Turn a Failing Trace into a Regression Test</title>
+<meta name="description" content="Agent Replay: load a failing production trace, fork it at the broken step, fix and rerun, then save it as a regression test in one click.">
 <link rel="canonical" href="https://fastaiagent.net/blog/every-production-failure-becomes-a-test/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Every Production Failure Should Become a Test. One Click.">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/every-failure-a-test-cover.jpg">
 <meta property="og:image:alt" content="Every Production Failure Should Become a Test. One Click.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/every-production-failure-becomes-a-test/#article","mainEntityOfPage":"https://fastaiagent.net/blog/every-production-failure-becomes-a-test/","headline":"Every Production Failure Should Become a Test. One Click.","description":"Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.","image":["https://fastaiagent.net/posts/images/every-failure-a-test-cover.jpg"],"datePublished":"2026-05-21T12:00:00.000Z","dateModified":"2026-05-21T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Agent Replay","wordCount":1664,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":1},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Every Production Failure Should Become a Test. One Click.","item":"https://fastaiagent.net/blog/every-production-failure-becomes-a-test/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/every-production-failure-becomes-a-test/#article","mainEntityOfPage":"https://fastaiagent.net/blog/every-production-failure-becomes-a-test/","headline":"Every Production Failure Should Become a Test. One Click.","description":"Agent Replay: load a failing production trace, fork it at the broken step, fix and rerun, then save it as a regression test in one click.","image":["https://fastaiagent.net/posts/images/every-failure-a-test-cover.jpg"],"datePublished":"2026-05-21T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Agent Replay","wordCount":1914,"keywords":"Agent Replay, regression test, production trace, fork and rerun, AI agent debugging","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":1},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Every Production Failure Should Become a Test. One Click.","item":"https://fastaiagent.net/blog/every-production-failure-becomes-a-test/"}]},{"@type":"FAQPage","@id":"https://fastaiagent.net/blog/every-production-failure-becomes-a-test/#faq","mainEntity":[{"@type":"Question","name":"How do you turn an AI agent failure in production into a regression test?","acceptedAnswer":{"@type":"Answer","text":"Load the trace of the failed run, fork at the failing step, change the prompt and rerun. When the fixed output is confirmed, save the original input with the verified output as a test case. The eval suite then checks every future change against that case."}},{"@type":"Question","name":"What is agent replay?","acceptedAnswer":{"@type":"Answer","text":"Agent replay loads the trace of a past agent run so you can step through it and inspect each step. You can fork the run at the step that went wrong, change the prompt, the input, the tool response or the model parameters, and rerun from there. The original and new outputs are shown side by side."}},{"@type":"Question","name":"Why does a fixed AI agent bug come back?","acceptedAnswer":{"@type":"Answer","text":"A later change can undo the fix without anyone noticing. In the example above, a new system prompt dropped the instruction that had fixed a hallucination, and the agent drifted back to the same class of error. Nobody remembered the original failure well enough to test for it."}},{"@type":"Question","name":"Where should the test cases in an AI agent eval dataset come from?","acceptedAnswer":{"@type":"Answer","text":"They should come from real production failures. Each case uses the exact input that broke the agent and an expected output the engineer verified while fixing it, not a synthetic example. Cases written by hand tend to be skipped, because copying and formatting one takes about 15 minutes per failure."}}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -59,7 +60,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <h3>The closed loop (what should happen)</h3>
 <p>What if the debugging workflow had a built-in exit that produces a test case as a natural byproduct of fixing the bug?</p>
 <p>Here's the loop:</p>
-<ol><li>Agent fails → a trace is captured automatically</li><li>Engineer loads the trace in Replay</li><li>Engineer forks at the failing step, modifies the prompt, reruns</li><li>The original output and the fixed output appear side by side</li><li>Engineer confirms the fix works</li><li>One click: the original input + correct output is saved as a regression test</li><li>The eval suite now includes this case permanently</li><li>Every future change is tested against every past failure</li></ol>
+<ol><li>Agent fails → a <a href="https://docs.fastaiagent.net/tracing/" target="_blank" rel="noopener">trace</a> is captured automatically</li><li>Engineer loads the trace in Replay</li><li>Engineer forks at the failing step, modifies the prompt, reruns</li><li>The original output and the fixed output appear side by side</li><li>Engineer confirms the fix works</li><li>One click: the original input + correct output is saved as a regression test</li><li>The eval suite now includes this case permanently</li><li>Every future change is tested against every past failure</li></ol>
 <p>Step 6 is the key. The test case isn't written manually — it's produced directly from the debugging session. The input is the exact production input that failed. The expected output is the output the engineer just verified is correct. No copying, no formatting, no JSONL editing. One click.</p>
 <p>Over time, the eval dataset grows organically from real failures. Not synthetic examples. Not a QA team's best guesses. Actual production edge cases, each one captured at the moment it was understood and fixed.</p>
 <h3>What this looks like in code</h3>
@@ -188,20 +189,30 @@ print(results.summary())
 <p>The whole flow is visual, interactive, and produces a permanent artifact. An engineer who has never written a JSONL line in their life can contribute to the regression suite.</p>
 <h3>What this means for your team</h3>
 <p>The difference between &quot;we test our agents&quot; and &quot;our agents get better from every failure&quot; is the automation of step 4 — turning a debugging session into a test case without friction.</p>
-<p>Most teams have the first part. They test before shipping. They run evals. They have a dataset.</p>
+<p>Most teams have the first part. They test before shipping. They run <a href="/blog/topic/ai-evals-tutorial/">evals</a>. They have a dataset.</p>
 <p>Few teams have the second part. The feedback loop where production failures feed back into the test suite, where every fix includes a test, where the eval dataset grows from experience rather than imagination.</p>
 <p>The closed loop is: develop → trace → replay → fix → regression test → eval. Every step flows into the next. No manual conversion. No context switching. No overhead that makes people skip it when they're busy.</p>
 <p>The result: an agent that gets measurably better over time, with proof.</p>
+<h3>Questions and answers</h3>
+<h4>How do you turn an AI agent failure in production into a regression test?</h4>
+<p>Load the trace of the failed run, fork at the failing step, change the prompt and rerun. When the fixed output is confirmed, save the original input with the verified output as a test case. The eval suite then checks every future change against that case.</p>
+<h4>What is agent replay?</h4>
+<p>Agent replay loads the trace of a past agent run so you can step through it and inspect each step. You can fork the run at the step that went wrong, change the prompt, the input, the tool response or the model parameters, and rerun from there. The original and new outputs are shown side by side.</p>
+<h4>Why does a fixed AI agent bug come back?</h4>
+<p>A later change can undo the fix without anyone noticing. In the example above, a new system prompt dropped the instruction that had fixed a hallucination, and the agent drifted back to the same class of error. Nobody remembered the original failure well enough to test for it.</p>
+<h4>Where should the test cases in an AI agent eval dataset come from?</h4>
+<p>They should come from real production failures. Each case uses the exact input that broke the agent and an expected output the engineer verified while fixing it, not a synthetic example. Cases written by hand tend to be skipped, because copying and formatting one takes about 15 minutes per failure.</p>
+<hr>
 <blockquote>FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. <code>pip install fastaiagent</code> — the SDK is on <a href="https://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">GitHub</a>.</blockquote>
 </article>
 <nav>
 <h2>Keep reading</h2>
 <ul>
-<li><a href="/blog/agent-was-right-data-was-wrong/">The Agent Was Right. The Data Was Wrong.</a></li>
-<li><a href="/blog/see-everything-your-agent-does/">I See Everything My Agent Does. In My Own Environment. No Cloud Account.</a></li>
 <li><a href="/blog/ai-evals-tutorial-part-4-evals-in-ci/">AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests</a></li>
+<li><a href="/blog/evaluation-part-2-after-it-ships/">Tests Passed. Production Is Different.</a></li>
+<li><a href="/blog/strong-model-reads-balance-sheet-wrong/">Your Strong Model Still Reads a Balance Sheet Wrong</a></li>
 </ul>
-<p>More on <a href="/blog/topic/agent-replay/">Agent Replay</a> · <a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · More on <a href="/blog/topic/agent-replay/">Agent Replay</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -294,7 +305,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

@@ -2,10 +2,13 @@
 title: Guarded at the Edge. Governed from the Plane.
 seo_title: AI Agent Guardrails: Central Policy, Edge Enforcement
 date: Sep 30, 2026
+updated: Dec 11, 2026
 tag: Guardrails
 kind: video
 minutes: 2
 summary: Your agents run in your environment, so their guardrails have to run there too. Author a rule once on the plane, every connected agent enforces it at the edge — and every check it ran is on the record.
+seo_description: AI agent guardrails with central policy and edge enforcement: author a rule once, every connected agent enforces it in your environment, on the record.
+keywords: AI agent guardrails, edge enforcement, central policy, control plane, guardrail audit trail
 author: Upendra Bhandari
 cover: ./posts/images/guarded-at-the-edge-cover.jpg
 ---
@@ -16,7 +19,7 @@ If the answer is "each team, in each codebase", you have as many policies as you
 
 ## Enforced at the edge
 
-In the FastAIAgent SDK a guardrail is one line — PII detection, model-judged toxicity, a regex on the input. It runs inside your own process, before the request reaches the model. And `connect()` pulls the plane's policy in alongside it.
+In the FastAIAgent SDK a [guardrail](https://docs.fastaiagent.net/guardrails/) is one line — PII detection, model-judged toxicity, a regex on the input. It runs inside your own process, before the request reaches the model. And `connect()` pulls the plane's policy in alongside it.
 
 ## Governed from the plane
 

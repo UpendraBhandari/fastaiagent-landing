@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="ai-evals-tutorial-part-1-first-eval"</script>
-<title>AI Evals Tutorial: Your First AI Agent Eval in Python — FastAIAgent</title>
+<title>AI Evals Tutorial: Your First AI Agent Eval in Python</title>
 <meta name="description" content="AI evals tutorial in Python: build a dataset, scorers and a scorecard for an AI agent with the open-source FastAIAgent SDK. Runs offline, no API key.">
 <link rel="canonical" href="https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/">
 <meta property="og:type" content="article">
@@ -364,7 +364,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

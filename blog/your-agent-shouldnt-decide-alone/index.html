@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="your-agent-shouldnt-decide-alone"</script>
-<title>Human-in-the-Loop AI Agents: Long-Running Approvals — FastAIAgent</title>
-<meta name="description" content="The hard part of human-in-the-loop isn't letting a human approve. It's letting them approve later — hours or days later, on a different machine — without holding a live process hostage the whole time.">
+<title>Human-in-the-Loop AI Agents: Long-Running Approvals</title>
+<meta name="description" content="Human-in-the-loop for AI agents: blocking approvals for fast decisions, suspending interrupts for waits of hours or days, and how the run resumes.">
 <link rel="canonical" href="https://fastaiagent.net/blog/your-agent-shouldnt-decide-alone/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Your Agent Shouldn't Decide Alone. Here's How to Keep a Human in Command.">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="The hard part of human-in-the-loop isn't letting a human approve. It's letting them approve later — hours or days later, on a different machine — without holding a live process hostage the whole time.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/hitl-cover.jpg">
 <meta property="og:image:alt" content="Your Agent Shouldn't Decide Alone. Here's How to Keep a Human in Command.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/your-agent-shouldnt-decide-alone/#article","mainEntityOfPage":"https://fastaiagent.net/blog/your-agent-shouldnt-decide-alone/","headline":"Your Agent Shouldn't Decide Alone. Here's How to Keep a Human in Command.","description":"The hard part of human-in-the-loop isn't letting a human approve. It's letting them approve later — hours or days later, on a different machine — without holding a live process hostage the whole time.","image":["https://fastaiagent.net/posts/images/hitl-cover.jpg"],"datePublished":"2026-06-18T12:00:00.000Z","dateModified":"2026-06-18T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"HITL","wordCount":1453,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":6},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Your Agent Shouldn't Decide Alone. Here's How to Keep a Human in Command.","item":"https://fastaiagent.net/blog/your-agent-shouldnt-decide-alone/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/your-agent-shouldnt-decide-alone/#article","mainEntityOfPage":"https://fastaiagent.net/blog/your-agent-shouldnt-decide-alone/","headline":"Your Agent Shouldn't Decide Alone. Here's How to Keep a Human in Command.","description":"Human-in-the-loop for AI agents: blocking approvals for fast decisions, suspending interrupts for waits of hours or days, and how the run resumes.","image":["https://fastaiagent.net/posts/images/hitl-cover.jpg"],"datePublished":"2026-06-18T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"HITL","wordCount":1719,"keywords":"human-in-the-loop, HITL, AI agent approvals, long-running approvals, interrupt and resume","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":6},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Your Agent Shouldn't Decide Alone. Here's How to Keep a Human in Command.","item":"https://fastaiagent.net/blog/your-agent-shouldnt-decide-alone/"}]},{"@type":"FAQPage","@id":"https://fastaiagent.net/blog/your-agent-shouldnt-decide-alone/#faq","mainEntity":[{"@type":"Question","name":"How do you add human approval to an AI agent?","acceptedAnswer":{"@type":"Answer","text":"Match the mechanism to how long the person takes. If a reviewer is watching and answers in seconds, a blocking pause is fine: the process waits and then continues. If approval can take hours or days, suspend the agent, save its state, let the process exit, and resume it when the person responds."}},{"@type":"Question","name":"What is human-in-the-loop for AI agents?","acceptedAnswer":{"@type":"Answer","text":"Human-in-the-loop means the agent stops at a decision and waits for a person to approve before it continues. The aim is to place a person at the decisions that warrant one, such as a large refund or an irreversible action, and nowhere else. An agent that always asks is safe but useless."}},{"@type":"Question","name":"How do you pause an AI agent and resume it later?","acceptedAnswer":{"@type":"Answer","text":"Suspend the workflow to a checkpoint instead of keeping a process waiting. In FastAIAgent, interrupt() writes a checkpoint, records a pending interrupt and lets the process exit. Because the state is in the checkpoint store and not in memory, the run can be resumed hours or days later on a different process, from Python, HTTP, the command line or the approvals page."}},{"@type":"Question","name":"What happens if nobody responds to an AI agent's approval request?","acceptedAnswer":{"@type":"Answer","text":"In the FastAIAgent SDK the request waits indefinitely. The SDK does not expire, reject or escalate a pending interrupt after a deadline. A rule such as approve within 24 hours or escalate has to be built on top, for example as a scheduled job that checks how old each pending interrupt is."}}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -44,11 +45,11 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <article>
 <h1>Your Agent Shouldn't Decide Alone. Here's How to Keep a Human in Command.</h1>
 <p>The hard part of human-in-the-loop isn't letting a human approve. It's letting them approve later — hours or days later, on a different machine — without holding a live process hostage the whole time.</p>
-<p>Jun 18, 2026 · Upendra Bhandari · HITL</p>
+<p>Jun 18, 2026 · Upendra Bhandari · <a href="/blog/topic/human-in-the-loop/">HITL</a></p>
 <img src="/posts/images/hitl-cover.jpg" alt="Your Agent Shouldn't Decide Alone. Here's How to Keep a Human in Command.">
 <p>A refund agent approves a $40,000 credit at 2am. No human saw it. By the time anyone noticed, the money was gone.</p>
 <p>The fix everyone reaches for first is a blocking pause: the agent stops, waits for a human to approve, then continues. It works perfectly in a notebook. Then you ship it, and a manager in another timezone takes nine hours to respond — and your agent's process has been sitting there the whole time, holding a thread, burning compute, one pod-eviction away from losing the entire request.</p>
-<p>The hard part of human-in-the-loop isn't letting a human approve. It's letting a human approve later — minutes, hours, or days later, possibly on a different machine — without holding a live process hostage the whole time.</p>
+<p>The hard part of <a href="https://docs.fastaiagent.net/chains/hitl/" target="_blank" rel="noopener">human-in-the-loop</a> isn't letting a human approve. It's letting a human approve later — minutes, hours, or days later, possibly on a different machine — without holding a live process hostage the whole time.</p>
 <p>FastAIAgent gives you both modes, matched to how long the human actually takes.</p>
 <h3>Two kinds of waiting</h3>
 <p>Human responses come in two speeds, and they need two different mechanisms.</p>
@@ -138,16 +139,26 @@ print(result.status)   # &quot;completed&quot;</code></pre>
 <h3>The control surface</h3>
 <p>Human-in-the-loop is, underneath, the off-ramp from autonomy. An agent that can act without asking is fast and dangerous. An agent that always asks is safe and useless. The interrupt is how you place the human at exactly the decisions that warrant one — the $40,000 refund, the irreversible action, the call that needs a name attached to it — and nowhere else.</p>
 <p>Blocking when the human is right there. Suspending when they're a day away. Durable so a crash never loses the request. Atomic so two approvers never double-act. That's human command over an autonomous system, built to survive production.</p>
+<h3>Questions and answers</h3>
+<h4>How do you add human approval to an AI agent?</h4>
+<p>Match the mechanism to how long the person takes. If a reviewer is watching and answers in seconds, a blocking pause is fine: the process waits and then continues. If approval can take hours or days, suspend the agent, save its state, let the process exit, and resume it when the person responds.</p>
+<h4>What is human-in-the-loop for AI agents?</h4>
+<p>Human-in-the-loop means the agent stops at a decision and waits for a person to approve before it continues. The aim is to place a person at the decisions that warrant one, such as a large refund or an irreversible action, and nowhere else. An agent that always asks is safe but useless.</p>
+<h4>How do you pause an AI agent and resume it later?</h4>
+<p>Suspend the workflow to a checkpoint instead of keeping a process waiting. In FastAIAgent, <code>interrupt()</code> writes a checkpoint, records a pending interrupt and lets the process exit. Because the state is in the checkpoint store and not in memory, the run can be resumed hours or days later on a different process, from Python, HTTP, the command line or the approvals page.</p>
+<h4>What happens if nobody responds to an AI agent's approval request?</h4>
+<p>In the FastAIAgent SDK the request waits indefinitely. The SDK does not expire, reject or escalate a pending interrupt after a deadline. A rule such as approve within 24 hours or escalate has to be built on top, for example as a scheduled job that checks how old each pending interrupt is.</p>
+<hr>
 <blockquote>FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. <code>pip install fastaiagent</code> — the SDK is on <a href="https://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">GitHub</a>.</blockquote>
 </article>
 <nav>
 <h2>Keep reading</h2>
 <ul>
-<li><a href="/blog/see-everything-your-agent-does/">I See Everything My Agent Does. In My Own Environment. No Cloud Account.</a></li>
 <li><a href="/blog/evaluation-part-2-after-it-ships/">Tests Passed. Production Is Different.</a></li>
-<li><a href="/blog/where-should-ai-actually-be/">Where Should AI Actually Be in the System?</a></li>
+<li><a href="/blog/how-many-answers-has-anyone-read/">Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?</a></li>
+<li><a href="/blog/your-agent-needs-transactions/">Your Agent Needs Transactions, Not Just Tools</a></li>
 </ul>
-<p><a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/human-in-the-loop/">Human-in-the-loop for AI agents</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -240,7 +251,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

@@ -2,8 +2,11 @@
 title: Guardrails That Actually Block
 seo_title: AI Agent Guardrails That Block, Not Just Log
 date: Jul 26, 2026
+updated: Dec 11, 2026
 tag: Guardrails
 summary: Most guardrails observe and report. A guardrail that cannot stop the action is a log line with good intentions. Policy checked before the agent acts.
+seo_description: AI agent guardrails that block the action instead of logging it: four moments to intervene, block or flag, and how a failed check becomes evidence.
+keywords: AI agent guardrails, blocking guardrails, guardrail policy, runtime enforcement, compliance evidence
 author: Upendra Bhandari
 series: The Agent Debugging Manifesto
 part: 11
@@ -11,7 +14,7 @@ cover: /posts/images/guardrails-cover.jpg
 ---
 Most "AI guardrails" are smoke detectors wired to a notebook: they notice the fire and write it down — after the agent has already sent the reply with the customer's SSN in it. That isn't a guardrail. A guardrail stops the thing before it happens, and stopping something before it happens means standing in the execution path, at the moment of action, with the authority to halt it. A tool that watches your agent from the outside can flag a bad output after the fact; it can never block one, because it was never holding the wheel.
 
-This is about guardrails that hold the wheel.
+This is about [guardrails](https://docs.fastaiagent.net/guardrails/) that hold the wheel.
 
 ## Four moments to intervene
 
@@ -79,7 +82,7 @@ Connect to the Enterprise plane and these signals ride the wire you already have
 
 ![Guardrails in the FastAIAgent Local UI](/posts/images/guardrails-5.webp "On the Enterprise plane: the guardrail spans (no_pii, toxicity, moderation) sit right beside the LLM call.")
 
-From there, the plane persists and distributes each guardrail's on_error policy, surfaces errored as a queryable feed instead of raw span JSON, and turns it into regulatory evidence: an errored-and-fail-open event on a system registered as high-risk becomes a control-non-operational finding under the EU AI Act — severity scaled by the system's risk tier — written to a hash-chained, tamper-evident ledger on a Compliance → Violations page. A scheduled job derives it automatically.
+From there, the plane persists and distributes each guardrail's on_error policy, surfaces errored as a queryable feed instead of raw span JSON, and turns it into regulatory evidence: an errored-and-fail-open event on a system registered as high-risk becomes a control-non-operational finding under the [EU AI Act](/blog/eu-ai-act-requirements-for-ai-agents/) — severity scaled by the system's risk tier — written to a hash-chained, tamper-evident ledger on a Compliance → Violations page. A scheduled job derives it automatically.
 
 ![Guardrails in the FastAIAgent Local UI](/posts/images/guardrails-6.webp "Enterprise Plane : Violations based on EU AI Act.")
 
@@ -92,5 +95,25 @@ What that hands a compliance officer isn't a claim ("we have guardrails") but a 
 A guardrail earns the name by doing three things a logger can't: it runs inside the agent at the moment of action, it stops the thing rather than noting it, and it tells you the truth about its own health — including the moment it couldn't run. Watching is easy; a dozen tools do it. Blocking requires being the runtime. Your agent is about to say something, call something, do something — and the only guardrail worth having is the one standing in the doorway, not the one writing the incident report
 
 ![Guardrails in the FastAIAgent Local UI](/posts/images/guardrails-8.webp "Enterprise +SDK = A Complete Agent Harness.")
+
+## Questions and answers
+
+### What are guardrails for AI agents?
+
+A guardrail is a check that stops an agent's action before it happens. To do that it has to run inside the agent's execution path, at the moment of action, with the authority to halt it. A tool that watches the agent from outside can flag a bad output afterwards, but it cannot block one.
+
+### Where do guardrails run in an AI agent?
+
+Guardrails can run at four points in an agent turn. They are the input, before the model sees the message; the output, before the reply leaves; a tool call, before the tool runs; and a tool result, before the agent acts on what came back.
+
+### What is the difference between a blocking and a non-blocking guardrail?
+
+A blocking guardrail halts the run the moment it fails, so the reply is never sent and the tool is never called. A non-blocking guardrail records that it fired and lets the run continue. That is useful while you are still measuring how often a check would trip before you enforce it.
+
+### Should an AI guardrail fail open or fail closed?
+
+It depends on the agent: a compliance bot would rather block than guess, while a high-traffic assistant would rather keep serving. The question arises because a model-judged guardrail is an LLM call, which can time out or be rate-limited. In FastAIAgent the `on_error` setting makes the choice, and a check that could not run is flagged as errored, not as a pass.
+
+---
 
 FastAIAgent is an open-source agent harness. pip install fastaiagent → [github.com/fastaifoundry/fastaiagent-sdk](http://github.com/fastaifoundry/fastaiagent-sdk)

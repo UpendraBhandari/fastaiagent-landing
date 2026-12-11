@@ -2,8 +2,11 @@
 title: Evidence, not attestation
 seo_title: EU AI Act Compliance Evidence, Not Attestation
 date: Sep 6, 2026
+updated: Dec 11, 2026
 tag: Compliance
 summary: An auditor does not want a signed claim that a control exists. They want the record that it ran. Compliance evidence produced by the system rather than asserted about it.
+seo_description: EU AI Act compliance evidence produced by the running system: obligations bound to live agents, breaches surfaced, and a record an auditor can verify.
+keywords: EU AI Act compliance, compliance evidence, attestation, AI audit trail, AI agent governance
 author: Upendra Bhandari
 cover: /posts/images/evidence-cover.jpg
 ---
@@ -17,7 +20,7 @@ The AI Act makes it harder still, because Articles 12, 14 and 72 do not ask for 
 
 ## How it works
 
-An agent runs, and its traces, guardrail checks, evaluation runs and human approvals arrive in the plane — the same telemetry your platform team already uses for debugging. That agent belongs to a registered AI system, classified once, and the classification decides which obligations apply. A compliance lead records a verdict on each and attaches the runs behind it.
+An agent runs, and its traces, [guardrail](https://docs.fastaiagent.net/guardrails/) checks, evaluation runs and human approvals arrive in the plane — the same telemetry your platform team already uses for debugging. That agent belongs to a registered AI system, classified once, and the classification decides which obligations apply. A compliance lead records a verdict on each and attaches the runs behind it.
 
 ![Compliance evidence in the FastAIAgent console](/posts/images/evidence-1.webp)
 
@@ -35,7 +38,7 @@ The classification comes from a deterministic rule engine — keyword matching p
 
 ## 3 · Evidence is the actual run
 
-Left: every runtime record the plane ingested from this system's own members, not a global list to search. Right: what is attached, grouped by the obligation it backs — Article 14 human oversight backed by an actual human-in-the-loop approval, Article 13 by a real prompt approval. Each item says "snapshot frozen at tag time": the record is copied server-side by re-reading the source, so a browser can never assert what a run said.
+Left: every runtime record the plane ingested from this system's own members, not a global list to search. Right: what is attached, grouped by the obligation it backs — Article 14 human oversight backed by an actual [human-in-the-loop](/blog/topic/human-in-the-loop/) approval, Article 13 by a real prompt approval. Each item says "snapshot frozen at tag time": the record is copied server-side by re-reading the source, so a browser can never assert what a run said.
 
 ![Compliance evidence in the FastAIAgent console](/posts/images/evidence-4.webp "The member-scoped signal feed on the left, obligations and their attached records on the right.")
 

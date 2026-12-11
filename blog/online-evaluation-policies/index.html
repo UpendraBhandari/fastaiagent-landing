@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="online-evaluation-policies"</script>
-<title>Online Evaluation for AI Agents: Scoring Live Traffic — FastAIAgent</title>
-<meta name="description" content="An offline eval tells you how your agent handles the cases you thought of. Online evaluation policies score what actually happened — sampled from live traffic, on a schedule, with the failures surfaced rather than averaged away.">
+<title>Online Evaluation for AI Agents: Scoring Live Traffic</title>
+<meta name="description" content="Online evaluation for AI agents: policies that sample live traffic, score it on a schedule, and surface the failures instead of averaging them away.">
 <link rel="canonical" href="https://fastaiagent.net/blog/online-evaluation-policies/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Your Evals Test the Dataset. Production Tests the Agent.">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="An offline eval tells you how your agent handles the cases you thought of. Online evaluation policies score what actually happened — sampled from live traffic, on a schedule, with the failures surfaced rather than averaged away.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/online-eval-cover.jpg">
 <meta property="og:image:alt" content="Your Evals Test the Dataset. Production Tests the Agent.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/online-evaluation-policies/#article","mainEntityOfPage":"https://fastaiagent.net/blog/online-evaluation-policies/","headline":"Your Evals Test the Dataset. Production Tests the Agent.","description":"An offline eval tells you how your agent handles the cases you thought of. Online evaluation policies score what actually happened — sampled from live traffic, on a schedule, with the failures surfaced rather than averaged away.","image":["https://fastaiagent.net/posts/images/online-eval-cover.jpg"],"datePublished":"2026-09-21T12:00:00.000Z","dateModified":"2026-09-21T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Online Evaluation","wordCount":299,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Your Evals Test the Dataset. Production Tests the Agent.","item":"https://fastaiagent.net/blog/online-evaluation-policies/"}]},{"@type":"VideoObject","name":"Online evaluation policies auto-scoring production traffic with sampling rules","description":"Create a policy — a name, the agents to watch, the scorers to run, a sampling rate — and it is live on save. Every two minutes the agent's new completed traces are sampled at that rate and each judge runs.","thumbnailUrl":["https://fastaiagent.net/posts/videos/online-evaluation-policies.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/online-evaluation-policies.mp4","uploadDate":"2026-09-21T12:00:00.000Z"}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/online-evaluation-policies/#article","mainEntityOfPage":"https://fastaiagent.net/blog/online-evaluation-policies/","headline":"Your Evals Test the Dataset. Production Tests the Agent.","description":"Online evaluation for AI agents: policies that sample live traffic, score it on a schedule, and surface the failures instead of averaging them away.","image":["https://fastaiagent.net/posts/images/online-eval-cover.jpg"],"datePublished":"2026-09-21T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Online Evaluation","wordCount":299,"keywords":"online evaluation, live traffic scoring, evaluation policies, production monitoring, AI agent evaluation","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Your Evals Test the Dataset. Production Tests the Agent.","item":"https://fastaiagent.net/blog/online-evaluation-policies/"}]},{"@type":"VideoObject","name":"Online evaluation policies auto-scoring production traffic with sampling rules","description":"Create a policy — a name, the agents to watch, the scorers to run, a sampling rate — and it is live on save. Every two minutes the agent's new completed traces are sampled at that rate and each judge runs.","thumbnailUrl":["https://fastaiagent.net/posts/videos/online-evaluation-policies.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/online-evaluation-policies.mp4","uploadDate":"2026-09-21T12:00:00.000Z"}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -47,14 +48,14 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <p>Sep 21, 2026 · Upendra Bhandari · <a href="/blog/topic/online-evaluation/">Online Evaluation</a></p>
 <img src="/posts/images/online-eval-cover.jpg" alt="Your Evals Test the Dataset. Production Tests the Agent.">
 <p>An offline eval suite tells you how your agent handles the cases you thought of. It says nothing about the customer who phrased the question a way nobody anticipated, at 2am, three weeks after you last ran the suite.</p>
-<p>Online evaluation policies close that gap. You pick the agents to watch, the scorers to run and a sampling rate, and from the moment you save, production traffic gets scored continuously.</p>
+<p>Online <a href="https://docs.fastaiagent.net/evaluation/" target="_blank" rel="noopener">evaluation</a> policies close that gap. You pick the agents to watch, the scorers to run and a sampling rate, and from the moment you save, production traffic gets scored continuously.</p>
 <h3>Auto-scoring live traffic</h3>
 <figure><video controls playsinline preload="metadata" poster="/posts/videos/online-evaluation-policies.jpg"><source src="/posts/videos/online-evaluation-policies.mp4" type="video/mp4">Online evaluation policies auto-scoring production traffic with sampling rules</video><figcaption>Create a policy — a name, the agents to watch, the scorers to run, a sampling rate — and it is live on save. Every two minutes the agent's new completed traces are sampled at that rate and each judge runs.</figcaption></figure>
 <p>Three details in there matter more than the feature itself.</p>
 <p><strong>The average is a rolling seven days, not a lifetime mean.</strong> A lifetime average is a place regressions go to hide: months of good scores will absorb a bad week long past the point where you needed to know about it.</p>
 <p><strong>A check that could not run is an error, never a zero.</strong> If the judge times out or the provider is down, that run is marked errored and scores nothing. Silently recording it as a failing score would be worse than not measuring at all — you would be reacting to an outage in your own tooling as though it were a defect in the agent.</p>
 <p><strong>A policy that sampled nothing gets flagged.</strong> A monitor watching no traffic looks exactly like a monitor seeing no problems. The one that has matched nothing for seven days is called out, so a broken agent filter cannot pass as a clean bill of health.</p>
-<p>Offline evals gate the change. Online policies watch what the change actually did.</p>
+<p>Offline <a href="/blog/topic/ai-evals-tutorial/">evals</a> gate the change. Online policies watch what the change actually did.</p>
 </article>
 <nav>
 <h2>Keep reading</h2>
@@ -156,7 +157,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

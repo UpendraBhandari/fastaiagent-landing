@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="traces-the-flight-recorder"</script>
-<title>AI Agent Tracing: Every Model Call, Tool Call and Cost — FastAIAgent</title>
-<meta name="description" content="Every run the SDK pushes lands on the plane as a trace — every model call, tool call, retrieval and guardrail verdict, in order, with what it cost. Including the runs that failed, and exactly why.">
+<title>AI Agent Tracing: Every Model Call, Tool Call and Cost</title>
+<meta name="description" content="AI agent tracing: every model call, tool call, retrieval and guardrail verdict of a run, in order and with its cost, including the runs that failed.">
 <link rel="canonical" href="https://fastaiagent.net/blog/traces-the-flight-recorder/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Every Agent Run Has a Flight Recorder">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="Every run the SDK pushes lands on the plane as a trace — every model call, tool call, retrieval and guardrail verdict, in order, with what it cost. Including the runs that failed, and exactly why.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/traces-flight-recorder-cover.jpg">
 <meta property="og:image:alt" content="Every Agent Run Has a Flight Recorder">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/traces-the-flight-recorder/#article","mainEntityOfPage":"https://fastaiagent.net/blog/traces-the-flight-recorder/","headline":"Every Agent Run Has a Flight Recorder","description":"Every run the SDK pushes lands on the plane as a trace — every model call, tool call, retrieval and guardrail verdict, in order, with what it cost. Including the runs that failed, and exactly why.","image":["https://fastaiagent.net/posts/images/traces-flight-recorder-cover.jpg"],"datePublished":"2026-09-25T12:00:00.000Z","dateModified":"2026-09-25T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Observability","wordCount":254,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Every Agent Run Has a Flight Recorder","item":"https://fastaiagent.net/blog/traces-the-flight-recorder/"}]},{"@type":"VideoObject","name":"Traces on the FastAIAgent plane","description":"One run, eight spans in order: the agent, a model call, two tool calls, a knowledge-base retrieval, a second model call and two guardrails — with tokens, latency and cost rolled up.","thumbnailUrl":["https://fastaiagent.net/posts/videos/traces-flight-recorder.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/traces-flight-recorder.mp4","uploadDate":"2026-09-25T12:00:00.000Z"}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/traces-the-flight-recorder/#article","mainEntityOfPage":"https://fastaiagent.net/blog/traces-the-flight-recorder/","headline":"Every Agent Run Has a Flight Recorder","description":"AI agent tracing: every model call, tool call, retrieval and guardrail verdict of a run, in order and with its cost, including the runs that failed.","image":["https://fastaiagent.net/posts/images/traces-flight-recorder-cover.jpg"],"datePublished":"2026-09-25T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Observability","wordCount":254,"keywords":"AI agent tracing, agent observability, LLM traces, tool call tracing, cost tracking","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Every Agent Run Has a Flight Recorder","item":"https://fastaiagent.net/blog/traces-the-flight-recorder/"}]},{"@type":"VideoObject","name":"Traces on the FastAIAgent plane","description":"One run, eight spans in order: the agent, a model call, two tool calls, a knowledge-base retrieval, a second model call and two guardrails — with tokens, latency and cost rolled up.","thumbnailUrl":["https://fastaiagent.net/posts/videos/traces-flight-recorder.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/traces-flight-recorder.mp4","uploadDate":"2026-09-25T12:00:00.000Z"}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -44,10 +45,10 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <article>
 <h1>Every Agent Run Has a Flight Recorder</h1>
 <p>Every run the SDK pushes lands on the plane as a trace — every model call, tool call, retrieval and guardrail verdict, in order, with what it cost. Including the runs that failed, and exactly why.</p>
-<p>Sep 25, 2026 · Upendra Bhandari · Observability</p>
+<p>Sep 25, 2026 · Upendra Bhandari · <a href="/blog/topic/observability/">Observability</a></p>
 <img src="/posts/images/traces-flight-recorder-cover.jpg" alt="Every Agent Run Has a Flight Recorder">
 <p>When an agent gets something wrong, &quot;the model said something odd&quot; is not a diagnosis. You need the record of what actually happened.</p>
-<p>Every agent run lands on the FastAIAgent plane as a trace — think of it as the flight recorder. Every run the SDK pushed is there with its status and its input, including the ones that failed.</p>
+<p>Every agent run lands on the FastAIAgent plane as a <a href="https://docs.fastaiagent.net/tracing/" target="_blank" rel="noopener">trace</a> — think of it as the flight recorder. Every run the SDK pushed is there with its status and its input, including the ones that failed.</p>
 <h3>One run, every step</h3>
 <figure><video controls playsinline preload="metadata" poster="/posts/videos/traces-flight-recorder.jpg"><source src="/posts/videos/traces-flight-recorder.mp4" type="video/mp4">Traces on the FastAIAgent plane</video><figcaption>One run, eight spans in order: the agent, a model call, two tool calls, a knowledge-base retrieval, a second model call and two guardrails — with tokens, latency and cost rolled up.</figcaption></figure>
 <p>Open a trace and the run unfolds in order. Click any span for its record: the model call with the messages it saw and what it cost, each tool call with its arguments and result, the retrieval with the document it matched, and each guardrail's verdict.</p>
@@ -59,11 +60,11 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <nav>
 <h2>Keep reading</h2>
 <ul>
+<li><a href="/blog/frameworks-on-the-plane/">Keep your LangChain and CrewAI agents. Govern them anyway.</a></li>
+<li><a href="/blog/agent-was-right-data-was-wrong/">The Agent Was Right. The Data Was Wrong.</a></li>
 <li><a href="/blog/see-everything-your-agent-does/">I See Everything My Agent Does. In My Own Environment. No Cloud Account.</a></li>
-<li><a href="/blog/guardrails-at-every-checkpoint/">Guardrails Aren't Just About What Goes Into Your Agent</a></li>
-<li><a href="/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/">AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took</a></li>
 </ul>
-<p><a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/observability/">AI agent observability and tracing</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -156,7 +157,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

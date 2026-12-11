@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="ai-evals-tutorial-part-3-tool-calls-retrieval"</script>
-<title>Evaluate AI Agent Tool Calls and RAG Retrieval in Python — FastAIAgent</title>
+<title>Evaluate AI Agent Tool Calls and RAG Retrieval in Python</title>
 <meta name="description" content="Evaluate AI agent tool calls, trajectories and RAG retrieval in Python: trajectory scorers, context recall, faithfulness and repeated runs, step by step.">
 <link rel="canonical" href="https://fastaiagent.net/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/">
 <meta property="og:type" content="article">
@@ -378,8 +378,8 @@ for n, runs in outcomes.items():
 <h2>Keep reading</h2>
 <ul>
 <li><a href="/blog/ai-evals-tutorial-part-1-first-eval/">AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent</a></li>
+<li><a href="/blog/calibrate-your-llm-judge/">Every Eval Trusts an LLM Judge. Who Checks the Judge?</a></li>
 <li><a href="/blog/online-evaluation-policies/">Your Evals Test the Dataset. Production Tests the Agent.</a></li>
-<li><a href="/blog/how-many-answers-has-anyone-read/">Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?</a></li>
 </ul>
 <p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · More on <a href="/blog/topic/ai-evals-tutorial/">AI Evals Tutorial</a> · <a href="/blog.html">All posts</a></p>
 </nav>
@@ -474,7 +474,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

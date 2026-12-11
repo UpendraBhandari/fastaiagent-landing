@@ -2,10 +2,14 @@
 title: Your Labels Already Know the Better Prompt
 seo_title: Prompt Optimization from Human Labels with AutoLLM
 date: Oct 11, 2026
+updated: Dec 11, 2026
 tag: AutoLLM · SDK
+topics: Prompts
 kind: video
 minutes: 3
 summary: A support-triage agent is live and quietly wrong, and nobody wrote a bad prompt. The house rules live only in how the support leads label tickets. Here is the loop that gets them out of the labels and into production, from traces to a shipped prompt, with one SDK.
+seo_description: Prompt optimization from human labels: a loop that turns labelled production traces into a better prompt for a support-triage agent, with one SDK.
+keywords: prompt optimization, human labels, AutoLLM, automatic prompt tuning, support triage agent
 author: Upendra Bhandari
 cover: ./posts/images/labels-know-the-better-prompt-cover.jpg
 ---

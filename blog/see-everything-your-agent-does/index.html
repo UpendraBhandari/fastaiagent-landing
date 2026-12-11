@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="see-everything-your-agent-does"</script>
-<title>Local AI Agent Observability: Free, No Cloud Account — FastAIAgent</title>
-<meta name="description" content="Your choices used to be free but heavy, easy but hosted, or self-hosted for an enterprise fee. Nobody offered the fourth option — free, easy and local. One pip install, one command, one SQLite file, nothing leaving your machine.">
+<title>Local AI Agent Observability: Free, No Cloud Account</title>
+<meta name="description" content="Local AI agent observability, free and with no cloud account: traces, Agent Replay and cost tracking from one pip install and one SQLite file.">
 <link rel="canonical" href="https://fastaiagent.net/blog/see-everything-your-agent-does/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="I See Everything My Agent Does. In My Own Environment. No Cloud Account.">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="Your choices used to be free but heavy, easy but hosted, or self-hosted for an enterprise fee. Nobody offered the fourth option — free, easy and local. One pip install, one command, one SQLite file, nothing leaving your machine.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/local-first-cover.jpg">
 <meta property="og:image:alt" content="I See Everything My Agent Does. In My Own Environment. No Cloud Account.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/see-everything-your-agent-does/#article","mainEntityOfPage":"https://fastaiagent.net/blog/see-everything-your-agent-does/","headline":"I See Everything My Agent Does. In My Own Environment. No Cloud Account.","description":"Your choices used to be free but heavy, easy but hosted, or self-hosted for an enterprise fee. Nobody offered the fourth option — free, easy and local. One pip install, one command, one SQLite file, nothing leaving your machine.","image":["https://fastaiagent.net/posts/images/local-first-cover.jpg"],"datePublished":"2026-06-04T12:00:00.000Z","dateModified":"2026-06-04T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Observability","wordCount":2040,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":4},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"I See Everything My Agent Does. In My Own Environment. No Cloud Account.","item":"https://fastaiagent.net/blog/see-everything-your-agent-does/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/see-everything-your-agent-does/#article","mainEntityOfPage":"https://fastaiagent.net/blog/see-everything-your-agent-does/","headline":"I See Everything My Agent Does. In My Own Environment. No Cloud Account.","description":"Local AI agent observability, free and with no cloud account: traces, Agent Replay and cost tracking from one pip install and one SQLite file.","image":["https://fastaiagent.net/posts/images/local-first-cover.jpg"],"datePublished":"2026-06-04T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Observability","wordCount":2297,"keywords":"local agent observability, LLM tracing, self-hosted observability, Agent Replay, cost tracking","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":4},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"I See Everything My Agent Does. In My Own Environment. No Cloud Account.","item":"https://fastaiagent.net/blog/see-everything-your-agent-does/"}]},{"@type":"FAQPage","@id":"https://fastaiagent.net/blog/see-everything-your-agent-does/#faq","mainEntity":[{"@type":"Question","name":"How do you trace an AI agent locally without a cloud account?","acceptedAnswer":{"@type":"Answer","text":"Use an observability tool that runs on your own machine and keeps its data in a local file. With FastAIAgent, installing fastaiagent[ui] and running fastaiagent ui opens a UI at localhost:7842 with every trace, prompt, eval and guardrail event. It reads from one SQLite file, with no account, no API key and no data leaving the machine."}},{"@type":"Question","name":"Why keep AI agent traces on your own infrastructure?","acceptedAnswer":{"@type":"Answer","text":"Agent traces contain customer data. In regulated industries, sending that data to a third-party service needs a compliance review that takes months, and air-gapped deployments cannot use cloud observability at all. A local file also has no marginal cost, so you can capture every trace in full with no sampling."}},{"@type":"Question","name":"What is the difference between an observability tool and an agent harness?","acceptedAnswer":{"@type":"Answer","text":"An observability tool shows what an agent did, but it does not run the agent. A harness runs the agent, so it can also fork a failed step and rerun it, resume a run after a crash, and block a bad action mid-flight. Each of those requires owning the execution loop."}},{"@type":"Question","name":"Is SQLite enough for AI agent tracing in production?","acceptedAnswer":{"@type":"Answer","text":"It is enough for development and moderate production. SQLite is single-writer and single-machine, so many agents writing traces at once make the one writer a bottleneck, and a local file cannot be shared across machines. High-volume, multi-machine production needs a backend built for concurrent writers, such as Postgres."}}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -44,14 +45,14 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <article>
 <h1>I See Everything My Agent Does. In My Own Environment. No Cloud Account.</h1>
 <p>Your choices used to be free but heavy, easy but hosted, or self-hosted for an enterprise fee. Nobody offered the fourth option — free, easy and local. One pip install, one command, one SQLite file, nothing leaving your machine.</p>
-<p>Jun 4, 2026 · Upendra Bhandari · Observability</p>
+<p>Jun 4, 2026 · Upendra Bhandari · <a href="/blog/topic/observability/">Observability</a></p>
 <img src="/posts/images/local-first-cover.jpg" alt="I See Everything My Agent Does. In My Own Environment. No Cloud Account.">
 <p>Here's what it takes to see your first agent trace in most observability tools.</p>
 <p>Sign up. Verify email. Create an organization. Generate an API key. Add the key to your environment. Install the SDK. Read the docs on how to configure the exporter. Run your agent. Open the dashboard. Wait for the trace to appear in their cloud. Hope your security team doesn't ask why customer data is now on a third-party server.</p>
 <p>Here's what it takes with FastAIAgent:</p>
 <pre><code class="lang-bash">pip install &quot;fastaiagent[ui]&quot;
 fastaiagent ui</code></pre>
-<p>Your browser opens to localhost:7842. Every trace, prompt, eval, and guardrail event your agent has produced is right there. No account. No API key. No data leaving your machine.</p>
+<p>Your browser opens to localhost:7842. Every <a href="https://docs.fastaiagent.net/tracing/" target="_blank" rel="noopener">trace</a>, prompt, eval, and guardrail event your agent has produced is right there. No account. No API key. No data leaving your machine.</p>
 <figure><img src="/posts/images/local-ui-1-home.webp" alt="The FastAIAgent Local UI home page" loading="lazy"><figcaption>The Local UI on first run — traces, eval runs, approvals and failures, with no account to create.</figcaption></figure>
 <p>That difference isn't convenience. It's a different philosophy about whose data this is.</p>
 <h3>The infrastructure tax nobody mentions</h3>
@@ -113,16 +114,26 @@ fastaiagent ui</code></pre>
 <p>When observability is a local file with no marginal cost and no data-egress concern, you capture everything. Every trace, full fidelity, full inputs and outputs, no sampling. The richest possible picture of what your agent actually did, because there's no reason not to.</p>
 <p>The best debugging happens when you have complete information. Local-first gives you complete information by default, because the data never has to go anywhere.</p>
 <p><code>pip install fastaiagent</code>, <code>fastaiagent ui</code>, and see everything your agent does. In your own environment. No cloud account.</p>
+<h3>Questions and answers</h3>
+<h4>How do you trace an AI agent locally without a cloud account?</h4>
+<p>Use an observability tool that runs on your own machine and keeps its data in a local file. With FastAIAgent, installing <code>fastaiagent[ui]</code> and running <code>fastaiagent ui</code> opens a UI at localhost:7842 with every trace, prompt, eval and guardrail event. It reads from one SQLite file, with no account, no API key and no data leaving the machine.</p>
+<h4>Why keep AI agent traces on your own infrastructure?</h4>
+<p>Agent traces contain customer data. In regulated industries, sending that data to a third-party service needs a compliance review that takes months, and air-gapped deployments cannot use cloud observability at all. A local file also has no marginal cost, so you can capture every trace in full with no sampling.</p>
+<h4>What is the difference between an observability tool and an agent harness?</h4>
+<p>An observability tool shows what an agent did, but it does not run the agent. A harness runs the agent, so it can also fork a failed step and rerun it, resume a run after a crash, and block a bad action mid-flight. Each of those requires owning the execution loop.</p>
+<h4>Is SQLite enough for AI agent tracing in production?</h4>
+<p>It is enough for development and moderate production. SQLite is single-writer and single-machine, so many agents writing traces at once make the one writer a bottleneck, and a local file cannot be shared across machines. High-volume, multi-machine production needs a backend built for concurrent writers, such as Postgres.</p>
+<hr>
 <blockquote>FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. <code>pip install fastaiagent</code> — the SDK is on <a href="https://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">GitHub</a>.</blockquote>
 </article>
 <nav>
 <h2>Keep reading</h2>
 <ul>
 <li><a href="/blog/prompt-changed-agent-broke-nobody-noticed/">The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.</a></li>
+<li><a href="/blog/frameworks-on-the-plane/">Keep your LangChain and CrewAI agents. Govern them anyway.</a></li>
 <li><a href="/blog/traces-the-flight-recorder/">Every Agent Run Has a Flight Recorder</a></li>
-<li><a href="/blog/every-production-failure-becomes-a-test/">Every Production Failure Should Become a Test. One Click.</a></li>
 </ul>
-<p>More on <a href="/blog/topic/agent-replay/">Agent Replay</a> · <a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/agent-replay/">Agent Replay</a> · More on <a href="/blog/topic/observability/">AI agent observability and tracing</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -215,7 +226,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

@@ -2,8 +2,12 @@
 title: Five People Are Evaluating Your Agent Platform. One of Them Is You.
 seo_title: How to Evaluate an AI Agent Platform: Five Buyer Tests
 date: Aug 10, 2026
+updated: Dec 11, 2026
 tag: Platform
+topics: Architecture
 summary: The developer, the operator, the CTO, compliance and finance each judge an agent platform by a different test. Ship for one and you lose the other four.
+seo_description: How to evaluate an AI agent platform: the five tests the engineer, the tester, the architect, the head of IT and the CISO each apply to it.
+keywords: AI agent platform evaluation, agent platform buyers guide, CISO AI requirements, agent platform selection
 author: Upendra Bhandari
 cover: /posts/images/five-people-cover.jpg
 ---
@@ -109,7 +113,7 @@ The compliance layer is the deepest part of the product. An EU AI Act engine wit
 
 And violations derive on their own, on a schedule. Including the one nobody instruments: a safety check that quietly stopped working. If a guardrail's own check errored out and your policy let the content through anyway, that becomes a recorded finding — "a required control was not operating" — with severity scaled to how risky the system is. A guardrail that silently stops guarding is the failure nobody catches. Here it raises its own flag.
 
-Human-in-the-loop is observer-only by design. The SDK reports when a run pauses and when it resumes. The log is append-only with no way to edit it, and there's no button in Enterprise that lets someone approve another team's run out from under them. Access is scoped — twenty-eight API key scopes, domain and project membership, SSO per domain. You can delete a memory fact for a data subject and the audit record deliberately survives it. Checkpoint deletion respects legal hold.
+[Human-in-the-loop](https://docs.fastaiagent.net/chains/hitl/) is observer-only by design. The SDK reports when a run pauses and when it resumes. The log is append-only with no way to edit it, and there's no button in Enterprise that lets someone approve another team's run out from under them. Access is scoped — twenty-eight API key scopes, domain and project membership, SSO per domain. You can delete a memory fact for a data subject and the audit record deliberately survives it. Checkpoint deletion respects legal hold.
 
 ## One system, five answers
 
@@ -138,4 +142,4 @@ pip install fastaiagent
 fastaiagent ui
 ```
 
-FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. pip install fastaiagent → [github.com/fastaifoundry/fastaiagent-sdk](http://github.com/fastaifoundry/fastaiagent-sdk)
+FastAIAgent is an open-source agent harness with [Agent Replay](/blog/topic/agent-replay/), crash-proof durability, and a local-first UI. pip install fastaiagent → [github.com/fastaifoundry/fastaiagent-sdk](http://github.com/fastaifoundry/fastaiagent-sdk)

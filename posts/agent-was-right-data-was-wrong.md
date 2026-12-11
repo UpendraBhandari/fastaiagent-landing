@@ -2,10 +2,13 @@
 title: The Agent Was Right. The Data Was Wrong.
 seo_title: Debugging RAG Retrieval: Right Reasoning, Wrong Document
 date: Jun 11, 2026
+updated: Dec 11, 2026
 tag: Knowledge Base
-topics: Agent Replay
+topics: Agent Replay, Observability
 minutes: 7
 summary: Perfect reasoning over the wrong document is the most dangerous kind of agent bug â€” no hallucination, no error, green across every dashboard. To find it you have to look at what the agent actually retrieved.
+seo_description: Debugging RAG retrieval: the agent reasoned correctly over the wrong document. How to see what it retrieved, fix it, and prove the fix.
+keywords: RAG debugging, retrieval errors, knowledge base, agent observability, Agent Replay
 author: Upendra Bhandari
 series: The Agent Debugging Manifesto
 part: 5
@@ -34,7 +37,7 @@ You cannot catch this by reading the final answer. The answer looks reasonable â
 
 ## Seeing what the agent retrieved
 
-In FastAIAgent, retrieval is a first-class step in the trace. Every time an agent queries a knowledge base, the trace records a retrieval span: the query that was issued, the documents that came back, the backend, the top-k, the search type, the latency.
+In FastAIAgent, retrieval is a first-class step in the trace. Every time an agent queries a [knowledge base](https://docs.fastaiagent.net/knowledge-base/), the trace records a retrieval span: the query that was issued, the documents that came back, the backend, the top-k, the search type, the latency.
 
 So when the agent confidently quotes the wrong refund policy, you don't guess. You open the retrieval span and look:
 
@@ -123,5 +126,25 @@ And that's the harder question. A vector search returns the most similar chunk â
 That's a deeper problem than this article, and a different kind of system to solve it. We'll come back to it.
 
 For now: when your agent is confidently, inexplicably wrong, don't start with the model. Start with what it retrieved. The bug is usually right there in the data.
+
+## Questions and answers
+
+### Why does a RAG agent give a confident wrong answer?
+
+Often the agent retrieved the wrong document and reasoned correctly over it. It faithfully reports what it was given, and that can be stale, incomplete or simply the wrong document. Nothing looks broken: there is no hallucination and no error, and the answer is a correct deduction from incorrect premises.
+
+### How do you debug RAG retrieval?
+
+Look at what the agent retrieved, not only at its final answer. Record each retrieval as its own step in the trace, with the query, the documents that came back, the backend and the top-k. In the example above, the document ids showed that an old refund policy had been retrieved instead of the current one.
+
+### How do you prove that a wrong answer came from the retrieved data and not the model?
+
+Rerun the same run with a corrected retriever that returns the right document, then compare the two answers. If the answer flips from wrong to right with the same agent and the same model, the failure was the data. Save the case as a regression test afterwards.
+
+### Can vector search return an outdated document?
+
+Yes: a vector search returns the most similar chunk, and similar is not the same as right. A stale policy can be more textually similar to a question than the current one. It is a context-quality problem, which no vector store solves because it is not a retrieval problem.
+
+---
 
 > FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. `pip install fastaiagent` â€” the SDK is on [GitHub](https://github.com/fastaifoundry/fastaiagent-sdk).

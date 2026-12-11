@@ -2,9 +2,13 @@
 title: Every Production Failure Should Become a Test. One Click.
 seo_title: Agent Replay: Turn a Failing Trace into a Regression Test
 date: May 21, 2026
+updated: Dec 11, 2026
 tag: Agent Replay
+topics: Evaluation
 minutes: 8
 summary: Finding the bug is an afternoon. Keeping it dead across every future change by every future contributor is the real cost — and that only works if the failure becomes a permanent test case the moment you fix it.
+seo_description: Agent Replay: load a failing production trace, fork it at the broken step, fix and rerun, then save it as a regression test in one click.
+keywords: Agent Replay, regression test, production trace, fork and rerun, AI agent debugging
 author: Upendra Bhandari
 series: The Agent Debugging Manifesto
 part: 1
@@ -43,7 +47,7 @@ What if the debugging workflow had a built-in exit that produces a test case as 
 
 Here's the loop:
 
-1. Agent fails → a trace is captured automatically
+1. Agent fails → a [trace](https://docs.fastaiagent.net/tracing/) is captured automatically
 2. Engineer loads the trace in Replay
 3. Engineer forks at the failing step, modifies the prompt, reruns
 4. The original output and the fixed output appear side by side
@@ -254,12 +258,32 @@ The whole flow is visual, interactive, and produces a permanent artifact. An eng
 
 The difference between "we test our agents" and "our agents get better from every failure" is the automation of step 4 — turning a debugging session into a test case without friction.
 
-Most teams have the first part. They test before shipping. They run evals. They have a dataset.
+Most teams have the first part. They test before shipping. They run [evals](/blog/topic/ai-evals-tutorial/). They have a dataset.
 
 Few teams have the second part. The feedback loop where production failures feed back into the test suite, where every fix includes a test, where the eval dataset grows from experience rather than imagination.
 
 The closed loop is: develop → trace → replay → fix → regression test → eval. Every step flows into the next. No manual conversion. No context switching. No overhead that makes people skip it when they're busy.
 
 The result: an agent that gets measurably better over time, with proof.
+
+## Questions and answers
+
+### How do you turn an AI agent failure in production into a regression test?
+
+Load the trace of the failed run, fork at the failing step, change the prompt and rerun. When the fixed output is confirmed, save the original input with the verified output as a test case. The eval suite then checks every future change against that case.
+
+### What is agent replay?
+
+Agent replay loads the trace of a past agent run so you can step through it and inspect each step. You can fork the run at the step that went wrong, change the prompt, the input, the tool response or the model parameters, and rerun from there. The original and new outputs are shown side by side.
+
+### Why does a fixed AI agent bug come back?
+
+A later change can undo the fix without anyone noticing. In the example above, a new system prompt dropped the instruction that had fixed a hallucination, and the agent drifted back to the same class of error. Nobody remembered the original failure well enough to test for it.
+
+### Where should the test cases in an AI agent eval dataset come from?
+
+They should come from real production failures. Each case uses the exact input that broke the agent and an expected output the engineer verified while fixing it, not a synthetic example. Cases written by hand tend to be skipped, because copying and formatting one takes about 15 minutes per failure.
+
+---
 
 > FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. `pip install fastaiagent` — the SDK is on [GitHub](https://github.com/fastaifoundry/fastaiagent-sdk).

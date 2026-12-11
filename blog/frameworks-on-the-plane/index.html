@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="frameworks-on-the-plane"</script>
-<title>Govern LangChain, LangGraph and CrewAI Agents Centrally — FastAIAgent</title>
-<meta name="description" content="You don't have to rewrite an agent to put it under central control. LangChain, LangGraph and CrewAI agents on the FastAIAgent plane, observed with stock OpenTelemetry and governed with the SDK as a library — in screenshots from a real run.">
+<title>Govern LangChain, LangGraph and CrewAI Agents Centrally</title>
+<meta name="description" content="Govern LangChain, LangGraph and CrewAI agents without rewriting them: observe with stock OpenTelemetry, govern with the SDK used as a library.">
 <link rel="canonical" href="https://fastaiagent.net/blog/frameworks-on-the-plane/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Keep your LangChain and CrewAI agents. Govern them anyway.">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="You don't have to rewrite an agent to put it under central control. LangChain, LangGraph and CrewAI agents on the FastAIAgent plane, observed with stock OpenTelemetry and governed with the SDK as a library — in screenshots from a real run.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/frameworks-cover.jpg">
 <meta property="og:image:alt" content="Keep your LangChain and CrewAI agents. Govern them anyway.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/frameworks-on-the-plane/#article","mainEntityOfPage":"https://fastaiagent.net/blog/frameworks-on-the-plane/","headline":"Keep your LangChain and CrewAI agents. Govern them anyway.","description":"You don't have to rewrite an agent to put it under central control. LangChain, LangGraph and CrewAI agents on the FastAIAgent plane, observed with stock OpenTelemetry and governed with the SDK as a library — in screenshots from a real run.","image":["https://fastaiagent.net/posts/images/frameworks-cover.jpg"],"datePublished":"2026-11-03T12:00:00.000Z","dateModified":"2026-11-03T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Integrations","wordCount":710,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Keep your LangChain and CrewAI agents. Govern them anyway.","item":"https://fastaiagent.net/blog/frameworks-on-the-plane/"}]},{"@type":"VideoObject","name":"Keep your framework and govern every agent: a LangGraph agent traced and a CrewAI crew governed on the FastAIAgent plane","description":"The whole run in under two minutes: a LangGraph agent traced with nothing from us installed, a CrewAI crew governed with the SDK as a library, and what the plane sees of both.","thumbnailUrl":["https://fastaiagent.net/posts/videos/frameworks-govern-anyway.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/frameworks-govern-anyway.mp4","uploadDate":"2026-11-03T12:00:00.000Z"}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/frameworks-on-the-plane/#article","mainEntityOfPage":"https://fastaiagent.net/blog/frameworks-on-the-plane/","headline":"Keep your LangChain and CrewAI agents. Govern them anyway.","description":"Govern LangChain, LangGraph and CrewAI agents without rewriting them: observe with stock OpenTelemetry, govern with the SDK used as a library.","image":["https://fastaiagent.net/posts/images/frameworks-cover.jpg"],"datePublished":"2026-11-03T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Integrations","wordCount":710,"keywords":"LangChain governance, LangGraph, CrewAI, OpenTelemetry agent tracing, AI agent governance","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Keep your LangChain and CrewAI agents. Govern them anyway.","item":"https://fastaiagent.net/blog/frameworks-on-the-plane/"}]},{"@type":"VideoObject","name":"Keep your framework and govern every agent: a LangGraph agent traced and a CrewAI crew governed on the FastAIAgent plane","description":"The whole run in under two minutes: a LangGraph agent traced with nothing from us installed, a CrewAI crew governed with the SDK as a library, and what the plane sees of both.","thumbnailUrl":["https://fastaiagent.net/posts/videos/frameworks-govern-anyway.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/frameworks-govern-anyway.mp4","uploadDate":"2026-11-03T12:00:00.000Z"}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -51,7 +52,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <p>FastAIAgent Enterprise takes the other route. The plane runs no agent code. Your agent keeps running in its own framework, in your environment, and connects to the plane in one of two ways.</p>
 <figure><video controls playsinline preload="metadata" poster="/posts/videos/frameworks-govern-anyway.jpg"><source src="/posts/videos/frameworks-govern-anyway.mp4" type="video/mp4">Keep your framework and govern every agent: a LangGraph agent traced and a CrewAI crew governed on the FastAIAgent plane</video><figcaption>The whole run in under two minutes: a LangGraph agent traced with nothing from us installed, a CrewAI crew governed with the SDK as a library, and what the plane sees of both.</figcaption></figure>
 <h3>Observe: nothing from us installed</h3>
-<p>Point a standard OpenTelemetry exporter at the plane, name the service after the agent, and register that name once. Add the framework's OpenInference instrumentor and you're done. Every LLM call, tool call and retrieval arrives as a span under one named run.</p>
+<p>Point a standard <a href="https://docs.fastaiagent.net/tracing/third-party-otel/" target="_blank" rel="noopener">OpenTelemetry</a> exporter at the plane, name the service after the agent, and register that name once. Add the framework's OpenInference instrumentor and you're done. Every LLM call, tool call and retrieval arrives as a span under one named run.</p>
 <pre><code class="lang-python"># A LangGraph agent. Stock OpenTelemetry, no fastaiagent package.
 provider = TracerProvider(resource=Resource.create({&quot;service.name&quot;: &quot;support-langgraph&quot;}))
 provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(
@@ -66,7 +67,7 @@ with tracer.start_as_current_span(&quot;agent.support-langgraph&quot;) as root:
     root.set_attribute(&quot;output.value&quot;, answer)</code></pre>
 <p>Three plain HTTP calls cover the rest:</p>
 <ul><li>the system prompt comes from the plane's registry and the run is linked to that prompt version;</li><li>the knowledge base is searched from inside a framework tool, with the plane's full retrieval pipeline;</li><li>end-user feedback lands on the trace.</li></ul>
-<p>The plane then works on those traces with no code on your side. It scores them with online evaluation policies, turns them into eval cases, and replays them with a different prompt.</p>
+<p>The plane then works on those traces with no code on your side. It scores them with <a href="/blog/topic/online-evaluation/">online evaluation</a> policies, turns them into eval cases, and replays them with a different prompt.</p>
 <figure><img src="/posts/images/frameworks-01-crewai-trace.webp" alt="A CrewAI run on the plane, span by span: CrewAI's own spans, the plane's knowledge-base search inside a tool, a tool call held for approval, and both guardrail checks." loading="lazy"><figcaption>A CrewAI run on the plane, span by span: CrewAI's own spans, the plane's knowledge-base search inside a tool, a tool call held for approval, and both guardrail checks.</figcaption></figure>
 <h3>Govern: the SDK as a library</h3>
 <p>When the plane must decide something at run time, add the fastaiagent SDK. You don't adopt its runtime; the framework still runs the agent. You call the SDK around the framework.</p>
@@ -103,11 +104,11 @@ def answer(question: str) -&gt; str:
 <nav>
 <h2>Keep reading</h2>
 <ul>
-<li><a href="/blog/guardrails-block-before-the-provider/">Guardrails That Log Violations After the Fact Are Just Dashboards</a></li>
-<li><a href="/blog/five-real-cases-in-a-hundred-tests-out/">Five real cases in. A hundred tests out.</a></li>
-<li><a href="/blog/guarded-at-the-edge/">Guarded at the Edge. Governed from the Plane.</a></li>
+<li><a href="/blog/traces-the-flight-recorder/">Every Agent Run Has a Flight Recorder</a></li>
+<li><a href="/blog/agent-was-right-data-was-wrong/">The Agent Was Right. The Data Was Wrong.</a></li>
+<li><a href="/blog/see-everything-your-agent-does/">I See Everything My Agent Does. In My Own Environment. No Cloud Account.</a></li>
 </ul>
-<p><a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/observability/">AI agent observability and tracing</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -200,7 +201,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

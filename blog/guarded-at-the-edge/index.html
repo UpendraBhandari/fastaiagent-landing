@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="guarded-at-the-edge"</script>
-<title>AI Agent Guardrails: Central Policy, Edge Enforcement — FastAIAgent</title>
-<meta name="description" content="Your agents run in your environment, so their guardrails have to run there too. Author a rule once on the plane, every connected agent enforces it at the edge — and every check it ran is on the record.">
+<title>AI Agent Guardrails: Central Policy, Edge Enforcement</title>
+<meta name="description" content="AI agent guardrails with central policy and edge enforcement: author a rule once, every connected agent enforces it in your environment, on the record.">
 <link rel="canonical" href="https://fastaiagent.net/blog/guarded-at-the-edge/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Guarded at the Edge. Governed from the Plane.">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="Your agents run in your environment, so their guardrails have to run there too. Author a rule once on the plane, every connected agent enforces it at the edge — and every check it ran is on the record.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/guarded-at-the-edge-cover.jpg">
 <meta property="og:image:alt" content="Guarded at the Edge. Governed from the Plane.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/guarded-at-the-edge/#article","mainEntityOfPage":"https://fastaiagent.net/blog/guarded-at-the-edge/","headline":"Guarded at the Edge. Governed from the Plane.","description":"Your agents run in your environment, so their guardrails have to run there too. Author a rule once on the plane, every connected agent enforces it at the edge — and every check it ran is on the record.","image":["https://fastaiagent.net/posts/images/guarded-at-the-edge-cover.jpg"],"datePublished":"2026-09-30T12:00:00.000Z","dateModified":"2026-09-30T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Guardrails","wordCount":283,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Guarded at the Edge. Governed from the Plane.","item":"https://fastaiagent.net/blog/guarded-at-the-edge/"}]},{"@type":"VideoObject","name":"Guardrails authored centrally and enforced at the edge","description":"Activity, filtered to blocked: the wire-transfer request stopped at the edge by block_wire_requests, before it ever reached the model.","thumbnailUrl":["https://fastaiagent.net/posts/videos/guarded-at-the-edge.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/guarded-at-the-edge.mp4","uploadDate":"2026-09-30T12:00:00.000Z"}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/guarded-at-the-edge/#article","mainEntityOfPage":"https://fastaiagent.net/blog/guarded-at-the-edge/","headline":"Guarded at the Edge. Governed from the Plane.","description":"AI agent guardrails with central policy and edge enforcement: author a rule once, every connected agent enforces it in your environment, on the record.","image":["https://fastaiagent.net/posts/images/guarded-at-the-edge-cover.jpg"],"datePublished":"2026-09-30T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Guardrails","wordCount":283,"keywords":"AI agent guardrails, edge enforcement, central policy, control plane, guardrail audit trail","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Guarded at the Edge. Governed from the Plane.","item":"https://fastaiagent.net/blog/guarded-at-the-edge/"}]},{"@type":"VideoObject","name":"Guardrails authored centrally and enforced at the edge","description":"Activity, filtered to blocked: the wire-transfer request stopped at the edge by block_wire_requests, before it ever reached the model.","thumbnailUrl":["https://fastaiagent.net/posts/videos/guarded-at-the-edge.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/guarded-at-the-edge.mp4","uploadDate":"2026-09-30T12:00:00.000Z"}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -49,7 +50,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <p>Your agents run in your environment. So who controls their guardrails?</p>
 <p>If the answer is &quot;each team, in each codebase&quot;, you have as many policies as you have agents, and no single place that can tell you what was actually enforced.</p>
 <h3>Enforced at the edge</h3>
-<p>In the FastAIAgent SDK a guardrail is one line — PII detection, model-judged toxicity, a regex on the input. It runs inside your own process, before the request reaches the model. And <code>connect()</code> pulls the plane's policy in alongside it.</p>
+<p>In the FastAIAgent SDK a <a href="https://docs.fastaiagent.net/guardrails/" target="_blank" rel="noopener">guardrail</a> is one line — PII detection, model-judged toxicity, a regex on the input. It runs inside your own process, before the request reaches the model. And <code>connect()</code> pulls the plane's policy in alongside it.</p>
 <h3>Governed from the plane</h3>
 <figure><video controls playsinline preload="metadata" poster="/posts/videos/guarded-at-the-edge.jpg"><source src="/posts/videos/guarded-at-the-edge.mp4" type="video/mp4">Guardrails authored centrally and enforced at the edge</video><figcaption>Activity, filtered to blocked: the wire-transfer request stopped at the edge by block_wire_requests, before it ever reached the model.</figcaption></figure>
 <p>On the plane, the rules are a catalog: kind, action, severity, fail policy, and where each one is enforced. Author a rule there and every connected agent picks it up. Test it against sample text before it ships — PII masking rewrites the reply and records counts, never the values themselves.</p>
@@ -158,7 +159,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

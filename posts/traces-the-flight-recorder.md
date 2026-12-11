@@ -2,17 +2,20 @@
 title: Every Agent Run Has a Flight Recorder
 seo_title: AI Agent Tracing: Every Model Call, Tool Call and Cost
 date: Sep 25, 2026
+updated: Dec 11, 2026
 tag: Observability
 kind: video
 minutes: 2
 summary: Every run the SDK pushes lands on the plane as a trace — every model call, tool call, retrieval and guardrail verdict, in order, with what it cost. Including the runs that failed, and exactly why.
+seo_description: AI agent tracing: every model call, tool call, retrieval and guardrail verdict of a run, in order and with its cost, including the runs that failed.
+keywords: AI agent tracing, agent observability, LLM traces, tool call tracing, cost tracking
 author: Upendra Bhandari
 cover: ./posts/images/traces-flight-recorder-cover.jpg
 ---
 
 When an agent gets something wrong, "the model said something odd" is not a diagnosis. You need the record of what actually happened.
 
-Every agent run lands on the FastAIAgent plane as a trace — think of it as the flight recorder. Every run the SDK pushed is there with its status and its input, including the ones that failed.
+Every agent run lands on the FastAIAgent plane as a [trace](https://docs.fastaiagent.net/tracing/) — think of it as the flight recorder. Every run the SDK pushed is there with its status and its input, including the ones that failed.
 
 ## One run, every step
 

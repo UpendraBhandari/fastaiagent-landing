@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="prompt-changed-agent-broke-nobody-noticed"</script>
-<title>Prompt Versioning and Regression Testing for AI Agents — FastAIAgent</title>
-<meta name="description" content="Code changes have PRs, reviews, CI and tests. Prompt changes have someone eyeballing three responses before they deploy. Here is the gate that catches a bad prompt before it ships.">
+<title>Prompt Versioning and Regression Testing for AI Agents</title>
+<meta name="description" content="Prompt versioning and regression testing for AI agents: version control, lineage, an eval gate before deploy, and replay across prompt versions.">
 <link rel="canonical" href="https://fastaiagent.net/blog/prompt-changed-agent-broke-nobody-noticed/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="Code changes have PRs, reviews, CI and tests. Prompt changes have someone eyeballing three responses before they deploy. Here is the gate that catches a bad prompt before it ships.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/prompt-gate-cover.jpg">
 <meta property="og:image:alt" content="The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/prompt-changed-agent-broke-nobody-noticed/#article","mainEntityOfPage":"https://fastaiagent.net/blog/prompt-changed-agent-broke-nobody-noticed/","headline":"The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.","description":"Code changes have PRs, reviews, CI and tests. Prompt changes have someone eyeballing three responses before they deploy. Here is the gate that catches a bad prompt before it ships.","image":["https://fastaiagent.net/posts/images/prompt-gate-cover.jpg"],"datePublished":"2026-05-25T12:00:00.000Z","dateModified":"2026-05-25T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Prompts","wordCount":684,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":2},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.","item":"https://fastaiagent.net/blog/prompt-changed-agent-broke-nobody-noticed/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/prompt-changed-agent-broke-nobody-noticed/#article","mainEntityOfPage":"https://fastaiagent.net/blog/prompt-changed-agent-broke-nobody-noticed/","headline":"The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.","description":"Prompt versioning and regression testing for AI agents: version control, lineage, an eval gate before deploy, and replay across prompt versions.","image":["https://fastaiagent.net/posts/images/prompt-gate-cover.jpg"],"datePublished":"2026-05-25T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Prompts","wordCount":911,"keywords":"prompt versioning, prompt regression testing, prompt management, eval gate, Agent Replay","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":2},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.","item":"https://fastaiagent.net/blog/prompt-changed-agent-broke-nobody-noticed/"}]},{"@type":"FAQPage","@id":"https://fastaiagent.net/blog/prompt-changed-agent-broke-nobody-noticed/#faq","mainEntity":[{"@type":"Question","name":"How do you test a prompt change before deploying it?","acceptedAnswer":{"@type":"Answer","text":"Run the new prompt version through an eval suite before it ships, and deploy only if it passes. Manual testing on a few queries misses edge cases. In the example above, the eval failed four cancellation questions that three manual tests had missed."}},{"@type":"Question","name":"Why can a small prompt change break an AI agent?","acceptedAnswer":{"@type":"Answer","text":"One line in a prompt can change behavior on completely unrelated queries. A bad prompt does not fail or raise an error; it silently produces worse output until a customer complains. Prompt changes also tend to ship without the reviews, CI and tests that code changes get."}},{"@type":"Question","name":"What is prompt versioning?","acceptedAnswer":{"@type":"Answer","text":"Prompt versioning keeps every version of a prompt: an edit creates a new version and never overwrites the old one. Production can then pin one version. In FastAIAgent the PromptRegistry holds the versions, and the Local UI shows every trace that used each version and every eval run that tested it."}},{"@type":"Question","name":"How do you find out whether a prompt change caused a regression?","acceptedAnswer":{"@type":"Answer","text":"Replay the traces that failed using the earlier prompt version and compare the outputs. If the same input gives a correct answer under the old prompt, the prompt change caused the regression. Then save the failing case as a regression test."}}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -44,7 +45,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <article>
 <h1>The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.</h1>
 <p>Code changes have PRs, reviews, CI and tests. Prompt changes have someone eyeballing three responses before they deploy. Here is the gate that catches a bad prompt before it ships.</p>
-<p>May 25, 2026 · Upendra Bhandari · Prompts</p>
+<p>May 25, 2026 · Upendra Bhandari · <a href="/blog/topic/prompts/">Prompts</a></p>
 <img src="/posts/images/prompt-gate-cover.jpg" alt="The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.">
 <p>Your senior engineer adds one line to the support agent's prompt — &quot;Be warm and empathetic with frustrated customers.&quot; She tests three queries. Responses are warmer. She deploys.</p>
 <p>Three days later, support flags it. Twelve customers got wrong cancellation instructions. The empathy line shifted the model's attention away from the accuracy instruction — not on every query, just the ones with ambiguous retrieval context.</p>
@@ -80,7 +81,7 @@ agent = Agent(
     tools=[search_docs, lookup_order],
 )</code></pre>
 <h4>Lineage: see what's using what</h4>
-<p>The Local UI's Prompt detail page shows every trace that used each prompt version and every eval run that tested it. Monday morning investigation: you see v2 was deployed Wednesday, used in 3,400 traces, and was never run through an eval. Process failure identified in 10 seconds.</p>
+<p>The Local UI's Prompt detail page shows every trace that used each <a href="https://docs.fastaiagent.net/prompts/" target="_blank" rel="noopener">prompt version</a> and every eval run that tested it. Monday morning investigation: you see v2 was deployed Wednesday, used in 3,400 traces, and was never run through an eval. Process failure identified in 10 seconds.</p>
 <h4>The real gate: eval before deploy</h4>
 <p>The Prompt Playground is for exploration — test a prompt version interactively with streaming. But manual testing misses edge cases. The eval suite is the real gate.</p>
 <pre><code class="lang-python">from fastaiagent.eval import evaluate
@@ -139,16 +140,26 @@ print(f&quot;Diverged at step: {comparison.diverged_at}&quot;)
 <h3>Where this fits in the loop</h3>
 <p>The closed loop from <a href="/blog/every-production-failure-becomes-a-test/">Every Production Failure Should Become a Test</a> is: develop → trace → replay → fix → regression test → eval. That loop catches failures after they happen.</p>
 <p>This article adds the gate that catches failures before they happen: prompt change → eval → pass/fail → deploy or fix. The eval suite — built from real production failures — becomes the gate that blocks bad prompt changes from reaching production.</p>
+<h3>Questions and answers</h3>
+<h4>How do you test a prompt change before deploying it?</h4>
+<p>Run the new prompt version through an eval suite before it ships, and deploy only if it passes. Manual testing on a few queries misses edge cases. In the example above, the eval failed four cancellation questions that three manual tests had missed.</p>
+<h4>Why can a small prompt change break an AI agent?</h4>
+<p>One line in a prompt can change behavior on completely unrelated queries. A bad prompt does not fail or raise an error; it silently produces worse output until a customer complains. Prompt changes also tend to ship without the reviews, CI and tests that code changes get.</p>
+<h4>What is prompt versioning?</h4>
+<p>Prompt versioning keeps every version of a prompt: an edit creates a new version and never overwrites the old one. Production can then pin one version. In FastAIAgent the <code>PromptRegistry</code> holds the versions, and the Local UI shows every trace that used each version and every eval run that tested it.</p>
+<h4>How do you find out whether a prompt change caused a regression?</h4>
+<p>Replay the traces that failed using the earlier prompt version and compare the outputs. If the same input gives a correct answer under the old prompt, the prompt change caused the regression. Then save the failing case as a regression test.</p>
+<hr>
 <blockquote>FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. <code>pip install fastaiagent</code> — the SDK is on <a href="https://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">GitHub</a>.</blockquote>
 </article>
 <nav>
 <h2>Keep reading</h2>
 <ul>
+<li><a href="/blog/labels-know-the-better-prompt/">Your Labels Already Know the Better Prompt</a></li>
+<li><a href="/blog/strong-model-reads-balance-sheet-wrong/">Your Strong Model Still Reads a Balance Sheet Wrong</a></li>
 <li><a href="/blog/see-everything-your-agent-does/">I See Everything My Agent Does. In My Own Environment. No Cloud Account.</a></li>
-<li><a href="/blog/agent-was-right-data-was-wrong/">The Agent Was Right. The Data Was Wrong.</a></li>
-<li><a href="/blog/ship-an-agent-without-evals/">You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?</a></li>
 </ul>
-<p>More on <a href="/blog/topic/agent-replay/">Agent Replay</a> · <a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/agent-replay/">Agent Replay</a> · More on <a href="/blog/topic/prompts/">Prompt versioning and optimization</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -241,7 +252,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

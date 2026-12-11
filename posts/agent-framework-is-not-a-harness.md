@@ -2,8 +2,12 @@
 title: An Agent Framework Is Not an Agent Harness
 seo_title: Agent Framework vs Agent Harness: What's the Difference
 date: Jul 16, 2026
+updated: Dec 11, 2026
 tag: Harness
+topics: Architecture
 summary: A framework helps you build an agent. A harness runs it in production — and the difference is everything you need after the demo works.
+seo_description: Agent framework vs agent harness: a framework helps you build an agent, a harness runs it in production. What you need after the demo works.
+keywords: agent harness, agent framework, agent harness vs framework, production AI agents, agent infrastructure
 author: Upendra Bhandari
 series: The Agent Debugging Manifesto
 part: 10
@@ -50,7 +54,7 @@ One install gives you the two things most teams buy separately: the framework th
 - Durability : Checkpointing · @idempotent · resume in a fresh process after a real SIGKILL.
 - Human-in-the-loop : Suspend to disk, resume days later — via Python, HTTP, CLI, or the approvals UI.
 - Evaluation : Deep scorer catalog, LLM-judge and G-Eval, custom scorers — and scoring of the agent's tool path, not just its answer.
-- Debugging : Agent Replay — fork a failed run at any step, change one thing, re-execute, diff.
+- Debugging : [Agent Replay](/blog/topic/agent-replay/) — fork a failed run at any step, change one thing, re-execute, diff.
 - Self-improvement : AutoLLM, which uses all of the above to make the agent better.
 - Interop :Tracing and eval over agents you've already built in other frameworks.
 
@@ -208,4 +212,24 @@ fastaiagent ui
 
 Break something on purpose. Open the trace. Fork the step that failed, change one thing, run it forward. If your current stack can do that, you don't need this. If it can't — now you know why.
 
-FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. pip install fastaiagent → [github.com/fastaifoundry/fastaiagent-sdk](http://github.com/fastaifoundry/fastaiagent-sdk)
+## Questions and answers
+
+### What is the difference between an agent framework and an agent harness?
+
+A framework helps you build an agent: it gives you the orchestration, such as tool calling and multi-step workflows, and stops there. A harness runs the agent in production. It covers what the agent needs after the demo works, such as guardrails, observability, durability, human approval, evaluation and debugging.
+
+### What is an agent harness?
+
+An agent harness is the apparatus a production agent needs around its orchestration. It is what lets the agent find the right context, refuse to do the dangerous thing, survive its process dying halfway through a payment, pause for a human, and be debugged when it breaks.
+
+### What can an observability tool not do for an AI agent?
+
+A tool that only watches an agent cannot rewind a failed run, resume it after a crash, or block an action before it happens. Each of those requires being the thing that executes the agent and holds its state. A watcher has only the recording.
+
+### What are the trade-offs of an integrated agent harness compared with separate tools?
+
+Specialist tools go deeper in their own layer, so if depth in one layer is all you need, buy the specialist. An integrated harness also has to be adopted. Tracing and eval work over agents built elsewhere, but replay and durability need the harness's own primitives, which is a real migration for a mature codebase.
+
+---
+
+FastAIAgent is an open-source agent harness with [Agent Replay](https://docs.fastaiagent.net/replay/), crash-proof durability, and a local-first UI. pip install fastaiagent → [github.com/fastaifoundry/fastaiagent-sdk](http://github.com/fastaifoundry/fastaiagent-sdk)

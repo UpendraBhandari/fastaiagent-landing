@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="labels-know-the-better-prompt"</script>
-<title>Prompt Optimization from Human Labels with AutoLLM — FastAIAgent</title>
-<meta name="description" content="A support-triage agent is live and quietly wrong, and nobody wrote a bad prompt. The house rules live only in how the support leads label tickets. Here is the loop that gets them out of the labels and into production, from traces to a shipped prompt, with one SDK.">
+<title>Prompt Optimization from Human Labels with AutoLLM</title>
+<meta name="description" content="Prompt optimization from human labels: a loop that turns labelled production traces into a better prompt for a support-triage agent, with one SDK.">
 <link rel="canonical" href="https://fastaiagent.net/blog/labels-know-the-better-prompt/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Your Labels Already Know the Better Prompt">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="A support-triage agent is live and quietly wrong, and nobody wrote a bad prompt. The house rules live only in how the support leads label tickets. Here is the loop that gets them out of the labels and into production, from traces to a shipped prompt, with one SDK.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/labels-know-the-better-prompt-cover.jpg">
 <meta property="og:image:alt" content="Your Labels Already Know the Better Prompt">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/labels-know-the-better-prompt/#article","mainEntityOfPage":"https://fastaiagent.net/blog/labels-know-the-better-prompt/","headline":"Your Labels Already Know the Better Prompt","description":"A support-triage agent is live and quietly wrong, and nobody wrote a bad prompt. The house rules live only in how the support leads label tickets. Here is the loop that gets them out of the labels and into production, from traces to a shipped prompt, with one SDK.","image":["https://fastaiagent.net/posts/images/labels-know-the-better-prompt-cover.jpg"],"datePublished":"2026-10-11T12:00:00.000Z","dateModified":"2026-10-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"AutoLLM · SDK","wordCount":361,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Your Labels Already Know the Better Prompt","item":"https://fastaiagent.net/blog/labels-know-the-better-prompt/"}]},{"@type":"VideoObject","name":"AutoLLM: from traces to a shipped prompt","description":"One real run, nothing mocked: v1 at 56% on 120 tickets, AutoLLM's winner at 96%, the gate green, and six tickets the loop never saw.","thumbnailUrl":["https://fastaiagent.net/posts/videos/labels-know-the-better-prompt.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/labels-know-the-better-prompt.mp4","uploadDate":"2026-10-11T12:00:00.000Z"}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/labels-know-the-better-prompt/#article","mainEntityOfPage":"https://fastaiagent.net/blog/labels-know-the-better-prompt/","headline":"Your Labels Already Know the Better Prompt","description":"Prompt optimization from human labels: a loop that turns labelled production traces into a better prompt for a support-triage agent, with one SDK.","image":["https://fastaiagent.net/posts/images/labels-know-the-better-prompt-cover.jpg"],"datePublished":"2026-10-11T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"AutoLLM · SDK","wordCount":361,"keywords":"prompt optimization, human labels, AutoLLM, automatic prompt tuning, support triage agent","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Your Labels Already Know the Better Prompt","item":"https://fastaiagent.net/blog/labels-know-the-better-prompt/"}]},{"@type":"VideoObject","name":"AutoLLM: from traces to a shipped prompt","description":"One real run, nothing mocked: v1 at 56% on 120 tickets, AutoLLM's winner at 96%, the gate green, and six tickets the loop never saw.","thumbnailUrl":["https://fastaiagent.net/posts/videos/labels-know-the-better-prompt.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/labels-know-the-better-prompt.mp4","uploadDate":"2026-10-11T12:00:00.000Z"}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -63,11 +64,11 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <nav>
 <h2>Keep reading</h2>
 <ul>
+<li><a href="/blog/strong-model-reads-balance-sheet-wrong/">Your Strong Model Still Reads a Balance Sheet Wrong</a></li>
+<li><a href="/blog/prompt-changed-agent-broke-nobody-noticed/">The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.</a></li>
 <li><a href="/blog/calibrate-your-llm-judge/">Every Eval Trusts an LLM Judge. Who Checks the Judge?</a></li>
-<li><a href="/blog/five-real-cases-in-a-hundred-tests-out/">Five real cases in. A hundred tests out.</a></li>
-<li><a href="/blog/ai-evals-tutorial-part-2-llm-as-a-judge/">AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge</a></li>
 </ul>
-<p><a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/prompts/">Prompt versioning and optimization</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -160,7 +161,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

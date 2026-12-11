@@ -80,8 +80,17 @@ const TOPICS = {
     title: 'Agent Replay: Fork, Fix and Rerun a Failing AI Agent Trace',
     intro: 'Agent Replay loads the recorded trace of an AI agent run, forks it at the failing step, changes one thing — the prompt, the retriever — and reruns it. These posts use it to find a bug, compare prompt versions, and turn the failure into a regression test.' },
   'AI Evals': { slug: 'ai-evals-tutorial', name: 'AI Evals Tutorial',
-    title: 'AI Evals Tutorial: Evaluate AI Agents in Python, Step by Step',
+    title: 'AI Evals Tutorial: Evaluate AI Agents in Python Step by Step',
     intro: 'A hands-on AI evals tutorial in four parts, built on the open-source FastAIAgent SDK: write a first eval for an AI agent, add an LLM judge and check it against human labels, score tool calls and retrieval, then run the suite in CI. Every part is code you can run.' },
+  Observability: { slug: 'observability', name: 'AI agent observability and tracing',
+    intro: 'What an AI agent actually did on a run: every model call, tool call, retrieval and guardrail verdict as a trace, kept on your own machine or on the control plane, for agents built with the SDK or with LangChain, LangGraph and CrewAI.' },
+  HITL: { slug: 'human-in-the-loop', name: 'Human-in-the-loop for AI agents',
+    intro: 'Keeping a person in command of an AI agent: approvals that can wait hours or days and still resume, a review queue for the answers a judge cannot settle, and what happens to the run in between.' },
+  Prompts: { slug: 'prompts', name: 'Prompt versioning and optimization',
+    title: 'Prompt Versioning and Optimization for AI Agents',
+    intro: 'Prompts as something you version, test and improve with evidence: a gate that catches a bad prompt change before it ships, and loops that write a better prompt from human labels and failed evals.' },
+  Architecture: { slug: 'agent-architecture', name: 'AI agent architecture',
+    intro: 'How to build an AI agent that holds up in production: where the model should decide and where code should, what a harness adds to a framework, and what memory and transactions need before you can trust them.' },
   'Online Evaluation': { slug: 'online-evaluation', name: 'Online evaluation for AI agents',
     intro: 'Online evaluation scores what an AI agent actually did in production: policies sample live traffic and run scorers on a schedule, a person reviews the answers a judge cannot settle, and each failure found becomes a test.' },
 };
@@ -165,7 +174,8 @@ function faq(body) {
   const start = lines.findIndex(l => l.trim() === '## ' + FAQ_HEADING);
   if (start < 0) return [];
   const out = [];
-  for (let i = start + 1; i < lines.length && !/^##\s/.test(lines[i]); i++) {
+  // The section ends at the next `## ` heading or at a `---` rule.
+  for (let i = start + 1; i < lines.length && !/^(##\s|---\s*$)/.test(lines[i]); i++) {
     const h = lines[i].match(/^###\s+(.*)$/);
     if (h) out.push({ q: h[1].trim(), a: [] });
     else if (out.length && lines[i].trim()) out[out.length - 1].a.push(lines[i].trim());
@@ -226,13 +236,21 @@ function jsonLd(p, desc, img) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 
+// A search result shows about 60 characters of a title and cuts the rest. The
+// brand goes on the end only when it fits; Google shows the site name beside the
+// result anyway. post.html applies the same rule when it sets document.title.
+function searchTitle(t, brand = ' — FastAIAgent') {
+  if ((t + brand).length <= 60) return t + brand;
+  return (t + ' — FastAIAgent').length <= 60 ? t + ' — FastAIAgent' : t;
+}
+
 const shell = fs.readFileSync(path.join(ROOT, 'post.html'), 'utf8');
 
 posts.forEach(p => {
   const { meta, body } = p;
   // `seo_title:` overrides only what a search result shows. The headline on the
   // page and the share card keep the author's own title.
-  const title = `${meta.seo_title || meta.title} — FastAIAgent`;
+  const title = searchTitle(meta.seo_title || meta.title);
   const desc = (meta.summary || '').replace(/\s+/g, ' ').trim();
   // `seo_description:` is the snippet under a search result. Google cuts it near
   // 160 characters, and `summary` (the card blurb and the share-card text) is
@@ -380,7 +398,7 @@ const HEAD = /<title>[\s\S]*?(?=<style>\.js #prerender)/;
 [H1, LEDE].forEach(x => { if (index.split(x).length !== 2) throw new Error('blog.html no longer contains exactly one: ' + x); });
 if (!HEAD.test(index)) throw new Error('blog.html head block not found (title … prerender style)');
 topics.forEach(t => {
-  const title = `${t.title || t.name.charAt(0).toUpperCase() + t.name.slice(1)} — FastAIAgent Blog`;
+  const title = searchTitle(t.title || t.name.charAt(0).toUpperCase() + t.name.slice(1), ' — FastAIAgent Blog');
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
     { '@type': 'CollectionPage', name: title, url: t.url, description: t.intro,
       isPartOf: { '@type': 'Blog', name: TITLE, url: SITE + '/blog.html' },

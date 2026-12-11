@@ -2,10 +2,14 @@
 title: Every Eval Trusts an LLM Judge. Who Checks the Judge?
 seo_title: How to Calibrate an LLM Judge Against Human Labels
 date: Oct 14, 2026
+updated: Dec 11, 2026
 tag: AutoLLM · SDK
+topics: Evaluation
 kind: video
 minutes: 3
 summary: A naive LLM judge passes a warm reply that promises a refund support can't grant, and fails a blunt one that's exactly right. Calibrate the judge against your reviewers first — then let it tune your agent.
+seo_description: How to calibrate an LLM judge against human labels: a naive judge passes a wrong reply and fails a right one. Tune the judge first, then the agent.
+keywords: LLM judge calibration, LLM as a judge, human labels, AutoLLM, judge alignment
 author: Upendra Bhandari
 cover: ./posts/images/calibrate-your-llm-judge-cover.jpg
 ---

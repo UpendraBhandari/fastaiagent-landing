@@ -2,9 +2,13 @@
 title: Your Agent Needs Transactions, Not Just Tools
 seo_title: ACID Transactions for AI Agents: Durable Tool Calls
 date: May 29, 2026
+updated: Dec 11, 2026
 tag: Durability
+topics: Architecture, HITL
 minutes: 7
 summary: Databases solved this 40 years ago. Every framework gives agents tools to act; none give them transactions to act safely. ACID — atomicity, consistency, isolation, durability — mapped onto action-taking agents.
+seo_description: ACID transactions for AI agents: how atomicity, consistency, isolation and durability map onto agents that take actions, and how frameworks fail each.
+keywords: AI agent transactions, durable execution, idempotent tool calls, ACID, agent reliability
 author: Upendra Bhandari
 series: The Agent Debugging Manifesto
 part: 3
@@ -145,7 +149,7 @@ result = await chain.aresume("ticket-456")
 # → resumes at review
 ```
 
-Postgres doesn't care which pod reads the checkpoint. Any pod with the connection string can resume any execution. SQLite works the same way for single-machine deployments — zero setup, same semantics.
+Postgres doesn't care which pod reads the [checkpoint](https://docs.fastaiagent.net/durability/). Any pod with the connection string can resume any execution. SQLite works the same way for single-machine deployments — zero setup, same semantics.
 
 ### Consistency failure: the 3-day approval
 

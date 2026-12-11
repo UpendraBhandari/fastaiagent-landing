@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="strong-model-reads-balance-sheet-wrong"</script>
-<title>LLM Financial Data Extraction: Fixing Errors with Evals — FastAIAgent</title>
-<meta name="description" content="A capable model still misreads a financial table. The fix is not a bigger model — it is an eval that finds the failure and a prompt change you can prove worked.">
+<title>LLM Financial Data Extraction: Fixing Errors with Evals</title>
+<meta name="description" content="LLM financial data extraction: a strong model still misreads a balance sheet. An eval finds the failure and a prompt loop lifts the dev score from 44% to 92%.">
 <link rel="canonical" href="https://fastaiagent.net/blog/strong-model-reads-balance-sheet-wrong/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Your Strong Model Still Reads a Balance Sheet Wrong">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="A capable model still misreads a financial table. The fix is not a bigger model — it is an eval that finds the failure and a prompt change you can prove worked.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/balance-cover.jpg">
 <meta property="og:image:alt" content="Your Strong Model Still Reads a Balance Sheet Wrong">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/strong-model-reads-balance-sheet-wrong/#article","mainEntityOfPage":"https://fastaiagent.net/blog/strong-model-reads-balance-sheet-wrong/","headline":"Your Strong Model Still Reads a Balance Sheet Wrong","description":"A capable model still misreads a financial table. The fix is not a bigger model — it is an eval that finds the failure and a prompt change you can prove worked.","image":["https://fastaiagent.net/posts/images/balance-cover.jpg"],"datePublished":"2026-07-10T12:00:00.000Z","dateModified":"2026-07-10T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Evaluation","wordCount":1508,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":9},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Your Strong Model Still Reads a Balance Sheet Wrong","item":"https://fastaiagent.net/blog/strong-model-reads-balance-sheet-wrong/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/strong-model-reads-balance-sheet-wrong/#article","mainEntityOfPage":"https://fastaiagent.net/blog/strong-model-reads-balance-sheet-wrong/","headline":"Your Strong Model Still Reads a Balance Sheet Wrong","description":"LLM financial data extraction: a strong model still misreads a balance sheet. An eval finds the failure and a prompt loop lifts the dev score from 44% to 92%.","image":["https://fastaiagent.net/posts/images/balance-cover.jpg"],"datePublished":"2026-07-10T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Evaluation","wordCount":1508,"keywords":"LLM data extraction, financial statements, balance sheet extraction, prompt optimization, AI evals","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":9},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Your Strong Model Still Reads a Balance Sheet Wrong","item":"https://fastaiagent.net/blog/strong-model-reads-balance-sheet-wrong/"}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -49,7 +50,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <h3>The problem</h3>
 <p>Here's a task a bank's credit team actually has: read a borrower's annual accounts and pull the ~20 figures and covenant ratios needed to assess it — revenue, EBITDA, equity, net debt, leverage, interest coverage, solvency, working capital. You write a long, careful, professional prompt. You use a strong model. And it still comes back wrong — in ways you didn't fully anticipate.</p>
 <p>Not because the model can't read the statement. Because a financial statement is full of conventions you never nailed down: the numbers are &quot;in miljoenen euro's&quot; so they need ×1,000,000; a loss prints in parentheses; equity is labelled Groepsvermogen; and your bank computes net debt, leverage and coverage with specific formulas and rounding. You can pile all of that into the prompt up front — but you don't know what you missed until you measure it, and hand-tuning a long prompt against a stack of annual reports is exactly the tedium nobody does.</p>
-<p>So don't. If you have an eval set, you already own the thing that knows which prompt is better. AutoLLM (fastaiagent.optimize) puts it in a loop: it reads the failures, rewrites the prompt, scores each candidate, keeps what moves the number. This article runs that loop over five real Dutch annual reports and watches a strong model go from 44% to 92% on dev — by recovering the conventions from the data, and turning a large-but-flawed prompt into a larger, correct one.</p>
+<p>So don't. If you have an <a href="https://docs.fastaiagent.net/evaluation/" target="_blank" rel="noopener">eval</a> set, you already own the thing that knows which prompt is better. AutoLLM (fastaiagent.optimize) puts it in a loop: it reads the failures, rewrites the prompt, scores each candidate, keeps what moves the number. This article runs that loop over five real Dutch annual reports and watches a strong model go from 44% to 92% on dev — by recovering the conventions from the data, and turning a large-but-flawed prompt into a larger, correct one.</p>
 <p>One honest note: AutoLLM optimizes the prompt, not the model. Read it as &quot;automatic prompt tuning, scored by your evals.&quot;</p>
 <h3>The task: Five real jaarrekeningen, ~20 attributes</h3>
 <p>Five real, downloadable 2023 annual reports — deliberately different (so nothing can be memorised, more on that later):</p>
@@ -158,16 +159,16 @@ borrower.</code></pre>
 <h3>The point</h3>
 <p>A strong model read five real balance sheets perfectly and still scored 44%, because nobody told it your scale, your signs, and your covenant definitions. One optimize loop read the failures and turned a long, vague prompt into a longer, precise one — recovering those conventions as general rules — and took the same model to 92% on dev, holding out at 79%, with a prompt you can drop on the next borrower's report.</p>
 <p>You already wrote the test that knows the answer. Stop hand-tuning the prompt against a stack of PDFs — let your evals tune it.</p>
-<p>FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. pip install fastaiagent → <a href="https://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">github.com/fastaifoundry/fastaiagent-sdk</a>. Runnable example: examples/autollm/jaarrekening.py.</p>
+<p>FastAIAgent is an open-source agent harness with <a href="/blog/topic/agent-replay/">Agent Replay</a>, crash-proof durability, and a local-first UI. pip install fastaiagent → <a href="https://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">github.com/fastaifoundry/fastaiagent-sdk</a>. Runnable example: examples/autollm/jaarrekening.py.</p>
 </article>
 <nav>
 <h2>Keep reading</h2>
 <ul>
 <li><a href="/blog/ai-evals-tutorial-part-4-evals-in-ci/">AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests</a></li>
 <li><a href="/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/">AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took</a></li>
-<li><a href="/blog/evaluation-part-2-after-it-ships/">Tests Passed. Production Is Different.</a></li>
+<li><a href="/blog/labels-know-the-better-prompt/">Your Labels Already Know the Better Prompt</a></li>
 </ul>
-<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · <a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · More on <a href="/blog/topic/prompts/">Prompt versioning and optimization</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -260,7 +261,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

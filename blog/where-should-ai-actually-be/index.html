@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="where-should-ai-actually-be"</script>
-<title>When to Use an AI Agent vs a Workflow: Architecture — FastAIAgent</title>
-<meta name="description" content="Use the simplest thing that reliably does the job, and only let the model decide what happens next when you genuinely cannot know the next step until you have seen the last one.">
+<title>When to Use an AI Agent vs a Workflow: Architecture</title>
+<meta name="description" content="When to use an AI agent and when a workflow is enough: use the simplest thing that does the job, and decide where the model gets to choose the next step.">
 <link rel="canonical" href="https://fastaiagent.net/blog/where-should-ai-actually-be/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Where Should AI Actually Be in the System?">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="Use the simplest thing that reliably does the job, and only let the model decide what happens next when you genuinely cannot know the next step until you have seen the last one.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/where-ai-cover.jpg">
 <meta property="og:image:alt" content="Where Should AI Actually Be in the System?">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/where-should-ai-actually-be/#article","mainEntityOfPage":"https://fastaiagent.net/blog/where-should-ai-actually-be/","headline":"Where Should AI Actually Be in the System?","description":"Use the simplest thing that reliably does the job, and only let the model decide what happens next when you genuinely cannot know the next step until you have seen the last one.","image":["https://fastaiagent.net/posts/images/where-ai-cover.jpg"],"datePublished":"2026-08-15T12:00:00.000Z","dateModified":"2026-08-15T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Architecture","wordCount":923,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Where Should AI Actually Be in the System?","item":"https://fastaiagent.net/blog/where-should-ai-actually-be/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/where-should-ai-actually-be/#article","mainEntityOfPage":"https://fastaiagent.net/blog/where-should-ai-actually-be/","headline":"Where Should AI Actually Be in the System?","description":"When to use an AI agent and when a workflow is enough: use the simplest thing that does the job, and decide where the model gets to choose the next step.","image":["https://fastaiagent.net/posts/images/where-ai-cover.jpg"],"datePublished":"2026-08-15T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Architecture","wordCount":1175,"keywords":"AI agent vs workflow, agentic architecture, agent design, LLM system design, when to use AI agents","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Where Should AI Actually Be in the System?","item":"https://fastaiagent.net/blog/where-should-ai-actually-be/"}]},{"@type":"FAQPage","@id":"https://fastaiagent.net/blog/where-should-ai-actually-be/#faq","mainEntity":[{"@type":"Question","name":"When should you use an AI agent instead of a workflow?","acceptedAnswer":{"@type":"Answer","text":"Use an agent only when you cannot know the next step until you have seen the result of the last one. Otherwise use the simplest thing that reliably does the job. Rules, classical ML, a single GenAI call and plain workflows are all still useful."}},{"@type":"Question","name":"What does agentic mean in AI?","acceptedAnswer":{"@type":"Answer","text":"Agentic describes how much of the path the model owns: what to fetch, which tool to call, whether to keep going and when it is done. It is a matter of degree, not a yes or no. It also does not measure risk, because how much authority the system can reach is a separate question."}},{"@type":"Question","name":"Should an AI model make the final decision in an automated process?","acceptedAnswer":{"@type":"Answer","text":"Not when the result cannot be taken back, such as money moving, access being granted or a customer being approved. A model can read, investigate and recommend, but a rule, a permission check or a person should sit between it and that step. Treat what the model produces as evidence, not fact."}},{"@type":"Question","name":"What runtime controls does an AI agent need?","acceptedAnswer":{"@type":"Answer","text":"An agent needs execution boundaries: least-privilege tool access, scoped credentials, limits on how many actions one run can take, and a way to stop and roll back. Evidence tells you what went wrong, while boundaries decide how much one bad run can break. The more freedom the model has, the more controls it needs."}}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -44,7 +45,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <article>
 <h1>Where Should AI Actually Be in the System?</h1>
 <p>Use the simplest thing that reliably does the job, and only let the model decide what happens next when you genuinely cannot know the next step until you have seen the last one.</p>
-<p>Aug 15, 2026 · Upendra Bhandari · Architecture</p>
+<p>Aug 15, 2026 · Upendra Bhandari · <a href="/blog/topic/agent-architecture/">Architecture</a></p>
 <img src="/posts/images/where-ai-cover.jpg" alt="Where Should AI Actually Be in the System?">
 <figure><img src="/posts/images/where-ai-1.webp" alt="Where AI belongs in the system" loading="lazy"></figure>
 <p>Two mistakes keep happening. One is dropping a language model into logic you already knew how to write. The other is forcing messy, document-heavy work into hundreds of brittle rules. Both come from picking the technology before working out what kind of problem you have.</p>
@@ -85,17 +86,27 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <h3>Where this leaves us</h3>
 <p>The goal isn't the most autonomous system you can build. It's the simplest one that does the job well. Rules, classical ML, a single GenAI call, and plain workflows are all still enormously useful. Agents earn their place when you genuinely can't know the steps in advance.</p>
 <figure><img src="/posts/images/where-ai-12.webp" alt="Where AI belongs in the system" loading="lazy"></figure>
-<p>This thinking is also what led us to build FastAIAgent: an open-source harness that makes runtime evidence, controls, recovery, and evaluation properties of the system rather than plumbing you rebuild on every project.</p>
+<p>This thinking is also what led us to build FastAIAgent: an open-source harness that makes runtime evidence, controls, recovery, and <a href="https://docs.fastaiagent.net/evaluation/" target="_blank" rel="noopener">evaluation</a> properties of the system rather than plumbing you rebuild on every project.</p>
+<h3>Questions and answers</h3>
+<h4>When should you use an AI agent instead of a workflow?</h4>
+<p>Use an agent only when you cannot know the next step until you have seen the result of the last one. Otherwise use the simplest thing that reliably does the job. Rules, classical ML, a single GenAI call and plain workflows are all still useful.</p>
+<h4>What does agentic mean in AI?</h4>
+<p>Agentic describes how much of the path the model owns: what to fetch, which tool to call, whether to keep going and when it is done. It is a matter of degree, not a yes or no. It also does not measure risk, because how much authority the system can reach is a separate question.</p>
+<h4>Should an AI model make the final decision in an automated process?</h4>
+<p>Not when the result cannot be taken back, such as money moving, access being granted or a customer being approved. A model can read, investigate and recommend, but a rule, a permission check or a person should sit between it and that step. Treat what the model produces as evidence, not fact.</p>
+<h4>What runtime controls does an AI agent need?</h4>
+<p>An agent needs execution boundaries: least-privilege tool access, scoped credentials, limits on how many actions one run can take, and a way to stop and roll back. Evidence tells you what went wrong, while boundaries decide how much one bad run can break. The more freedom the model has, the more controls it needs.</p>
+<hr>
 <p>FastAIAgent - Open Source Agent harness : <a href="http://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">github.com/fastaifoundry/fastaiagent-sdk</a></p>
 </article>
 <nav>
 <h2>Keep reading</h2>
 <ul>
-<li><a href="/blog/ai-evals-tutorial-part-2-llm-as-a-judge/">AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge</a></li>
-<li><a href="/blog/traces-the-flight-recorder/">Every Agent Run Has a Flight Recorder</a></li>
-<li><a href="/blog/how-many-answers-has-anyone-read/">Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?</a></li>
+<li><a href="/blog/five-people-evaluating-your-agent-platform/">Five People Are Evaluating Your Agent Platform. One of Them Is You.</a></li>
+<li><a href="/blog/agent-framework-is-not-a-harness/">An Agent Framework Is Not an Agent Harness</a></li>
+<li><a href="/blog/give-your-agent-memory/">Give Your Agent Memory It Won't Lie to You</a></li>
 </ul>
-<p><a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/agent-architecture/">AI agent architecture</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -188,7 +199,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

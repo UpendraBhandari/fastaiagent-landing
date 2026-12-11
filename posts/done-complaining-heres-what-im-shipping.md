@@ -2,9 +2,12 @@
 title: I'm Done Complaining. Here's What I'm Shipping
 seo_title: Introducing FastAIAgent: Open-Source AI Agent SDK
 date: May 10, 2026
+updated: Dec 11, 2026
 tag: Announcement
 minutes: 6
 summary: Five articles on what's broken in agent infrastructure. This is the one where I stop complaining and ship: FastAIAgent, open source, Apache 2.0, runs locally.
+seo_description: Introducing FastAIAgent: an open-source, Apache 2.0 SDK for AI agents that runs locally, with prompts, evals, knowledge bases, HITL and traces.
+keywords: FastAIAgent, open-source AI agent SDK, Apache 2.0, agent evals, agent tracing
 author: Upendra Bhandari
 cover: /posts/images/fastaiagent-launch-cover.jpg
 ---
@@ -37,7 +40,7 @@ Article 1 was about prompts held together with duct tape. There's a prompt regis
 
 ### Eval
 
-Article 2 was about evaluation being a one-off script that rotted the moment the prompt changed. There's an inner loop now — datasets, scorers, LLM-as-judge, RAG metrics, A/B comparison, online eval policies on production traffic, CI/CD gates. Plus Agent Replay: fork any past execution at any step, modify the input, re-run. The eval pipeline isn't a side project. It's a system.
+Article 2 was about evaluation being a one-off script that rotted the moment the prompt changed. There's an inner loop now — datasets, scorers, LLM-as-judge, RAG metrics, A/B comparison, online eval policies on production traffic, CI/CD gates. Plus [Agent Replay](/blog/topic/agent-replay/): fork any past execution at any step, modify the input, re-run. The eval pipeline isn't a side project. It's a system.
 
 ### Knowledge bases
 
@@ -45,7 +48,7 @@ Article 3 was about three weeks rebuilding a RAG pipeline that quietly degraded 
 
 ### HITL
 
-Article 4 was about HITL being a state machine I rebuilt every project. There's a durable `interrupt()` now — pause any workflow for a human, resume after hours, days, or a server restart. An Approvals UI that lists every paused workflow. Idempotent side effects so replays don't double-charge or double-send. The workflow engine that was harder than the agent — already built.
+Article 4 was about [HITL](https://docs.fastaiagent.net/chains/hitl/) being a state machine I rebuilt every project. There's a durable `interrupt()` now — pause any workflow for a human, resume after hours, days, or a server restart. An Approvals UI that lists every paused workflow. Idempotent side effects so replays don't double-charge or double-send. The workflow engine that was harder than the agent — already built.
 
 ## Underneath: traces
 

@@ -2,10 +2,13 @@
 title: Guardrails That Log Violations After the Fact Are Just Dashboards
 seo_title: LLM Guardrails That Block Before the Provider Sees Data
 date: Aug 20, 2026
+updated: Dec 11, 2026
 tag: Guardrails
 kind: video
 minutes: 2
 summary: FastAIAgent guardrails block before the provider ever sees the data. Define one in code, or author it once on the Control Plane and every connected agent enforces it.
+seo_description: LLM guardrails that block before the model provider sees the data. Define one in code, or author it once centrally and every connected agent enforces it.
+keywords: LLM guardrails, blocking guardrails, pre-call guardrails, data leakage prevention, AI agent guardrails
 author: Upendra Bhandari
 cover: ./posts/images/guardrails-block-cover.jpg
 ---

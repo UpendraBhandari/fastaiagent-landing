@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="five-people-evaluating-your-agent-platform"</script>
-<title>How to Evaluate an AI Agent Platform: Five Buyer Tests — FastAIAgent</title>
-<meta name="description" content="The developer, the operator, the CTO, compliance and finance each judge an agent platform by a different test. Ship for one and you lose the other four.">
+<title>How to Evaluate an AI Agent Platform: Five Buyer Tests</title>
+<meta name="description" content="How to evaluate an AI agent platform: the five tests the engineer, the tester, the architect, the head of IT and the CISO each apply to it.">
 <link rel="canonical" href="https://fastaiagent.net/blog/five-people-evaluating-your-agent-platform/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Five People Are Evaluating Your Agent Platform. One of Them Is You.">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="The developer, the operator, the CTO, compliance and finance each judge an agent platform by a different test. Ship for one and you lose the other four.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/five-people-cover.jpg">
 <meta property="og:image:alt" content="Five People Are Evaluating Your Agent Platform. One of Them Is You.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/five-people-evaluating-your-agent-platform/#article","mainEntityOfPage":"https://fastaiagent.net/blog/five-people-evaluating-your-agent-platform/","headline":"Five People Are Evaluating Your Agent Platform. One of Them Is You.","description":"The developer, the operator, the CTO, compliance and finance each judge an agent platform by a different test. Ship for one and you lose the other four.","image":["https://fastaiagent.net/posts/images/five-people-cover.jpg"],"datePublished":"2026-08-10T12:00:00.000Z","dateModified":"2026-08-10T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Platform","wordCount":1861,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Five People Are Evaluating Your Agent Platform. One of Them Is You.","item":"https://fastaiagent.net/blog/five-people-evaluating-your-agent-platform/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/five-people-evaluating-your-agent-platform/#article","mainEntityOfPage":"https://fastaiagent.net/blog/five-people-evaluating-your-agent-platform/","headline":"Five People Are Evaluating Your Agent Platform. One of Them Is You.","description":"How to evaluate an AI agent platform: the five tests the engineer, the tester, the architect, the head of IT and the CISO each apply to it.","image":["https://fastaiagent.net/posts/images/five-people-cover.jpg"],"datePublished":"2026-08-10T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Platform","wordCount":1861,"keywords":"AI agent platform evaluation, agent platform buyers guide, CISO AI requirements, agent platform selection","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Five People Are Evaluating Your Agent Platform. One of Them Is You.","item":"https://fastaiagent.net/blog/five-people-evaluating-your-agent-platform/"}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -97,7 +98,7 @@ scorer = Scorer.from_platform(&quot;groundedness&quot;)</code></pre>
 <p>When Enterprise can't be sure the local block happened, it doesn't claim one. It records a violation afterward. For an auditor that's actually more useful than a claimed block, because it proves the control was working — and shows exactly when it wasn't.</p>
 <p>The compliance layer is the deepest part of the product. An EU AI Act engine with sixty-five controls, risk templates, Annex IV documentation, a guided questionnaire, and dossier export. Compliance events go into a hash-chained ledger you can verify — tamper-evident, not just append-only by convention.</p>
 <p>And violations derive on their own, on a schedule. Including the one nobody instruments: a safety check that quietly stopped working. If a guardrail's own check errored out and your policy let the content through anyway, that becomes a recorded finding — &quot;a required control was not operating&quot; — with severity scaled to how risky the system is. A guardrail that silently stops guarding is the failure nobody catches. Here it raises its own flag.</p>
-<p>Human-in-the-loop is observer-only by design. The SDK reports when a run pauses and when it resumes. The log is append-only with no way to edit it, and there's no button in Enterprise that lets someone approve another team's run out from under them. Access is scoped — twenty-eight API key scopes, domain and project membership, SSO per domain. You can delete a memory fact for a data subject and the audit record deliberately survives it. Checkpoint deletion respects legal hold.</p>
+<p><a href="https://docs.fastaiagent.net/chains/hitl/" target="_blank" rel="noopener">Human-in-the-loop</a> is observer-only by design. The SDK reports when a run pauses and when it resumes. The log is append-only with no way to edit it, and there's no button in Enterprise that lets someone approve another team's run out from under them. Access is scoped — twenty-eight API key scopes, domain and project membership, SSO per domain. You can delete a memory fact for a data subject and the audit record deliberately survives it. Checkpoint deletion respects legal hold.</p>
 <h3>One system, five answers</h3>
 <p>Notice how much of that was the same thing, seen from five angles.</p>
 <p>A trace is the engineer's debugger. It's where the tester's regression cases come from. It's the architect's proof that policy reached the runtime. It's the only way the IT lead spots an agent that went dark. It's the CISO's evidence. And it's where every cost number comes from.</p>
@@ -111,16 +112,16 @@ scorer = Scorer.from_platform(&quot;groundedness&quot;)</code></pre>
 <p>bash</p>
 <pre><code class="lang-bash">pip install fastaiagent
 fastaiagent ui</code></pre>
-<p>FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. pip install fastaiagent → <a href="http://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">github.com/fastaifoundry/fastaiagent-sdk</a></p>
+<p>FastAIAgent is an open-source agent harness with <a href="/blog/topic/agent-replay/">Agent Replay</a>, crash-proof durability, and a local-first UI. pip install fastaiagent → <a href="http://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">github.com/fastaifoundry/fastaiagent-sdk</a></p>
 </article>
 <nav>
 <h2>Keep reading</h2>
 <ul>
-<li><a href="/blog/evaluation-part-2-after-it-ships/">Tests Passed. Production Is Different.</a></li>
-<li><a href="/blog/ai-evals-tutorial-part-2-llm-as-a-judge/">AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge</a></li>
-<li><a href="/blog/everyone-in-the-room-said-yes/">Everyone in the room said yes.</a></li>
+<li><a href="/blog/where-should-ai-actually-be/">Where Should AI Actually Be in the System?</a></li>
+<li><a href="/blog/agent-framework-is-not-a-harness/">An Agent Framework Is Not an Agent Harness</a></li>
+<li><a href="/blog/give-your-agent-memory/">Give Your Agent Memory It Won't Lie to You</a></li>
 </ul>
-<p><a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/agent-architecture/">AI agent architecture</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -213,7 +214,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

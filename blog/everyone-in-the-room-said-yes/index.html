@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="everyone-in-the-room-said-yes"</script>
-<title>How Enterprise AI Compliance Actually Works Today — FastAIAgent</title>
-<meta name="description" content="How AI risk and compliance actually runs inside a large European enterprise today — an inventory kept by asking around, evidence as attachments, verification as a &quot;yes&quot; in a meeting — and what a record would look like instead.">
+<title>How Enterprise AI Compliance Actually Works Today</title>
+<meta name="description" content="How AI risk and compliance runs in a large European enterprise today: inventories kept by asking around, evidence as attachments, and what a record looks like.">
 <link rel="canonical" href="https://fastaiagent.net/blog/everyone-in-the-room-said-yes/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Everyone in the room said yes.">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="How AI risk and compliance actually runs inside a large European enterprise today — an inventory kept by asking around, evidence as attachments, verification as a &quot;yes&quot; in a meeting — and what a record would look like instead.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/everyone-in-the-room-said-yes-cover.jpg">
 <meta property="og:image:alt" content="Everyone in the room said yes.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/everyone-in-the-room-said-yes/#article","mainEntityOfPage":"https://fastaiagent.net/blog/everyone-in-the-room-said-yes/","headline":"Everyone in the room said yes.","description":"How AI risk and compliance actually runs inside a large European enterprise today — an inventory kept by asking around, evidence as attachments, verification as a \"yes\" in a meeting — and what a record would look like instead.","image":["https://fastaiagent.net/posts/images/everyone-in-the-room-said-yes-cover.jpg"],"datePublished":"2026-10-18T12:00:00.000Z","dateModified":"2026-10-18T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Compliance","wordCount":1380,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Everyone in the room said yes.","item":"https://fastaiagent.net/blog/everyone-in-the-room-said-yes/"}]},{"@type":"VideoObject","name":"Everyone in the room said yes — the same review on a deck, then on a record","description":"Three acts: the room, the drift the deck could not see, and the record that was already there.","thumbnailUrl":["https://fastaiagent.net/posts/videos/everyone-in-the-room-said-yes.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/everyone-in-the-room-said-yes.mp4","uploadDate":"2026-10-18T12:00:00.000Z"}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/everyone-in-the-room-said-yes/#article","mainEntityOfPage":"https://fastaiagent.net/blog/everyone-in-the-room-said-yes/","headline":"Everyone in the room said yes.","description":"How AI risk and compliance runs in a large European enterprise today: inventories kept by asking around, evidence as attachments, and what a record looks like.","image":["https://fastaiagent.net/posts/images/everyone-in-the-room-said-yes-cover.jpg"],"datePublished":"2026-10-18T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Compliance","wordCount":1380,"keywords":"enterprise AI compliance, AI risk management, AI inventory, compliance evidence, EU AI Act","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Everyone in the room said yes.","item":"https://fastaiagent.net/blog/everyone-in-the-room-said-yes/"}]},{"@type":"VideoObject","name":"Everyone in the room said yes — the same review on a deck, then on a record","description":"Three acts: the room, the drift the deck could not see, and the record that was already there.","thumbnailUrl":["https://fastaiagent.net/posts/videos/everyone-in-the-room-said-yes.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/everyone-in-the-room-said-yes.mp4","uploadDate":"2026-10-18T12:00:00.000Z"}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -192,7 +193,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

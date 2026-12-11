@@ -2,10 +2,13 @@
 title: Guardrails Aren't Just About What Goes Into Your Agent
 seo_title: AI Agent Guardrails for Input, Tool Calls and Output
 date: Aug 27, 2026
+updated: Dec 11, 2026
 tag: Guardrails
 kind: video
 minutes: 2
 summary: It's what comes in, what tools it calls, and what goes out. Three rules created on the Control Plane and blocking live — with zero guardrail code in the agent.
+seo_description: AI agent guardrails at every checkpoint: input, tool calls and output. Three rules created on the control plane and blocking live, with no code in the agent.
+keywords: AI agent guardrails, input guardrails, tool call guardrails, output guardrails, control plane
 author: Upendra Bhandari
 cover: ./posts/images/guardrails-checkpoints-cover.jpg
 ---
@@ -14,7 +17,7 @@ Guardrails aren't just about what goes into your agent — it's what comes in, w
 
 Watch all three rules get created on the FastAIAgent Enterprise Control Plane and then block live: financial advice at the input, `delete_account` before it ever executes, an internal codename before the reply leaves.
 
-Zero guardrail code in the agent.
+Zero [guardrail](https://docs.fastaiagent.net/guardrails/) code in the agent.
 
 ## One agent, four checkpoints
 

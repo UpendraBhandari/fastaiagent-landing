@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="done-complaining-heres-what-im-shipping"</script>
-<title>Introducing FastAIAgent: Open-Source AI Agent SDK — FastAIAgent</title>
-<meta name="description" content="Five articles on what's broken in agent infrastructure. This is the one where I stop complaining and ship: FastAIAgent, open source, Apache 2.0, runs locally.">
+<title>Introducing FastAIAgent: Open-Source AI Agent SDK</title>
+<meta name="description" content="Introducing FastAIAgent: an open-source, Apache 2.0 SDK for AI agents that runs locally, with prompts, evals, knowledge bases, HITL and traces.">
 <link rel="canonical" href="https://fastaiagent.net/blog/done-complaining-heres-what-im-shipping/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="I'm Done Complaining. Here's What I'm Shipping">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="Five articles on what's broken in agent infrastructure. This is the one where I stop complaining and ship: FastAIAgent, open source, Apache 2.0, runs locally.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/fastaiagent-launch-cover.jpg">
 <meta property="og:image:alt" content="I'm Done Complaining. Here's What I'm Shipping">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/done-complaining-heres-what-im-shipping/#article","mainEntityOfPage":"https://fastaiagent.net/blog/done-complaining-heres-what-im-shipping/","headline":"I'm Done Complaining. Here's What I'm Shipping","description":"Five articles on what's broken in agent infrastructure. This is the one where I stop complaining and ship: FastAIAgent, open source, Apache 2.0, runs locally.","image":["https://fastaiagent.net/posts/images/fastaiagent-launch-cover.jpg"],"datePublished":"2026-05-10T12:00:00.000Z","dateModified":"2026-05-10T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Announcement","wordCount":1278,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"I'm Done Complaining. Here's What I'm Shipping","item":"https://fastaiagent.net/blog/done-complaining-heres-what-im-shipping/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/done-complaining-heres-what-im-shipping/#article","mainEntityOfPage":"https://fastaiagent.net/blog/done-complaining-heres-what-im-shipping/","headline":"I'm Done Complaining. Here's What I'm Shipping","description":"Introducing FastAIAgent: an open-source, Apache 2.0 SDK for AI agents that runs locally, with prompts, evals, knowledge bases, HITL and traces.","image":["https://fastaiagent.net/posts/images/fastaiagent-launch-cover.jpg"],"datePublished":"2026-05-10T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Announcement","wordCount":1278,"keywords":"FastAIAgent, open-source AI agent SDK, Apache 2.0, agent evals, agent tracing","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"I'm Done Complaining. Here's What I'm Shipping","item":"https://fastaiagent.net/blog/done-complaining-heres-what-im-shipping/"}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -58,11 +59,11 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <h4>Prompts</h4>
 <p>Article 1 was about prompts held together with duct tape. There's a prompt registry now — versioned, fragmentable, runtime resolution from local files. You write a prompt once, give it a version, compose it from fragments where you want reuse. Rolling back a prompt is a one-line change. Comparing two versions in production is a one-line change. The duct tape comes off.</p>
 <h4>Eval</h4>
-<p>Article 2 was about evaluation being a one-off script that rotted the moment the prompt changed. There's an inner loop now — datasets, scorers, LLM-as-judge, RAG metrics, A/B comparison, online eval policies on production traffic, CI/CD gates. Plus Agent Replay: fork any past execution at any step, modify the input, re-run. The eval pipeline isn't a side project. It's a system.</p>
+<p>Article 2 was about evaluation being a one-off script that rotted the moment the prompt changed. There's an inner loop now — datasets, scorers, LLM-as-judge, RAG metrics, A/B comparison, online eval policies on production traffic, CI/CD gates. Plus <a href="/blog/topic/agent-replay/">Agent Replay</a>: fork any past execution at any step, modify the input, re-run. The eval pipeline isn't a side project. It's a system.</p>
 <h4>Knowledge bases</h4>
 <p>Article 3 was about three weeks rebuilding a RAG pipeline that quietly degraded after demo day. There's a managed KB layer — ingestion, multi-strategy chunking, hybrid search out of the box, continuous RAG eval. Pluggable backends if you outgrow the defaults. Re-embedding when documents update. The pipeline I kept rebuilding, built once.</p>
 <h4>HITL</h4>
-<p>Article 4 was about HITL being a state machine I rebuilt every project. There's a durable <code>interrupt()</code> now — pause any workflow for a human, resume after hours, days, or a server restart. An Approvals UI that lists every paused workflow. Idempotent side effects so replays don't double-charge or double-send. The workflow engine that was harder than the agent — already built.</p>
+<p>Article 4 was about <a href="https://docs.fastaiagent.net/chains/hitl/" target="_blank" rel="noopener">HITL</a> being a state machine I rebuilt every project. There's a durable <code>interrupt()</code> now — pause any workflow for a human, resume after hours, days, or a server restart. An Approvals UI that lists every paused workflow. Idempotent side effects so replays don't double-charge or double-send. The workflow engine that was harder than the agent — already built.</p>
 <h3>Underneath: traces</h3>
 <p>All five of these ride on the same foundation. Activate the integration once per framework — and from there, every LLM call, tool invocation, KB lookup, guardrail check, HITL pause emits OpenTelemetry spans automatically. No per-call decorators. No wrapping every function. Spans follow the GenAI semantic conventions, viewable in the local UI as span trees you can step through, exportable to any OTel-compatible backend if you already have observability infrastructure.</p>
 <p>Replay reads from the trace store. A/B comparisons walk trace pairs. The prompt registry annotates traces with the version that ran. Tracing isn't a feature on the list — it's the substrate everything else stands on.</p>
@@ -201,7 +202,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

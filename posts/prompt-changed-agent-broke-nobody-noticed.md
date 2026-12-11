@@ -2,10 +2,13 @@
 title: The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.
 seo_title: Prompt Versioning and Regression Testing for AI Agents
 date: May 25, 2026
+updated: Dec 11, 2026
 tag: Prompts
 topics: Agent Replay
 minutes: 5
 summary: Code changes have PRs, reviews, CI and tests. Prompt changes have someone eyeballing three responses before they deploy. Here is the gate that catches a bad prompt before it ships.
+seo_description: Prompt versioning and regression testing for AI agents: version control, lineage, an eval gate before deploy, and replay across prompt versions.
+keywords: prompt versioning, prompt regression testing, prompt management, eval gate, Agent Replay
 author: Upendra Bhandari
 series: The Agent Debugging Manifesto
 part: 2
@@ -62,7 +65,7 @@ agent = Agent(
 
 ### Lineage: see what's using what
 
-The Local UI's Prompt detail page shows every trace that used each prompt version and every eval run that tested it. Monday morning investigation: you see v2 was deployed Wednesday, used in 3,400 traces, and was never run through an eval. Process failure identified in 10 seconds.
+The Local UI's Prompt detail page shows every trace that used each [prompt version](https://docs.fastaiagent.net/prompts/) and every eval run that tested it. Monday morning investigation: you see v2 was deployed Wednesday, used in 3,400 traces, and was never run through an eval. Process failure identified in 10 seconds.
 
 ### The real gate: eval before deploy
 
@@ -149,5 +152,25 @@ Confirmed: the prompt change caused the regression. Save the failing case as a r
 The closed loop from [Every Production Failure Should Become a Test](/blog/every-production-failure-becomes-a-test/) is: develop → trace → replay → fix → regression test → eval. That loop catches failures after they happen.
 
 This article adds the gate that catches failures before they happen: prompt change → eval → pass/fail → deploy or fix. The eval suite — built from real production failures — becomes the gate that blocks bad prompt changes from reaching production.
+
+## Questions and answers
+
+### How do you test a prompt change before deploying it?
+
+Run the new prompt version through an eval suite before it ships, and deploy only if it passes. Manual testing on a few queries misses edge cases. In the example above, the eval failed four cancellation questions that three manual tests had missed.
+
+### Why can a small prompt change break an AI agent?
+
+One line in a prompt can change behavior on completely unrelated queries. A bad prompt does not fail or raise an error; it silently produces worse output until a customer complains. Prompt changes also tend to ship without the reviews, CI and tests that code changes get.
+
+### What is prompt versioning?
+
+Prompt versioning keeps every version of a prompt: an edit creates a new version and never overwrites the old one. Production can then pin one version. In FastAIAgent the `PromptRegistry` holds the versions, and the Local UI shows every trace that used each version and every eval run that tested it.
+
+### How do you find out whether a prompt change caused a regression?
+
+Replay the traces that failed using the earlier prompt version and compare the outputs. If the same input gives a correct answer under the old prompt, the prompt change caused the regression. Then save the failing case as a regression test.
+
+---
 
 > FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. `pip install fastaiagent` — the SDK is on [GitHub](https://github.com/fastaifoundry/fastaiagent-sdk).

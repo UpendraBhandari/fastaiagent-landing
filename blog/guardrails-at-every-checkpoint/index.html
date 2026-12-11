@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="guardrails-at-every-checkpoint"</script>
-<title>AI Agent Guardrails for Input, Tool Calls and Output — FastAIAgent</title>
-<meta name="description" content="It's what comes in, what tools it calls, and what goes out. Three rules created on the Control Plane and blocking live — with zero guardrail code in the agent.">
+<title>AI Agent Guardrails for Input, Tool Calls and Output</title>
+<meta name="description" content="AI agent guardrails at every checkpoint: input, tool calls and output. Three rules created on the control plane and blocking live, with no code in the agent.">
 <link rel="canonical" href="https://fastaiagent.net/blog/guardrails-at-every-checkpoint/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Guardrails Aren't Just About What Goes Into Your Agent">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="It's what comes in, what tools it calls, and what goes out. Three rules created on the Control Plane and blocking live — with zero guardrail code in the agent.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/guardrails-checkpoints-cover.jpg">
 <meta property="og:image:alt" content="Guardrails Aren't Just About What Goes Into Your Agent">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/guardrails-at-every-checkpoint/#article","mainEntityOfPage":"https://fastaiagent.net/blog/guardrails-at-every-checkpoint/","headline":"Guardrails Aren't Just About What Goes Into Your Agent","description":"It's what comes in, what tools it calls, and what goes out. Three rules created on the Control Plane and blocking live — with zero guardrail code in the agent.","image":["https://fastaiagent.net/posts/images/guardrails-checkpoints-cover.jpg"],"datePublished":"2026-08-27T12:00:00.000Z","dateModified":"2026-08-27T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Guardrails","wordCount":173,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Guardrails Aren't Just About What Goes Into Your Agent","item":"https://fastaiagent.net/blog/guardrails-at-every-checkpoint/"}]},{"@type":"VideoObject","name":"Four guardrail checkpoints around one agent: input, tool call, tool result and output","description":"Blocking or parallel at every position — regex, schema, classifier or LLM-judge, authored locally or on the plane.","thumbnailUrl":["https://fastaiagent.net/posts/videos/guardrails-at-every-checkpoint.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/guardrails-at-every-checkpoint.mp4","uploadDate":"2026-08-27T12:00:00.000Z"}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/guardrails-at-every-checkpoint/#article","mainEntityOfPage":"https://fastaiagent.net/blog/guardrails-at-every-checkpoint/","headline":"Guardrails Aren't Just About What Goes Into Your Agent","description":"AI agent guardrails at every checkpoint: input, tool calls and output. Three rules created on the control plane and blocking live, with no code in the agent.","image":["https://fastaiagent.net/posts/images/guardrails-checkpoints-cover.jpg"],"datePublished":"2026-08-27T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Guardrails","wordCount":173,"keywords":"AI agent guardrails, input guardrails, tool call guardrails, output guardrails, control plane","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Guardrails Aren't Just About What Goes Into Your Agent","item":"https://fastaiagent.net/blog/guardrails-at-every-checkpoint/"}]},{"@type":"VideoObject","name":"Four guardrail checkpoints around one agent: input, tool call, tool result and output","description":"Blocking or parallel at every position — regex, schema, classifier or LLM-judge, authored locally or on the plane.","thumbnailUrl":["https://fastaiagent.net/posts/videos/guardrails-at-every-checkpoint.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/guardrails-at-every-checkpoint.mp4","uploadDate":"2026-08-27T12:00:00.000Z"}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -48,7 +49,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <img src="/posts/images/guardrails-checkpoints-cover.jpg" alt="Guardrails Aren't Just About What Goes Into Your Agent">
 <p>Guardrails aren't just about what goes into your agent — it's what comes in, what tools it calls, and what goes out.</p>
 <p>Watch all three rules get created on the FastAIAgent Enterprise Control Plane and then block live: financial advice at the input, <code>delete_account</code> before it ever executes, an internal codename before the reply leaves.</p>
-<p>Zero guardrail code in the agent.</p>
+<p>Zero <a href="https://docs.fastaiagent.net/guardrails/" target="_blank" rel="noopener">guardrail</a> code in the agent.</p>
 <h3>One agent, four checkpoints</h3>
 <figure><video controls playsinline preload="metadata" poster="/posts/videos/guardrails-at-every-checkpoint.jpg"><source src="/posts/videos/guardrails-at-every-checkpoint.mp4" type="video/mp4">Four guardrail checkpoints around one agent: input, tool call, tool result and output</video><figcaption>Blocking or parallel at every position — regex, schema, classifier or LLM-judge, authored locally or on the plane.</figcaption></figure>
 <p>The checkpoint that matters most is usually the tool call. An input filter stops a bad request and an output filter stops a bad answer, but only a check between the model and the tool can stop <code>delete_account</code> from actually running.</p>
@@ -154,7 +155,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

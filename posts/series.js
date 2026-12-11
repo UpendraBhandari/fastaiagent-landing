@@ -134,14 +134,14 @@ window.FA_RELATED = {
       "tag": "AI Evals"
     },
     {
+      "slug": "calibrate-your-llm-judge",
+      "title": "Every Eval Trusts an LLM Judge. Who Checks the Judge?",
+      "tag": "AutoLLM · SDK"
+    },
+    {
       "slug": "online-evaluation-policies",
       "title": "Your Evals Test the Dataset. Production Tests the Agent.",
       "tag": "Online Evaluation"
-    },
-    {
-      "slug": "how-many-answers-has-anyone-read",
-      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
-      "tag": "Evaluation"
     }
   ],
   "ai-evals-tutorial-part-2-llm-as-a-judge": [
@@ -151,13 +151,13 @@ window.FA_RELATED = {
       "tag": "AI Evals"
     },
     {
-      "slug": "how-many-answers-has-anyone-read",
-      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
-      "tag": "Evaluation"
+      "slug": "calibrate-your-llm-judge",
+      "title": "Every Eval Trusts an LLM Judge. Who Checks the Judge?",
+      "tag": "AutoLLM · SDK"
     },
     {
-      "slug": "evaluation-part-2-after-it-ships",
-      "title": "Tests Passed. Production Is Different.",
+      "slug": "how-many-answers-has-anyone-read",
+      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
       "tag": "Evaluation"
     }
   ],
@@ -214,19 +214,19 @@ window.FA_RELATED = {
   ],
   "frameworks-on-the-plane": [
     {
-      "slug": "guardrails-block-before-the-provider",
-      "title": "Guardrails That Log Violations After the Fact Are Just Dashboards",
-      "tag": "Guardrails"
+      "slug": "traces-the-flight-recorder",
+      "title": "Every Agent Run Has a Flight Recorder",
+      "tag": "Observability"
     },
     {
-      "slug": "five-real-cases-in-a-hundred-tests-out",
-      "title": "Five real cases in. A hundred tests out.",
-      "tag": "Evaluation"
+      "slug": "agent-was-right-data-was-wrong",
+      "title": "The Agent Was Right. The Data Was Wrong.",
+      "tag": "Knowledge Base"
     },
     {
-      "slug": "guarded-at-the-edge",
-      "title": "Guarded at the Edge. Governed from the Plane.",
-      "tag": "Guardrails"
+      "slug": "see-everything-your-agent-does",
+      "title": "I See Everything My Agent Does. In My Own Environment. No Cloud Account.",
+      "tag": "Observability"
     }
   ],
   "everyone-in-the-room-said-yes": [
@@ -248,11 +248,6 @@ window.FA_RELATED = {
   ],
   "calibrate-your-llm-judge": [
     {
-      "slug": "labels-know-the-better-prompt",
-      "title": "Your Labels Already Know the Better Prompt",
-      "tag": "AutoLLM · SDK"
-    },
-    {
       "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
       "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
       "tag": "AI Evals"
@@ -261,23 +256,28 @@ window.FA_RELATED = {
       "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
       "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
       "tag": "AI Evals"
+    },
+    {
+      "slug": "how-many-answers-has-anyone-read",
+      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
+      "tag": "Evaluation"
     }
   ],
   "labels-know-the-better-prompt": [
     {
-      "slug": "calibrate-your-llm-judge",
-      "title": "Every Eval Trusts an LLM Judge. Who Checks the Judge?",
-      "tag": "AutoLLM · SDK"
-    },
-    {
-      "slug": "five-real-cases-in-a-hundred-tests-out",
-      "title": "Five real cases in. A hundred tests out.",
+      "slug": "strong-model-reads-balance-sheet-wrong",
+      "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
       "tag": "Evaluation"
     },
     {
-      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
-      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
-      "tag": "AI Evals"
+      "slug": "prompt-changed-agent-broke-nobody-noticed",
+      "title": "The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.",
+      "tag": "Prompts"
+    },
+    {
+      "slug": "calibrate-your-llm-judge",
+      "title": "Every Eval Trusts an LLM Judge. Who Checks the Judge?",
+      "tag": "AutoLLM · SDK"
     }
   ],
   "evaluation-part-2-after-it-ships": [
@@ -333,19 +333,19 @@ window.FA_RELATED = {
   ],
   "traces-the-flight-recorder": [
     {
+      "slug": "frameworks-on-the-plane",
+      "title": "Keep your LangChain and CrewAI agents. Govern them anyway.",
+      "tag": "Integrations"
+    },
+    {
+      "slug": "agent-was-right-data-was-wrong",
+      "title": "The Agent Was Right. The Data Was Wrong.",
+      "tag": "Knowledge Base"
+    },
+    {
       "slug": "see-everything-your-agent-does",
       "title": "I See Everything My Agent Does. In My Own Environment. No Cloud Account.",
       "tag": "Observability"
-    },
-    {
-      "slug": "guardrails-at-every-checkpoint",
-      "title": "Guardrails Aren't Just About What Goes Into Your Agent",
-      "tag": "Guardrails"
-    },
-    {
-      "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
-      "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
-      "tag": "AI Evals"
     }
   ],
   "online-evaluation-policies": [
@@ -377,9 +377,9 @@ window.FA_RELATED = {
       "tag": "AI Evals"
     },
     {
-      "slug": "ai-evals-tutorial-part-1-first-eval",
-      "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
-      "tag": "AI Evals"
+      "slug": "calibrate-your-llm-judge",
+      "title": "Every Eval Trusts an LLM Judge. Who Checks the Judge?",
+      "tag": "AutoLLM · SDK"
     }
   ],
   "which-agents-would-fail-an-eu-ai-act-audit": [
@@ -469,36 +469,36 @@ window.FA_RELATED = {
   ],
   "where-should-ai-actually-be": [
     {
-      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
-      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
-      "tag": "AI Evals"
+      "slug": "five-people-evaluating-your-agent-platform",
+      "title": "Five People Are Evaluating Your Agent Platform. One of Them Is You.",
+      "tag": "Platform"
     },
     {
-      "slug": "traces-the-flight-recorder",
-      "title": "Every Agent Run Has a Flight Recorder",
-      "tag": "Observability"
+      "slug": "agent-framework-is-not-a-harness",
+      "title": "An Agent Framework Is Not an Agent Harness",
+      "tag": "Harness"
     },
     {
-      "slug": "how-many-answers-has-anyone-read",
-      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
-      "tag": "Evaluation"
+      "slug": "give-your-agent-memory",
+      "title": "Give Your Agent Memory It Won't Lie to You",
+      "tag": "Memory"
     }
   ],
   "five-people-evaluating-your-agent-platform": [
     {
-      "slug": "evaluation-part-2-after-it-ships",
-      "title": "Tests Passed. Production Is Different.",
-      "tag": "Evaluation"
+      "slug": "where-should-ai-actually-be",
+      "title": "Where Should AI Actually Be in the System?",
+      "tag": "Architecture"
     },
     {
-      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
-      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
-      "tag": "AI Evals"
+      "slug": "agent-framework-is-not-a-harness",
+      "title": "An Agent Framework Is Not an Agent Harness",
+      "tag": "Harness"
     },
     {
-      "slug": "everyone-in-the-room-said-yes",
-      "title": "Everyone in the room said yes.",
-      "tag": "Compliance"
+      "slug": "give-your-agent-memory",
+      "title": "Give Your Agent Memory It Won't Lie to You",
+      "tag": "Memory"
     }
   ],
   "guardrails-that-actually-block": [
@@ -520,19 +520,19 @@ window.FA_RELATED = {
   ],
   "agent-framework-is-not-a-harness": [
     {
-      "slug": "ai-evals-tutorial-part-4-evals-in-ci",
-      "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
-      "tag": "AI Evals"
+      "slug": "your-agent-needs-transactions",
+      "title": "Your Agent Needs Transactions, Not Just Tools",
+      "tag": "Durability"
     },
     {
-      "slug": "every-production-failure-becomes-a-test",
-      "title": "Every Production Failure Should Become a Test. One Click.",
-      "tag": "Agent Replay"
+      "slug": "where-should-ai-actually-be",
+      "title": "Where Should AI Actually Be in the System?",
+      "tag": "Architecture"
     },
     {
-      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
-      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
-      "tag": "AI Evals"
+      "slug": "five-people-evaluating-your-agent-platform",
+      "title": "Five People Are Evaluating Your Agent Platform. One of Them Is You.",
+      "tag": "Platform"
     }
   ],
   "strong-model-reads-balance-sheet-wrong": [
@@ -547,26 +547,26 @@ window.FA_RELATED = {
       "tag": "AI Evals"
     },
     {
-      "slug": "evaluation-part-2-after-it-ships",
-      "title": "Tests Passed. Production Is Different.",
-      "tag": "Evaluation"
+      "slug": "labels-know-the-better-prompt",
+      "title": "Your Labels Already Know the Better Prompt",
+      "tag": "AutoLLM · SDK"
     }
   ],
   "give-your-agent-memory": [
     {
-      "slug": "online-evaluation-policies",
-      "title": "Your Evals Test the Dataset. Production Tests the Agent.",
-      "tag": "Online Evaluation"
+      "slug": "where-should-ai-actually-be",
+      "title": "Where Should AI Actually Be in the System?",
+      "tag": "Architecture"
     },
     {
-      "slug": "how-many-answers-has-anyone-read",
-      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
-      "tag": "Evaluation"
+      "slug": "five-people-evaluating-your-agent-platform",
+      "title": "Five People Are Evaluating Your Agent Platform. One of Them Is You.",
+      "tag": "Platform"
     },
     {
-      "slug": "prompt-changed-agent-broke-nobody-noticed",
-      "title": "The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.",
-      "tag": "Prompts"
+      "slug": "agent-framework-is-not-a-harness",
+      "title": "An Agent Framework Is Not an Agent Harness",
+      "tag": "Harness"
     }
   ],
   "ship-an-agent-without-evals": [
@@ -588,19 +588,19 @@ window.FA_RELATED = {
   ],
   "your-agent-shouldnt-decide-alone": [
     {
-      "slug": "see-everything-your-agent-does",
-      "title": "I See Everything My Agent Does. In My Own Environment. No Cloud Account.",
-      "tag": "Observability"
-    },
-    {
       "slug": "evaluation-part-2-after-it-ships",
       "title": "Tests Passed. Production Is Different.",
       "tag": "Evaluation"
     },
     {
-      "slug": "where-should-ai-actually-be",
-      "title": "Where Should AI Actually Be in the System?",
-      "tag": "Architecture"
+      "slug": "how-many-answers-has-anyone-read",
+      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "your-agent-needs-transactions",
+      "title": "Your Agent Needs Transactions, Not Just Tools",
+      "tag": "Durability"
     }
   ],
   "agent-was-right-data-was-wrong": [
@@ -610,14 +610,14 @@ window.FA_RELATED = {
       "tag": "Agent Replay"
     },
     {
-      "slug": "prompt-changed-agent-broke-nobody-noticed",
-      "title": "The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.",
-      "tag": "Prompts"
+      "slug": "frameworks-on-the-plane",
+      "title": "Keep your LangChain and CrewAI agents. Govern them anyway.",
+      "tag": "Integrations"
     },
     {
-      "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
-      "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
-      "tag": "AI Evals"
+      "slug": "traces-the-flight-recorder",
+      "title": "Every Agent Run Has a Flight Recorder",
+      "tag": "Observability"
     }
   ],
   "see-everything-your-agent-does": [
@@ -627,65 +627,65 @@ window.FA_RELATED = {
       "tag": "Prompts"
     },
     {
+      "slug": "frameworks-on-the-plane",
+      "title": "Keep your LangChain and CrewAI agents. Govern them anyway.",
+      "tag": "Integrations"
+    },
+    {
       "slug": "traces-the-flight-recorder",
       "title": "Every Agent Run Has a Flight Recorder",
       "tag": "Observability"
-    },
-    {
-      "slug": "every-production-failure-becomes-a-test",
-      "title": "Every Production Failure Should Become a Test. One Click.",
-      "tag": "Agent Replay"
     }
   ],
   "your-agent-needs-transactions": [
     {
-      "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
-      "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
-      "tag": "AI Evals"
+      "slug": "agent-framework-is-not-a-harness",
+      "title": "An Agent Framework Is Not an Agent Harness",
+      "tag": "Harness"
     },
     {
-      "slug": "guardrails-at-every-checkpoint",
-      "title": "Guardrails Aren't Just About What Goes Into Your Agent",
-      "tag": "Guardrails"
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
+      "tag": "Evaluation"
     },
     {
-      "slug": "guardrails-that-actually-block",
-      "title": "Guardrails That Actually Block",
-      "tag": "Guardrails"
+      "slug": "how-many-answers-has-anyone-read",
+      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
+      "tag": "Evaluation"
     }
   ],
   "prompt-changed-agent-broke-nobody-noticed": [
     {
+      "slug": "labels-know-the-better-prompt",
+      "title": "Your Labels Already Know the Better Prompt",
+      "tag": "AutoLLM · SDK"
+    },
+    {
+      "slug": "strong-model-reads-balance-sheet-wrong",
+      "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
+      "tag": "Evaluation"
+    },
+    {
       "slug": "see-everything-your-agent-does",
       "title": "I See Everything My Agent Does. In My Own Environment. No Cloud Account.",
       "tag": "Observability"
-    },
-    {
-      "slug": "agent-was-right-data-was-wrong",
-      "title": "The Agent Was Right. The Data Was Wrong.",
-      "tag": "Knowledge Base"
-    },
-    {
-      "slug": "ship-an-agent-without-evals",
-      "title": "You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?",
-      "tag": "Evaluation"
     }
   ],
   "every-production-failure-becomes-a-test": [
     {
-      "slug": "agent-was-right-data-was-wrong",
-      "title": "The Agent Was Right. The Data Was Wrong.",
-      "tag": "Knowledge Base"
-    },
-    {
-      "slug": "see-everything-your-agent-does",
-      "title": "I See Everything My Agent Does. In My Own Environment. No Cloud Account.",
-      "tag": "Observability"
-    },
-    {
       "slug": "ai-evals-tutorial-part-4-evals-in-ci",
       "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
       "tag": "AI Evals"
+    },
+    {
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "strong-model-reads-balance-sheet-wrong",
+      "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
+      "tag": "Evaluation"
     }
   ],
   "done-complaining-heres-what-im-shipping": [
@@ -710,7 +710,7 @@ window.FA_TOPICS = {
   "Evaluation": {
     "slug": "evaluation",
     "name": "AI agent evaluation",
-    "count": 11
+    "count": 13
   },
   "Guardrails": {
     "slug": "guardrails",
@@ -731,6 +731,26 @@ window.FA_TOPICS = {
     "slug": "ai-evals-tutorial",
     "name": "AI Evals Tutorial",
     "count": 4
+  },
+  "Observability": {
+    "slug": "observability",
+    "name": "AI agent observability and tracing",
+    "count": 4
+  },
+  "HITL": {
+    "slug": "human-in-the-loop",
+    "name": "Human-in-the-loop for AI agents",
+    "count": 4
+  },
+  "Prompts": {
+    "slug": "prompts",
+    "name": "Prompt versioning and optimization",
+    "count": 3
+  },
+  "Architecture": {
+    "slug": "agent-architecture",
+    "name": "AI agent architecture",
+    "count": 5
   },
   "Online Evaluation": {
     "slug": "online-evaluation",

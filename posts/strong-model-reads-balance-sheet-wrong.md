@@ -2,8 +2,12 @@
 title: Your Strong Model Still Reads a Balance Sheet Wrong
 seo_title: LLM Financial Data Extraction: Fixing Errors with Evals
 date: Jul 10, 2026
+updated: Dec 11, 2026
 tag: Evaluation
+topics: Prompts
 summary: A capable model still misreads a financial table. The fix is not a bigger model — it is an eval that finds the failure and a prompt change you can prove worked.
+seo_description: LLM financial data extraction: a strong model still misreads a balance sheet. An eval finds the failure and a prompt loop lifts the dev score from 44% to 92%.
+keywords: LLM data extraction, financial statements, balance sheet extraction, prompt optimization, AI evals
 author: Upendra Bhandari
 series: The Agent Debugging Manifesto
 part: 9
@@ -15,7 +19,7 @@ Here's a task a bank's credit team actually has: read a borrower's annual accoun
 
 Not because the model can't read the statement. Because a financial statement is full of conventions you never nailed down: the numbers are "in miljoenen euro's" so they need ×1,000,000; a loss prints in parentheses; equity is labelled Groepsvermogen; and your bank computes net debt, leverage and coverage with specific formulas and rounding. You can pile all of that into the prompt up front — but you don't know what you missed until you measure it, and hand-tuning a long prompt against a stack of annual reports is exactly the tedium nobody does.
 
-So don't. If you have an eval set, you already own the thing that knows which prompt is better. AutoLLM (fastaiagent.optimize) puts it in a loop: it reads the failures, rewrites the prompt, scores each candidate, keeps what moves the number. This article runs that loop over five real Dutch annual reports and watches a strong model go from 44% to 92% on dev — by recovering the conventions from the data, and turning a large-but-flawed prompt into a larger, correct one.
+So don't. If you have an [eval](https://docs.fastaiagent.net/evaluation/) set, you already own the thing that knows which prompt is better. AutoLLM (fastaiagent.optimize) puts it in a loop: it reads the failures, rewrites the prompt, scores each candidate, keeps what moves the number. This article runs that loop over five real Dutch annual reports and watches a strong model go from 44% to 92% on dev — by recovering the conventions from the data, and turning a large-but-flawed prompt into a larger, correct one.
 
 One honest note: AutoLLM optimizes the prompt, not the model. Read it as "automatic prompt tuning, scored by your evals."
 
@@ -168,4 +172,4 @@ A strong model read five real balance sheets perfectly and still scored 44%, bec
 
 You already wrote the test that knows the answer. Stop hand-tuning the prompt against a stack of PDFs — let your evals tune it.
 
-FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. pip install fastaiagent → [github.com/fastaifoundry/fastaiagent-sdk](https://github.com/fastaifoundry/fastaiagent-sdk). Runnable example: examples/autollm/jaarrekening.py.
+FastAIAgent is an open-source agent harness with [Agent Replay](/blog/topic/agent-replay/), crash-proof durability, and a local-first UI. pip install fastaiagent → [github.com/fastaifoundry/fastaiagent-sdk](https://github.com/fastaifoundry/fastaiagent-sdk). Runnable example: examples/autollm/jaarrekening.py.

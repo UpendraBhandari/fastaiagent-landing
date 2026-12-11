@@ -2,10 +2,14 @@
 title: Keep your LangChain and CrewAI agents. Govern them anyway.
 seo_title: Govern LangChain, LangGraph and CrewAI Agents Centrally
 date: Nov 3, 2026
+updated: Dec 11, 2026
 tag: Integrations
+topics: Observability
 kind: video
 minutes: 4
 summary: You don't have to rewrite an agent to put it under central control. LangChain, LangGraph and CrewAI agents on the FastAIAgent plane, observed with stock OpenTelemetry and governed with the SDK as a library — in screenshots from a real run.
+seo_description: Govern LangChain, LangGraph and CrewAI agents without rewriting them: observe with stock OpenTelemetry, govern with the SDK used as a library.
+keywords: LangChain governance, LangGraph, CrewAI, OpenTelemetry agent tracing, AI agent governance
 author: Upendra Bhandari
 cover: ./posts/images/frameworks-cover.jpg
 hero: false
@@ -21,7 +25,7 @@ FastAIAgent Enterprise takes the other route. The plane runs no agent code. Your
 
 ## Observe: nothing from us installed
 
-Point a standard OpenTelemetry exporter at the plane, name the service after the agent, and register that name once. Add the framework's OpenInference instrumentor and you're done. Every LLM call, tool call and retrieval arrives as a span under one named run.
+Point a standard [OpenTelemetry](https://docs.fastaiagent.net/tracing/third-party-otel/) exporter at the plane, name the service after the agent, and register that name once. Add the framework's OpenInference instrumentor and you're done. Every LLM call, tool call and retrieval arrives as a span under one named run.
 
 ```python
 # A LangGraph agent. Stock OpenTelemetry, no fastaiagent package.
@@ -43,7 +47,7 @@ Three plain HTTP calls cover the rest:
 - the knowledge base is searched from inside a framework tool, with the plane's full retrieval pipeline;
 - end-user feedback lands on the trace.
 
-The plane then works on those traces with no code on your side. It scores them with online evaluation policies, turns them into eval cases, and replays them with a different prompt.
+The plane then works on those traces with no code on your side. It scores them with [online evaluation](/blog/topic/online-evaluation/) policies, turns them into eval cases, and replays them with a different prompt.
 
 ![A CrewAI run on the plane, span by span: CrewAI's own spans, the plane's knowledge-base search inside a tool, a tool call held for approval, and both guardrail checks.](/posts/images/frameworks-01-crewai-trace.webp "A CrewAI run on the plane, span by span: CrewAI's own spans, the plane's knowledge-base search inside a tool, a tool call held for approval, and both guardrail checks.")
 

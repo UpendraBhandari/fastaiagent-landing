@@ -2,8 +2,11 @@
 title: You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?
 seo_title: AI Agent Evals: Datasets, Scorers and a CI Gate
 date: Jun 24, 2026
+updated: Dec 11, 2026
 tag: Evaluation
 summary: Nobody ships a payment service on three manual clicks, yet that is exactly how most agents reach production. Datasets, scorers and a gate that actually blocks.
+seo_description: AI agent evals explained: datasets, scorers, grading the path as well as the answer, and a CI gate that blocks a bad change before it ships.
+keywords: AI agent evals, eval datasets, scorers, CI gate, AI agent testing
 author: Upendra Bhandari
 series: The Agent Debugging Manifesto
 part: 7
@@ -17,7 +20,7 @@ Same engineer. Two completely different standards. Why?
 
 Because the tools we trust for code don't fit agents. assertEqual(output, "Refund approved.") is useless when the model says "Sure — your refund's been approved!" on the next run. The output is fuzzy and non-deterministic, the assertion breaks, so we quietly gave up and reverted to a 2005 workflow: run it, read it, ship it. We dropped twenty years of testing discipline the moment the output stopped being a fixed string.
 
-Evals are how you get that discipline back. An eval is just a test for a system that doesn't return the same string twice. FastAIAgent ships a full one — scorers, datasets, a CI gate, and a local UI — so "it works" can go back to being something you prove instead of something you feel. Here's the overview.
+[Evals](https://docs.fastaiagent.net/evaluation/) are how you get that discipline back. An eval is just a test for a system that doesn't return the same string twice. FastAIAgent ships a full one — scorers, datasets, a CI gate, and a local UI — so "it works" can go back to being something you prove instead of something you feel. Here's the overview.
 
 ## An eval, in one shape
 
@@ -156,4 +159,24 @@ Every capability above has a runnable example:
 - Curate a dataset from traces =>  [80_curate_from_traces.py](https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/80_curate_from_traces.py)
 - Failure → regression test => [62_replay_to_regression.py](https://github.com/fastaifoundry/fastaiagent-sdk/blob/main/examples/62_replay_to_regression.py)
 
-FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. pip install fastaiagent → [github.com/fastaifoundry/fastaiagent-sdk](https://github.com/fastaifoundry/fastaiagent-sdk)
+## Questions and answers
+
+### What is an eval for an AI agent?
+
+An eval is a test for a system that does not return the same string twice. It has three parts: an agent function, a dataset of cases, and scorers that grade the output. A scorer returns a score, a pass or fail, and a reason, and it is allowed to be fuzzy.
+
+### Why do normal unit tests not work for AI agents?
+
+An exact-match assertion breaks when the model words the same answer differently on the next run, because the output is fuzzy and non-deterministic. An agent also has a path: which tools it called, in what order, with what arguments. The path can be wrong even when the answer is right.
+
+### What kinds of scorers are used to evaluate an AI agent?
+
+FastAIAgent ships scorers in four families: deterministic, similarity, LLM-as-judge and your own rubric. Deterministic scorers check exact things such as valid JSON, cost and latency with no LLM call, and similarity scorers check that an answer means the same as the expected one. LLM-as-judge scorers cover qualities such as faithfulness and toxicity, and a rubric scorer grades your own definition of good.
+
+### How do you run AI agent evals in CI?
+
+Use the CI you already have, in one of two ways. Write the cases as pytest tests, where a failing scorer fails the test, or run the eval in a script and exit with an error when the pass rate is below your bar. Either way a regression turns the build red and the change does not merge.
+
+---
+
+FastAIAgent is an open-source agent harness with [Agent Replay](/blog/topic/agent-replay/), crash-proof durability, and a local-first UI. pip install fastaiagent → [github.com/fastaifoundry/fastaiagent-sdk](https://github.com/fastaifoundry/fastaiagent-sdk)

@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="your-agent-needs-transactions"</script>
-<title>ACID Transactions for AI Agents: Durable Tool Calls — FastAIAgent</title>
-<meta name="description" content="Databases solved this 40 years ago. Every framework gives agents tools to act; none give them transactions to act safely. ACID — atomicity, consistency, isolation, durability — mapped onto action-taking agents.">
+<title>ACID Transactions for AI Agents: Durable Tool Calls</title>
+<meta name="description" content="ACID transactions for AI agents: how atomicity, consistency, isolation and durability map onto agents that take actions, and how frameworks fail each.">
 <link rel="canonical" href="https://fastaiagent.net/blog/your-agent-needs-transactions/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Your Agent Needs Transactions, Not Just Tools">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="Databases solved this 40 years ago. Every framework gives agents tools to act; none give them transactions to act safely. ACID — atomicity, consistency, isolation, durability — mapped onto action-taking agents.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/transactions-cover.jpg">
 <meta property="og:image:alt" content="Your Agent Needs Transactions, Not Just Tools">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/your-agent-needs-transactions/#article","mainEntityOfPage":"https://fastaiagent.net/blog/your-agent-needs-transactions/","headline":"Your Agent Needs Transactions, Not Just Tools","description":"Databases solved this 40 years ago. Every framework gives agents tools to act; none give them transactions to act safely. ACID — atomicity, consistency, isolation, durability — mapped onto action-taking agents.","image":["https://fastaiagent.net/posts/images/transactions-cover.jpg"],"datePublished":"2026-05-29T12:00:00.000Z","dateModified":"2026-05-29T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Durability","wordCount":963,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":3},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Your Agent Needs Transactions, Not Just Tools","item":"https://fastaiagent.net/blog/your-agent-needs-transactions/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/your-agent-needs-transactions/#article","mainEntityOfPage":"https://fastaiagent.net/blog/your-agent-needs-transactions/","headline":"Your Agent Needs Transactions, Not Just Tools","description":"ACID transactions for AI agents: how atomicity, consistency, isolation and durability map onto agents that take actions, and how frameworks fail each.","image":["https://fastaiagent.net/posts/images/transactions-cover.jpg"],"datePublished":"2026-05-29T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Durability","wordCount":963,"keywords":"AI agent transactions, durable execution, idempotent tool calls, ACID, agent reliability","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":3},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Your Agent Needs Transactions, Not Just Tools","item":"https://fastaiagent.net/blog/your-agent-needs-transactions/"}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -141,7 +142,7 @@ result = await chain.aresume(&quot;ticket-456&quot;)
 # → reads checkpoint from Postgres
 # → skips classify, research, draft (already completed)
 # → resumes at review</code></pre>
-<p>Postgres doesn't care which pod reads the checkpoint. Any pod with the connection string can resume any execution. SQLite works the same way for single-machine deployments — zero setup, same semantics.</p>
+<p>Postgres doesn't care which pod reads the <a href="https://docs.fastaiagent.net/durability/" target="_blank" rel="noopener">checkpoint</a>. Any pod with the connection string can resume any execution. SQLite works the same way for single-machine deployments — zero setup, same semantics.</p>
 <h4>Consistency failure: the 3-day approval</h4>
 <p>A refund over $10,000 needs manager approval. The agent blocks inline, waiting for a human. The process must stay alive for hours or days. If anything restarts, the approval is lost. The refund request vanishes. The customer waits in an inconsistent state — refund initiated but never resolved.</p>
 <p>The fix is <code>interrupt()</code> plus <code>resume()</code>:</p>
@@ -216,11 +217,11 @@ except AlreadyResumed:
 <nav>
 <h2>Keep reading</h2>
 <ul>
-<li><a href="/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/">AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took</a></li>
-<li><a href="/blog/guardrails-at-every-checkpoint/">Guardrails Aren't Just About What Goes Into Your Agent</a></li>
-<li><a href="/blog/guardrails-that-actually-block/">Guardrails That Actually Block</a></li>
+<li><a href="/blog/agent-framework-is-not-a-harness/">An Agent Framework Is Not an Agent Harness</a></li>
+<li><a href="/blog/evaluation-part-2-after-it-ships/">Tests Passed. Production Is Different.</a></li>
+<li><a href="/blog/how-many-answers-has-anyone-read/">Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?</a></li>
 </ul>
-<p><a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/human-in-the-loop/">Human-in-the-loop for AI agents</a> · More on <a href="/blog/topic/agent-architecture/">AI agent architecture</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>
@@ -313,7 +314,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

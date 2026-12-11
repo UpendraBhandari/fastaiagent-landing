@@ -2,10 +2,13 @@
 title: Can You Prove That Control Actually Operated?
 seo_title: How to Prove an AI Control Operated at Runtime
 date: Sep 6, 2026
+updated: Dec 11, 2026
 tag: Compliance
 kind: video
 minutes: 2
 summary: The question for CISOs and Compliance Officers is no longer whether you have an AI policy. It is whether you can prove a control was operating when the agent made the decision — with a 60-second demo of evidence bound to live runtime.
+seo_description: How to prove an AI control was operating when the agent made a decision: compliance evidence bound to the live runtime, in a 60-second demo.
+keywords: AI control evidence, runtime compliance, CISO, AI audit, operating effectiveness
 author: Upendra Bhandari
 cover: ./posts/images/evidence-demo-cover.jpg
 ---
@@ -16,7 +19,7 @@ It is: "Can you prove that this control actually operated when the agent made th
 
 That is where many AI governance programmes will struggle — because the evidence still lives in documents, spreadsheets and attestations, while the agents are running somewhere else.
 
-With **FastAIAgent Enterprise**, EU AI Act obligations are tied to **live runtime evidence**: traces, guardrails, evals, prompt approvals and human-in-the-loop events.
+With **FastAIAgent Enterprise**, EU AI Act obligations are tied to **live runtime evidence**: traces, guardrails, evals, prompt approvals and [human-in-the-loop](https://docs.fastaiagent.net/chains/hitl/) events.
 
 When a control stops working, the finding can surface automatically. When evidence is attached, it is protected and recorded in a **verifiable audit trail**.
 

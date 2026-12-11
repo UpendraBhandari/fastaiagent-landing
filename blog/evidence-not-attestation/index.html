@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="evidence-not-attestation"</script>
 <title>EU AI Act Compliance Evidence, Not Attestation — FastAIAgent</title>
-<meta name="description" content="An auditor does not want a signed claim that a control exists. They want the record that it ran. Compliance evidence produced by the system rather than asserted about it.">
+<meta name="description" content="EU AI Act compliance evidence produced by the running system: obligations bound to live agents, breaches surfaced, and a record an auditor can verify.">
 <link rel="canonical" href="https://fastaiagent.net/blog/evidence-not-attestation/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Evidence, not attestation">
@@ -24,7 +24,8 @@
 <meta name="twitter:description" content="An auditor does not want a signed claim that a control exists. They want the record that it ran. Compliance evidence produced by the system rather than asserted about it.">
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/evidence-cover.jpg">
 <meta property="og:image:alt" content="Evidence, not attestation">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/evidence-not-attestation/#article","mainEntityOfPage":"https://fastaiagent.net/blog/evidence-not-attestation/","headline":"Evidence, not attestation","description":"An auditor does not want a signed claim that a control exists. They want the record that it ran. Compliance evidence produced by the system rather than asserted about it.","image":["https://fastaiagent.net/posts/images/evidence-cover.jpg"],"datePublished":"2026-09-06T12:00:00.000Z","dateModified":"2026-09-06T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Compliance","wordCount":1064,"isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Evidence, not attestation","item":"https://fastaiagent.net/blog/evidence-not-attestation/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/evidence-not-attestation/#article","mainEntityOfPage":"https://fastaiagent.net/blog/evidence-not-attestation/","headline":"Evidence, not attestation","description":"EU AI Act compliance evidence produced by the running system: obligations bound to live agents, breaches surfaced, and a record an auditor can verify.","image":["https://fastaiagent.net/posts/images/evidence-cover.jpg"],"datePublished":"2026-09-06T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Compliance","wordCount":1064,"keywords":"EU AI Act compliance, compliance evidence, attestation, AI audit trail, AI agent governance","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Evidence, not attestation","item":"https://fastaiagent.net/blog/evidence-not-attestation/"}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -51,7 +52,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <p>We solved this once already. In 2013 data lineage was a Visio diagram and control attestations were a spreadsheet: complete, signed off, and connected to nothing. BCBS 239 was not fixed with better documents. It was fixed by binding them to the systems — lineage from real metadata, controls pointed at real pipelines, evidence produced by the estate rather than describing it.</p>
 <p>The AI Act makes it harder still, because Articles 12, 14 and 72 do not ask for descriptions. Record-keeping, human oversight and post-market monitoring are runtime properties. You cannot document human oversight into existence: either a run paused, a named person decided, and there is a record of it — or it did not happen.</p>
 <h3>How it works</h3>
-<p>An agent runs, and its traces, guardrail checks, evaluation runs and human approvals arrive in the plane — the same telemetry your platform team already uses for debugging. That agent belongs to a registered AI system, classified once, and the classification decides which obligations apply. A compliance lead records a verdict on each and attaches the runs behind it.</p>
+<p>An agent runs, and its traces, <a href="https://docs.fastaiagent.net/guardrails/" target="_blank" rel="noopener">guardrail</a> checks, evaluation runs and human approvals arrive in the plane — the same telemetry your platform team already uses for debugging. That agent belongs to a registered AI system, classified once, and the classification decides which obligations apply. A compliance lead records a verdict on each and attaches the runs behind it.</p>
 <figure><img src="/posts/images/evidence-1.webp" alt="Compliance evidence in the FastAIAgent console" loading="lazy"></figure>
 <h3>1 · The register is the running system</h3>
 <p>Not a spreadsheet row that may no longer correspond to anything. An AI system is a named group of the agents and chains that actually run — here the whole Hiring project, so new agents added to it follow automatically. One agent belongs to exactly one system, enforced by a database constraint.</p>
@@ -60,7 +61,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <p>The classification comes from a deterministic rule engine — keyword matching plus a five-question assessment, no model, no LLM — so it re-runs to the same answer in front of a regulator. Stored with it: the tier, the confidence, and the reasoning in plain words. That classification then decides the obligation set — 58 of 65 controls for a high-risk provider, 22 for a deployer, 10 for limited-risk.</p>
 <figure><img src="/posts/images/evidence-3.webp" alt="Compliance evidence in the FastAIAgent console" loading="lazy"><figcaption>Classification, reasoning and confidence; the derived obligation count; the members it applies to.</figcaption></figure>
 <h3>3 · Evidence is the actual run</h3>
-<p>Left: every runtime record the plane ingested from this system's own members, not a global list to search. Right: what is attached, grouped by the obligation it backs — Article 14 human oversight backed by an actual human-in-the-loop approval, Article 13 by a real prompt approval. Each item says &quot;snapshot frozen at tag time&quot;: the record is copied server-side by re-reading the source, so a browser can never assert what a run said.</p>
+<p>Left: every runtime record the plane ingested from this system's own members, not a global list to search. Right: what is attached, grouped by the obligation it backs — Article 14 human oversight backed by an actual <a href="/blog/topic/human-in-the-loop/">human-in-the-loop</a> approval, Article 13 by a real prompt approval. Each item says &quot;snapshot frozen at tag time&quot;: the record is copied server-side by re-reading the source, so a browser can never assert what a run said.</p>
 <figure><img src="/posts/images/evidence-4.webp" alt="Compliance evidence in the FastAIAgent console" loading="lazy"><figcaption>The member-scoped signal feed on the left, obligations and their attached records on the right.</figcaption></figure>
 <p>Evidence is also protected. Deleting a record that backs an obligation is refused, and the refusal names what it would break — this is the live response:</p>
 <pre><code>DELETE /api/v1/agents/{agent_id}/eval-runs/{run_id}   →  HTTP 409
@@ -195,7 +196,9 @@ class Component extends DCLogic {
     try {
       const { meta, html } = await window.FA_MD.load(slug);
       meta.author = meta.author || 'FastAIFoundry team';
-      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
       this.setState({ meta, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {

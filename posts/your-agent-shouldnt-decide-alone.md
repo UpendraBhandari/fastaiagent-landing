@@ -2,9 +2,12 @@
 title: Your Agent Shouldn't Decide Alone. Here's How to Keep a Human in Command.
 seo_title: Human-in-the-Loop AI Agents: Long-Running Approvals
 date: Jun 18, 2026
+updated: Dec 11, 2026
 tag: HITL
 minutes: 8
 summary: The hard part of human-in-the-loop isn't letting a human approve. It's letting them approve later — hours or days later, on a different machine — without holding a live process hostage the whole time.
+seo_description: Human-in-the-loop for AI agents: blocking approvals for fast decisions, suspending interrupts for waits of hours or days, and how the run resumes.
+keywords: human-in-the-loop, HITL, AI agent approvals, long-running approvals, interrupt and resume
 author: Upendra Bhandari
 series: The Agent Debugging Manifesto
 part: 6
@@ -15,7 +18,7 @@ A refund agent approves a $40,000 credit at 2am. No human saw it. By the time an
 
 The fix everyone reaches for first is a blocking pause: the agent stops, waits for a human to approve, then continues. It works perfectly in a notebook. Then you ship it, and a manager in another timezone takes nine hours to respond — and your agent's process has been sitting there the whole time, holding a thread, burning compute, one pod-eviction away from losing the entire request.
 
-The hard part of human-in-the-loop isn't letting a human approve. It's letting a human approve later — minutes, hours, or days later, possibly on a different machine — without holding a live process hostage the whole time.
+The hard part of [human-in-the-loop](https://docs.fastaiagent.net/chains/hitl/) isn't letting a human approve. It's letting a human approve later — minutes, hours, or days later, possibly on a different machine — without holding a live process hostage the whole time.
 
 FastAIAgent gives you both modes, matched to how long the human actually takes.
 
@@ -167,5 +170,25 @@ What the SDK gives you is a single approval queue. What it doesn't try to be is 
 Human-in-the-loop is, underneath, the off-ramp from autonomy. An agent that can act without asking is fast and dangerous. An agent that always asks is safe and useless. The interrupt is how you place the human at exactly the decisions that warrant one — the $40,000 refund, the irreversible action, the call that needs a name attached to it — and nowhere else.
 
 Blocking when the human is right there. Suspending when they're a day away. Durable so a crash never loses the request. Atomic so two approvers never double-act. That's human command over an autonomous system, built to survive production.
+
+## Questions and answers
+
+### How do you add human approval to an AI agent?
+
+Match the mechanism to how long the person takes. If a reviewer is watching and answers in seconds, a blocking pause is fine: the process waits and then continues. If approval can take hours or days, suspend the agent, save its state, let the process exit, and resume it when the person responds.
+
+### What is human-in-the-loop for AI agents?
+
+Human-in-the-loop means the agent stops at a decision and waits for a person to approve before it continues. The aim is to place a person at the decisions that warrant one, such as a large refund or an irreversible action, and nowhere else. An agent that always asks is safe but useless.
+
+### How do you pause an AI agent and resume it later?
+
+Suspend the workflow to a checkpoint instead of keeping a process waiting. In FastAIAgent, `interrupt()` writes a checkpoint, records a pending interrupt and lets the process exit. Because the state is in the checkpoint store and not in memory, the run can be resumed hours or days later on a different process, from Python, HTTP, the command line or the approvals page.
+
+### What happens if nobody responds to an AI agent's approval request?
+
+In the FastAIAgent SDK the request waits indefinitely. The SDK does not expire, reject or escalate a pending interrupt after a deadline. A rule such as approve within 24 hours or escalate has to be built on top, for example as a scheduled job that checks how old each pending interrupt is.
+
+---
 
 > FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. `pip install fastaiagent` — the SDK is on [GitHub](https://github.com/fastaifoundry/fastaiagent-sdk).

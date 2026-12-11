@@ -2,10 +2,13 @@
 title: Everyone in the room said yes.
 seo_title: How Enterprise AI Compliance Actually Works Today
 date: Oct 18, 2026
+updated: Dec 11, 2026
 tag: Compliance
 kind: video
 minutes: 6
 summary: How AI risk and compliance actually runs inside a large European enterprise today — an inventory kept by asking around, evidence as attachments, verification as a "yes" in a meeting — and what a record would look like instead.
+seo_description: How AI risk and compliance runs in a large European enterprise today: inventories kept by asking around, evidence as attachments, and what a record looks like.
+keywords: enterprise AI compliance, AI risk management, AI inventory, compliance evidence, EU AI Act
 author: Upendra Bhandari
 cover: ./posts/images/everyone-in-the-room-said-yes-cover.jpg
 ---

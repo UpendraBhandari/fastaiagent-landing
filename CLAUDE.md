@@ -117,11 +117,16 @@ the post's structured data.
 A section headed exactly `## Questions and answers`, with each question as a
 `### ` heading and its answer in the paragraph below, is also emitted as
 FAQPage structured data. Write the questions the way people type them into a
-search box, and answer in two or three sentences taken from the post.
+search box, and answer in two or three sentences taken from the post. The
+section ends at the next `## ` heading or at a `---` rule; put a rule before a
+closing footer line so it does not become part of the last answer.
 
 A title of the form `<series>, Part N: <headline>` is one line for search and
 share cards; on the page the part before the colon is set as a small lead above
 the headline, and blog cards show the headline only.
+
+A search title gets ` — FastAIAgent` appended only when the result still fits
+in 60 characters, which is about what a search result shows.
 
 A post with no cover gets the busy default share image. `tools/share-card.html`
 renders a 1200x630 title card instead (the command is in its first lines); set
