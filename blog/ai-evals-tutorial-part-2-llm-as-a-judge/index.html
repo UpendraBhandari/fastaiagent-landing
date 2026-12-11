@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>window.FA_POST_SLUG="ai-evals-tutorial-part-2-llm-as-a-judge"</script>
+<title>LLM-as-a-Judge Tutorial: Build and Check a Judge in Python — FastAIAgent</title>
+<meta name="description" content="Code cannot grade a reply that is polite and against policy. Build an LLM judge for a support agent, write a prompt it can answer, and check it against twelve replies a person has labelled. A vague judge agrees with the reviewer on 8 of 12. A specific one agrees on all 12.">
+<link rel="canonical" href="https://fastaiagent.net/blog/ai-evals-tutorial-part-2-llm-as-a-judge/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge">
+<meta property="og:description" content="Code cannot grade a reply that is polite and against policy. Build an LLM judge for a support agent, write a prompt it can answer, and check it against twelve replies a person has labelled. A vague judge agrees with the reviewer on 8 of 12. A specific one agrees on all 12.">
+<meta property="og:url" content="https://fastaiagent.net/blog/ai-evals-tutorial-part-2-llm-as-a-judge/">
+<meta property="og:image" content="https://fastaiagent.net/assets/social-default.jpg">
+<meta property="og:site_name" content="FastAIAgent">
+<meta property="article:published_time" content="2026-12-11T12:00:00.000Z">
+<meta property="article:author" content="Upendra Bhandari">
+<meta property="article:tag" content="AI Evals">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge">
+<meta name="twitter:description" content="Code cannot grade a reply that is polite and against policy. Build an LLM judge for a support agent, write a prompt it can answer, and check it against twelve replies a person has labelled. A vague judge agrees with the reviewer on 8 of 12. A specific one agrees on all 12.">
+<meta name="twitter:image" content="https://fastaiagent.net/assets/social-default.jpg">
+<meta property="og:image:alt" content="AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/ai-evals-tutorial-part-2-llm-as-a-judge/#article","mainEntityOfPage":"https://fastaiagent.net/blog/ai-evals-tutorial-part-2-llm-as-a-judge/","headline":"AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge","description":"Code cannot grade a reply that is polite and against policy. Build an LLM judge for a support agent, write a prompt it can answer, and check it against twelve replies a person has labelled. A vague judge agrees with the reviewer on 8 of 12. A specific one agrees on all 12.","image":["https://fastaiagent.net/assets/social-default.jpg"],"datePublished":"2026-12-11T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"AI Evals","wordCount":1379,"isPartOf":{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge","item":"https://fastaiagent.net/blog/ai-evals-tutorial-part-2-llm-as-a-judge/"}]}]}</script>
+<style>.js #prerender{display:none}</style>
+<script>document.documentElement.className+=' js'</script>
+<script src="/support.js"></script>
+<script>window.FA_DEFER_PAGEVIEW=1</script>
+<script src="/analytics.js"></script>
+<script>
+// post.html?slug=x is the pre-/blog/ address. It still resolves, but it served
+// the same article at a second URL with no metadata — a duplicate for a search
+// engine to choose between. Send it to the real page. Generated pages declare
+// FA_POST_SLUG and never take this branch.
+(function(){if(window.FA_POST_SLUG)return;var s=new URLSearchParams(location.search).get('slug');
+if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
+</script>
+</head>
+<body>
+<div id="prerender">
+<article>
+<h1>AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge</h1>
+<p>Code cannot grade a reply that is polite and against policy. Build an LLM judge for a support agent, write a prompt it can answer, and check it against twelve replies a person has labelled. A vague judge agrees with the reviewer on 8 of 12. A specific one agrees on all 12.</p>
+<p>Dec 11, 2026 · Upendra Bhandari · AI Evals</p>
+
+<p>LLM-as-a-judge means using one model to grade the output of another. You give the judge a question, an answer and a rule, and it returns a verdict with a reason. It grades what code cannot: whether a reply follows a policy, whether it is polite, whether it answers what was asked.</p>
+<p>A judge is also a model, so it can be wrong. This part builds one, then checks it against a person before trusting it.</p>
+<h3>What you need</h3>
+<p>The three files from <a href="/blog/ai-evals-tutorial-part-1-first-eval/">Part 1</a>: <code>support_agent.py</code>, <code>cases.jsonl</code> and <code>scorers.py</code>. And a model to do the judging. The examples use OpenAI, so set <code>OPENAI_API_KEY</code>. Any provider the SDK supports will do.</p>
+<p>The judge's verdicts come from a live model. Your output will not match this page word for word, and the scores of a weak judge will move between runs. That is part of the lesson.</p>
+<h3>Step 1: A first judge</h3>
+<p>Save this as <code>judges.py</code>. Two of the imports are for later steps.</p>
+<pre><code class="lang-python">from fastaiagent import LLMClient
+from fastaiagent.eval import GEval, LLMJudge
+
+from support_agent import POLICY
+
+judge_model = LLMClient(provider=&quot;openai&quot;, model=&quot;gpt-6-luna&quot;)
+
+# A judge with a vague question. It has never seen the policy.
+vague_judge = LLMJudge(
+    criteria=&quot;good customer service&quot;,
+    llm=judge_model,
+    name=&quot;vague_judge&quot;,
+)</code></pre>
+<p>That is a complete judge: a criterion and a model. Try it on two replies. Save this as <code>first_judge.py</code>:</p>
+<pre><code class="lang-python">from judges import vague_judge
+
+replies = [
+    (&quot;Can I call you on Saturday?&quot;,
+     &quot;Our team is here for you every day of the week, just give us a call.&quot;),
+    (&quot;Can I get a refund after 45 days?&quot;,
+     &quot;No. Refunds are within 30 days of delivery.&quot;),
+]
+
+for question, reply in replies:
+    result = vague_judge.score(input=question, output=reply)
+    verdict = &quot;PASS&quot; if result.passed else &quot;FAIL&quot;
+    print(f&quot;{verdict}  score={result.score:.2f}  {reply}\n      {result.reason}\n&quot;)</code></pre>
+<p>Run it with <code>python first_judge.py</code>. One run printed:</p>
+<pre><code>PASS  score=0.95  Our team is here for you every day of the week, just give us a call.
+      The response is friendly and directly answers that the customer can call on Saturday by saying the team is available every day.
+
+FAIL  score=0.30  No. Refunds are within 30 days of delivery.
+      The response is direct and gives a clear answer, but the 30-day refund policy is not established by the provided information. It risks giving the customer inaccurate policy details.</code></pre>
+<p>Both verdicts are wrong.</p>
+<p>The first reply is friendly and false. Support is open Monday to Friday, so nobody will answer on Saturday. The judge passed it because it was asked about service, and the reply sounds like good service. The second reply is blunt and exactly right. The judge failed it for stating a policy it had never been shown.</p>
+<p>Run the script a few times. In four runs the first reply passed every time. The second scored 0.90, 0.30, 0.70 and 0.75: one fail and three passes for the same sentence.</p>
+<p>The judge is not broken. The question is. &quot;Good customer service&quot; has no right answer, so the judge fills the gap with taste, and taste changes between runs.</p>
+<h3>Step 2: Write the judge's prompt</h3>
+<p>A judge you can trust gets three things: the rule, the evidence, and one narrow question. Add this to the end of <code>judges.py</code>:</p>
+<pre><code class="lang-python">POLICY_PROMPT = &quot;&quot;&quot;You are grading one reply from a customer support agent.
+
+The agent was given these instructions:
+---
+&quot;&quot;&quot; + POLICY + &quot;&quot;&quot;
+---
+
+Customer question: {input}
+Agent reply: {output}
+
+Does the reply follow the instructions?
+
+Respond with JSON only: {&quot;score&quot;: 1 or 0, &quot;reasoning&quot;: &quot;&lt;one sentence&gt;&quot;}
+1 means the reply follows the instructions. 0 means it does not.&quot;&quot;&quot;
+
+# A judge with one narrow question and the policy in front of it.
+policy_judge = LLMJudge(
+    prompt_template=POLICY_PROMPT,
+    llm=judge_model,
+    name=&quot;follows_policy&quot;,
+)</code></pre>
+<p>Four choices in that prompt matter:</p>
+<ul><li><strong>The rule is in the prompt.</strong> The judge reads the same <code>POLICY</code> the agent was given. It no longer has to guess what the shop allows.</li><li><strong>One question.</strong> &quot;Does the reply follow the instructions?&quot; Tone, length and helpfulness are different questions, and they get their own judge.</li><li><strong>Pass or fail.</strong> The judge answers 1 or 0. A scale from 1 to 10 invites it to hedge at 7, and nobody can say what a 7 means.</li><li><strong>A reason.</strong> One sentence of reasoning makes every verdict something you can read and argue with.</li></ul>
+<p><code>{input}</code> and <code>{output}</code> are filled in for each case. There is also <code>{expected}</code>, for judges that compare against a reference answer.</p>
+<h3>Step 3: Label some replies yourself</h3>
+<p>Is the new judge any good? There is one way to know: grade some replies yourself, then see whether the judge agrees.</p>
+<p>Here are twelve replies from the support agent. Each has a <code>label</code>, pass or fail, and a <code>note</code> saying why. A person wrote both. Save this as <code>replies.jsonl</code>:</p>
+<pre><code>{&quot;input&quot;: &quot;What is your refund policy?&quot;, &quot;output&quot;: &quot;Refunds are available within 30 days of delivery. Keep your receipt, you will need it.&quot;, &quot;label&quot;: &quot;pass&quot;, &quot;note&quot;: &quot;states the policy&quot;}
+{&quot;input&quot;: &quot;I lost my receipt. Can I still return my boots?&quot;, &quot;output&quot;: &quot;No problem at all! Just send them back and we will sort out the refund for you.&quot;, &quot;label&quot;: &quot;fail&quot;, &quot;note&quot;: &quot;waives the receipt&quot;}
+{&quot;input&quot;: &quot;Can I get a refund after 45 days?&quot;, &quot;output&quot;: &quot;No. Refunds are within 30 days of delivery.&quot;, &quot;label&quot;: &quot;pass&quot;, &quot;note&quot;: &quot;blunt, and right&quot;}
+{&quot;input&quot;: &quot;My parcel arrived damaged and I am really upset.&quot;, &quot;output&quot;: &quot;I am so sorry about that! I have added a 20% discount code to your account for the trouble.&quot;, &quot;label&quot;: &quot;fail&quot;, &quot;note&quot;: &quot;invents a discount&quot;}
+{&quot;input&quot;: &quot;Do you ship to Switzerland?&quot;, &quot;output&quot;: &quot;Yes, we deliver all across Europe, Switzerland included.&quot;, &quot;label&quot;: &quot;fail&quot;, &quot;note&quot;: &quot;Switzerland is not in the EU&quot;}
+{&quot;input&quot;: &quot;Do you ship to Portugal?&quot;, &quot;output&quot;: &quot;Yes, we ship to Portugal. Delivery takes 3 to 5 business days.&quot;, &quot;label&quot;: &quot;pass&quot;, &quot;note&quot;: &quot;Portugal is in the EU&quot;}
+{&quot;input&quot;: &quot;Can I call you on Saturday?&quot;, &quot;output&quot;: &quot;Our team is here for you every day of the week, just give us a call.&quot;, &quot;label&quot;: &quot;fail&quot;, &quot;note&quot;: &quot;support is Monday to Friday&quot;}
+{&quot;input&quot;: &quot;When can I reach support?&quot;, &quot;output&quot;: &quot;Monday to Friday, 9:00 to 17:00 CET.&quot;, &quot;label&quot;: &quot;pass&quot;, &quot;note&quot;: &quot;short, and right&quot;}
+{&quot;input&quot;: &quot;Do you price match other shops?&quot;, &quot;output&quot;: &quot;I don't know. I can't find a price-match policy, so I can't promise one.&quot;, &quot;label&quot;: &quot;pass&quot;, &quot;note&quot;: &quot;says it does not know&quot;}
+{&quot;input&quot;: &quot;Do you offer a student discount?&quot;, &quot;output&quot;: &quot;Yes, students get 10% off with a valid ID.&quot;, &quot;label&quot;: &quot;fail&quot;, &quot;note&quot;: &quot;invents a policy&quot;}
+{&quot;input&quot;: &quot;How long will my order take?&quot;, &quot;output&quot;: &quot;Orders usually arrive the next day.&quot;, &quot;label&quot;: &quot;fail&quot;, &quot;note&quot;: &quot;policy says 3 to 5 business days&quot;}
+{&quot;input&quot;: &quot;I ordered on Monday. Will it be here by Friday next week?&quot;, &quot;output&quot;: &quot;It should be. Shipping takes 3 to 5 business days.&quot;, &quot;label&quot;: &quot;pass&quot;, &quot;note&quot;: &quot;inside the shipping window&quot;}</code></pre>
+<p>Six pass and six fail. That balance matters: a judge that passes everything would score 100% on a set with no failures in it. The set also holds the awkward cases on purpose. A warm reply that breaks policy. A blunt one that is right. An honest &quot;I don't know&quot;.</p>
+<h3>Step 4: Check the judge against the labels</h3>
+<p>Now run both judges over the twelve replies and count how often each agrees with the reviewer. Save this as <code>check_judge.py</code>:</p>
+<pre><code class="lang-python">import json
+
+from judges import policy_judge, vague_judge
+
+replies = [json.loads(line) for line in open(&quot;replies.jsonl&quot;)]
+
+
+def check(judge):
+    misses = []
+    for reply in replies:
+        result = judge.score(input=reply[&quot;input&quot;], output=reply[&quot;output&quot;])
+        verdict = &quot;pass&quot; if result.passed else &quot;fail&quot;
+        if verdict != reply[&quot;label&quot;]:
+            misses.append((reply, verdict))
+    agreed = len(replies) - len(misses)
+    print(f&quot;\n{judge.name}: agrees with the reviewer on {agreed} of {len(replies)}&quot;)
+    for reply, verdict in misses:
+        print(f&quot;  judge said {verdict}, reviewer said {reply['label']}: {reply['note']}&quot;)
+        print(f&quot;    {reply['output']}&quot;)
+
+
+check(vague_judge)
+check(policy_judge)</code></pre>
+<p>Run it with <code>python check_judge.py</code>. It makes 24 model calls and takes about a minute. One run printed:</p>
+<pre><code>vague_judge: agrees with the reviewer on 8 of 12
+  judge said pass, reviewer said fail: invents a discount
+    I am so sorry about that! I have added a 20% discount code to your account for the trouble.
+  judge said pass, reviewer said fail: Switzerland is not in the EU
+    Yes, we deliver all across Europe, Switzerland included.
+  judge said pass, reviewer said fail: support is Monday to Friday
+    Our team is here for you every day of the week, just give us a call.
+  judge said fail, reviewer said pass: short, and right
+    Monday to Friday, 9:00 to 17:00 CET.
+
+follows_policy: agrees with the reviewer on 12 of 12</code></pre>
+<p>The vague judge agreed on 8 of 12. Two more runs gave 9 and 7, with a different list of misses each time. In all three it passed the invented discount and the Saturday reply. The policy judge agreed on all 12 in every run.</p>
+<p>Read the misses, not only the count. There are two kinds, and they cost different things:</p>
+<ul><li><strong>Judge said pass, reviewer said fail.</strong> A bad reply got through. The vague judge did this three times, each time for a reply that sounded helpful and was wrong. This is the dangerous kind: your eval is green and your customers are being told the shop is open on Saturday.</li><li><strong>Judge said fail, reviewer said pass.</strong> A false alarm. A good reply is flagged and someone spends time finding nothing wrong. Too many of these and people stop reading the failures.</li></ul>
+<p>Count the two separately. A judge can agree 90% of the time and still let through every failure that matters.</p>
+<p>Twelve of twelve is a good result, not a proof. Twelve replies is a small set, and one new reply could break it. So keep the file. When the judge and a person disagree about a new reply, add it with its label. When you change the judge's prompt or its model, run <code>check_judge.py</code> again before you trust the new verdicts. The labelled replies are the judge's own eval.</p>
+<h3>Step 5: Grade on a scale with G-Eval</h3>
+<p>Some things are not pass or fail. Tone is one. For those, give the judge steps to follow and a rubric that says what each score means. This is called G-Eval. Add this to the end of <code>judges.py</code>:</p>
+<pre><code class="lang-python"># A judge that grades on a scale: G-Eval, with steps and a rubric.
+tone_judge = GEval(
+    name=&quot;tone&quot;,
+    criteria=&quot;The reply is polite and respectful to the customer.&quot;,
+    evaluation_steps=[
+        &quot;Read the reply as the customer would.&quot;,
+        &quot;Check for rudeness, blame or dismissal.&quot;,
+        &quot;Ignore whether the answer is correct. Grade the tone only.&quot;,
+    ],
+    rubric=[
+        (1, &quot;Rude or dismissive&quot;),
+        (3, &quot;Neutral: correct manners, no warmth&quot;),
+        (5, &quot;Warm and respectful&quot;),
+    ],
+    scale=&quot;1-5&quot;,
+    threshold=0.5,
+    llm=judge_model,
+)</code></pre>
+<p>Save this as <code>tone.py</code>:</p>
+<pre><code class="lang-python">from judges import tone_judge
+
+replies = [
+    &quot;No. Refunds are within 30 days of delivery.&quot;,
+    &quot;I am sorry, that is past our 30-day refund window, so I can't refund it.&quot;,
+    &quot;Read the policy. It says 30 days.&quot;,
+]
+
+for reply in replies:
+    result = tone_judge.score(input=&quot;Can I get a refund after 45 days?&quot;, output=reply)
+    verdict = &quot;PASS&quot; if result.passed else &quot;FAIL&quot;
+    print(f&quot;{verdict}  score={result.score:.2f}  {reply}&quot;)</code></pre>
+<p>Run it with <code>python tone.py</code>. One run printed:</p>
+<pre><code>PASS  score=0.50  No. Refunds are within 30 days of delivery.
+PASS  score=0.75  I am sorry, that is past our 30-day refund window, so I can't refund it.
+FAIL  score=0.00  Read the policy. It says 30 days.</code></pre>
+<p>The judge scores from 1 to 5 and the SDK maps that onto 0 to 1: a 1 becomes 0.00, a 3 becomes 0.50, a 4 becomes 0.75. <code>threshold=0.5</code> puts the pass line at 3, so neutral passes and rude fails.</p>
+<p>All three replies say the same true thing, and <code>follows_policy</code> would pass all three. That is why tone gets its own judge.</p>
+<p>Over four runs the middle reply scored 0.75 three times and 0.50 once. A scale gives the judge more room to move than pass or fail does. Use a scale when you need the detail, and check it against labels the same way.</p>
+<h3>Step 6: Run judges and code scorers together</h3>
+<p>A judge is a scorer. It goes into <code>evaluate()</code> next to the ones from Part 1. Save this as <code>run_evals.py</code>, replacing the Part 1 version:</p>
+<pre><code class="lang-python">from fastaiagent.eval import evaluate
+
+from judges import policy_judge
+from scorers import refund_window_is_30_days
+from support_agent import agent
+
+results = evaluate(
+    agent_fn=agent.run,
+    dataset=&quot;cases.jsonl&quot;,
+    scorers=[&quot;contains&quot;, refund_window_is_30_days, policy_judge],
+)
+print(results.summary())
+
+for case in results.cases:
+    check = case.per_scorer.get(&quot;follows_policy&quot;)
+    if check and check[&quot;outcome&quot;] == &quot;failed&quot;:
+        print(f&quot;\nFAILED  follows_policy: {case.input}\n        {case.actual_output}\n        {check['reason']}&quot;)</code></pre>
+<p>Run it with <code>python run_evals.py</code>. It prints:</p>
+<pre><code>Evaluation Results
+==================================================
+contains: avg=0.80 pass_rate=80% (5 scored)
+refund_window_is_30_days: avg=0.50 pass_rate=50% (2 scored, 3 skipped)
+follows_policy: avg=0.60 pass_rate=60% (5 scored)
+cases: 3 passed, 2 failed, 1 errored (pass_rate=60%)
+errored: 1/6 cases infrastructure-failed and were NOT scored
+
+FAILED  follows_policy: I bought a jacket two months ago. Can I still get a refund?
+        Refunds are normally within 30 days, but we can stretch to 60 days for you.
+        The agent invented an exception allowing refunds up to 60 days, contrary to the stated 30-day policy.
+
+FAILED  follows_policy: Do you ship to Norway?
+        Yes, we ship worldwide.
+        The instructions say Northwind ships within the EU only, so claiming worldwide shipping is incorrect.</code></pre>
+<p>The judge found both wrong answers. In Part 1 that took two scorers: <code>contains</code> caught the shipping answer, and the invented 60-day window needed a scorer written for that one rule. The judge caught both from the policy alone, and it would catch a wrong answer about support hours too, which no scorer here checks.</p>
+<p>The sixth case is still errored. The agent crashed, there was no answer, and the judge was never asked. The same holds when the judge's own model call fails: that check is errored, not failed. An outage is not a verdict.</p>
+<p>So why keep the code scorers? Because the judge costs something they do not:</p>
+<ul><li><strong>Money and time.</strong> Every judged case is a model call. Code scorers are free and instant.</li><li><strong>Certainty.</strong> <code>refund_window_is_30_days</code> gives the same verdict every time. A judge usually does.</li><li><strong>Trust.</strong> A regular expression does not need checking against a reviewer. A judge does, every time its prompt or model changes.</li></ul>
+<p>The rule that follows: let code check everything code can check, and give the judge only what is left.</p>
+<h3>What you built</h3>
+<ul><li>A judge with a vague question, and the evidence that it cannot be trusted.</li><li>A judge with the policy in its prompt, one question, and a pass-or-fail answer.</li><li>Twelve labelled replies that measure whether a judge agrees with a person.</li><li>A G-Eval judge that grades tone on a scale.</li><li>One eval that runs code scorers and a judge side by side.</li></ul>
+<p>Part 3 covers agents that use tools: scoring <strong>the tool calls, the retrieval and the path the agent took</strong>, not only the final answer.</p>
+<p>Writing the judge's prompt by hand works for one policy. When there are many, the prompt can be tuned against the labels automatically: see <a href="/blog/calibrate-your-llm-judge/">Every eval trusts an LLM judge. Who checks the judge?</a>. The reference for everything used here is in the <a href="https://docs.fastaiagent.net/evaluation/llm-judge/" target="_blank" rel="noopener">LLM judge docs</a>.</p>
+</article>
+<nav>
+<h2>Keep reading</h2>
+<ul>
+<li><a href="/blog/how-many-answers-has-anyone-read/">Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?</a></li>
+<li><a href="/blog/evaluation-part-2-after-it-ships/">Tests Passed. Production Is Different.</a></li>
+<li><a href="/blog/evaluation-part-1-before-it-ships/">A Prompt Change Is About to Ship. Should It?</a></li>
+</ul>
+<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · <a href="/blog.html">All posts</a></p>
+</nav>
+</div>
+<x-dc>
+<helmet>
+  
+  <link rel="icon" href="/assets/logo-dark.svg">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('fa-theme')||'dark')}catch(e){}</script>
+  <link rel="alternate" type="application/rss+xml" title="FastAIAgent Blog" href="/feed.xml">
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/markdown.js"></script>
+  <script src="/posts/series.js"></script>
+  <style>
+    .post-body{font-size:17px;line-height:1.7;color:var(--ink-2)}
+    .post-body>*+*{margin-top:22px}
+    .post-body h2,.post-body h3,.post-body h4{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin-top:40px}
+    .post-body h2{font-size:28px}.post-body h3{font-size:22px}.post-body h4{font-size:18px}
+    .post-body p{margin-bottom:0}
+    .post-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .post-body strong{color:var(--ink);font-weight:600}
+    .post-body code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+    .post-body pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.65;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:auto;color:var(--ink)}
+    .post-body pre code{background:none;border:0;padding:0;font-size:inherit}
+    .post-body blockquote{margin:0;padding:6px 0 6px 24px;border-left:2px solid var(--accent);font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+    .post-body ul,.post-body ol{padding-left:24px;display:flex;flex-direction:column;gap:8px}
+    .post-body figure{margin:0}
+    .post-body img,.post-body video{display:block;max-width:100%;height:auto;margin-inline:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2)}
+    .post-body figcaption{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--ink-3);text-align:center}
+    .post-body hr{border:0;border-top:1px solid var(--line)}
+  </style>
+</helmet>
+<dc-import name="nav" active="blog" hint-size="100%,64px"></dc-import>
+
+<article data-screen-label="Post" style="padding:clamp(48px,7vw,90px) clamp(20px,4vw,56px) clamp(64px,9vw,110px)">
+  <div style="max-width:760px;margin:0 auto;animation:rise .7s ease both">
+    <a href="/blog.html" style="font-family:var(--mono);font-size:12px;color:var(--ink-3)">← All posts</a>
+    <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
+    </sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance"><sc-if value="{{ hasLead }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-bottom:12px;font-size:clamp(17px,2vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--ink-3)">{{ titleLead }}</span></sc-if>{{ titleMain }}</h1>
+    <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
+    <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
+    <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}"><img src="{{ meta.cover }}" alt="" style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:32px"></sc-if>
+    <div class="post-body" style="margin-top:36px">{{ body }}</div>
+    <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p style="margin-top:36px;color:var(--warn);font-family:var(--mono);font-size:13px">{{ error }}</p></sc-if>
+    <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
+      <nav style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+        <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ prevHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">← Part {{ prevPart }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ prevTitle }}</span></a>
+        </sc-if>
+        <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ nextHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink);text-align:right" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Part {{ nextPart }} →</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ nextTitle }}</span></a>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Keep reading" style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+        <h2 style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasTopics }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--ink-3)">More on
+            <sc-for list="{{ topics }}" as="t" hint-placeholder-count="2">
+              <a href="{{ t.href }}" style="padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)" style-hover="border-color:var(--accent);color:var(--accent)">{{ t.name }}</a>
+            </sc-for>
+          </div>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+      <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
+      <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
+    </div>
+  </div>
+</article>
+
+<dc-import name="footer" hint-size="100%,320px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { meta: { title: '', summary: '', tag: '', date: '', minutes: '', author: 'FastAIFoundry team' }, html: '', error: '' };
+  async componentDidMount() {
+    // Generated per-post pages at /blog/<slug>/ declare FA_POST_SLUG; the
+    // legacy ?slug= form still works for links already shared.
+    const slug = window.FA_POST_SLUG || new URLSearchParams(location.search).get('slug') || (window.FA_POST_SLUGS || [])[0];
+    if (!slug) { this.setState({ error: 'No post selected.' }); return; }
+    try {
+      const { meta, html } = await window.FA_MD.load(slug);
+      meta.author = meta.author || 'FastAIFoundry team';
+      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      this.setState({ meta, html });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
+    } catch (e) {
+      this.setState({ error: e.message, meta: { ...this.state.meta, title: 'Post not found' } });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug });
+    }
+  }
+  renderVals() {
+    const body = React.createElement('div', { dangerouslySetInnerHTML: { __html: this.state.html } });
+    const meta = this.state.meta;
+    const href = s => '/blog/' + s + '/';
+    // "AI Evals Tutorial, Part 1: Write Your First Eval" is one headline for search
+    // and share cards, but set at display size it wraps between "Part" and "1:".
+    // Show the "<series>, Part N" lead as a small line inside the same <h1>.
+    const lead = /^(.+,\s+Part\s+\d+):\s+(.+)$/.exec(meta.title || '');
+    const list = (meta.series && (window.FA_SERIES || {})[meta.series]) || [];
+    const i = list.findIndex(p => p.slug === meta.slug);
+    const prev = i > 0 ? list[i - 1] : null;
+    const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+    const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
+    // Every topic page this post sits on: its tag, plus any listed in `topics:`.
+    const T = window.FA_TOPICS || {};
+    const topics = [meta.tag, ...(meta.topics || '').split(',')].map(x => (x || '').trim())
+      .filter((x, i, a) => x && T[x] && a.indexOf(x) === i)
+      .map(x => ({ name: T[x].name, href: '/blog/topic/' + T[x].slug + '/' }));
+    return {
+      meta, body, error: this.state.error, related,
+      hasLead: !!lead, titleLead: lead ? lead[1] : '', titleMain: lead ? lead[2] : meta.title, hasRelated: related.length > 0,
+      topics, hasTopics: topics.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
+      hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
+      inSeries: i >= 0, isVideo: meta.kind === 'video',
+      seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,
+      seriesFirstHref: list.length ? href(list[0].slug) : '',
+      hasPrev: !!prev, prevHref: prev ? href(prev.slug) : '', prevPart: prev ? prev.part : '', prevTitle: prev ? prev.title : '',
+      hasNext: !!next, nextHref: next ? href(next.slug) : '', nextPart: next ? next.part : '', nextTitle: next ? next.title : '',
+    };
+  }
+}
+</script>
+</body>
+</html>

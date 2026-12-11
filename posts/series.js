@@ -6,6 +6,12 @@ window.FA_SERIES = {
       "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
       "part": 1,
       "of": 4
+    },
+    {
+      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
+      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
+      "part": 2,
+      "of": 4
     }
   ],
   "The Evaluation Series": [
@@ -92,6 +98,23 @@ window.FA_SERIES = {
   ]
 };
 window.FA_RELATED = {
+  "ai-evals-tutorial-part-2-llm-as-a-judge": [
+    {
+      "slug": "how-many-answers-has-anyone-read",
+      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "evaluation-part-1-before-it-ships",
+      "title": "A Prompt Change Is About to Ship. Should It?",
+      "tag": "Evaluation"
+    }
+  ],
   "ai-evals-tutorial-part-1-first-eval": [
     {
       "slug": "online-evaluation-policies",
@@ -184,14 +207,14 @@ window.FA_RELATED = {
       "tag": "AutoLLM · SDK"
     },
     {
+      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
+      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
+      "tag": "AI Evals"
+    },
+    {
       "slug": "how-many-answers-has-anyone-read",
       "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
       "tag": "Evaluation"
-    },
-    {
-      "slug": "ai-evals-tutorial-part-1-first-eval",
-      "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
-      "tag": "AI Evals"
     }
   ],
   "labels-know-the-better-prompt": [
@@ -206,8 +229,8 @@ window.FA_RELATED = {
       "tag": "Evaluation"
     },
     {
-      "slug": "ai-evals-tutorial-part-1-first-eval",
-      "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
+      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
+      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
       "tag": "AI Evals"
     }
   ],
@@ -223,12 +246,17 @@ window.FA_RELATED = {
       "tag": "Evaluation"
     },
     {
-      "slug": "five-real-cases-in-a-hundred-tests-out",
-      "title": "Five real cases in. A hundred tests out.",
-      "tag": "Evaluation"
+      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
+      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
+      "tag": "AI Evals"
     }
   ],
   "evaluation-part-1-before-it-ships": [
+    {
+      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
+      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
+      "tag": "AI Evals"
+    },
     {
       "slug": "strong-model-reads-balance-sheet-wrong",
       "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
@@ -238,11 +266,6 @@ window.FA_RELATED = {
       "slug": "ai-evals-tutorial-part-1-first-eval",
       "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
       "tag": "AI Evals"
-    },
-    {
-      "slug": "online-evaluation-policies",
-      "title": "Your Evals Test the Dataset. Production Tests the Agent.",
-      "tag": "Online Evaluation"
     }
   ],
   "guarded-at-the-edge": [
@@ -298,6 +321,11 @@ window.FA_RELATED = {
   ],
   "how-many-answers-has-anyone-read": [
     {
+      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
+      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
+      "tag": "AI Evals"
+    },
+    {
       "slug": "ai-evals-tutorial-part-1-first-eval",
       "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
       "tag": "AI Evals"
@@ -305,11 +333,6 @@ window.FA_RELATED = {
     {
       "slug": "evaluation-part-2-after-it-ships",
       "title": "Tests Passed. Production Is Different.",
-      "tag": "Evaluation"
-    },
-    {
-      "slug": "evaluation-part-1-before-it-ships",
-      "title": "A Prompt Change Is About to Ship. Should It?",
       "tag": "Evaluation"
     }
   ],
@@ -400,6 +423,11 @@ window.FA_RELATED = {
   ],
   "where-should-ai-actually-be": [
     {
+      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
+      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
+      "tag": "AI Evals"
+    },
+    {
       "slug": "traces-the-flight-recorder",
       "title": "Every Agent Run Has a Flight Recorder",
       "tag": "Observability"
@@ -408,11 +436,6 @@ window.FA_RELATED = {
       "slug": "how-many-answers-has-anyone-read",
       "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
       "tag": "Evaluation"
-    },
-    {
-      "slug": "evidence-not-attestation",
-      "title": "Evidence, not attestation",
-      "tag": "Compliance"
     }
   ],
   "five-people-evaluating-your-agent-platform": [
@@ -422,14 +445,14 @@ window.FA_RELATED = {
       "tag": "Evaluation"
     },
     {
+      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
+      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
+      "tag": "AI Evals"
+    },
+    {
       "slug": "everyone-in-the-room-said-yes",
       "title": "Everyone in the room said yes.",
       "tag": "Compliance"
-    },
-    {
-      "slug": "calibrate-your-llm-judge",
-      "title": "Every Eval Trusts an LLM Judge. Who Checks the Judge?",
-      "tag": "AutoLLM · SDK"
     }
   ],
   "guardrails-that-actually-block": [
@@ -456,14 +479,14 @@ window.FA_RELATED = {
       "tag": "Agent Replay"
     },
     {
-      "slug": "ai-evals-tutorial-part-1-first-eval",
-      "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
+      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
+      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
       "tag": "AI Evals"
     },
     {
-      "slug": "five-real-cases-in-a-hundred-tests-out",
-      "title": "Five real cases in. A hundred tests out.",
-      "tag": "Evaluation"
+      "slug": "ai-evals-tutorial-part-1-first-eval",
+      "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
+      "tag": "AI Evals"
     }
   ],
   "strong-model-reads-balance-sheet-wrong": [
@@ -478,8 +501,8 @@ window.FA_RELATED = {
       "tag": "Evaluation"
     },
     {
-      "slug": "ai-evals-tutorial-part-1-first-eval",
-      "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
+      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
+      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
       "tag": "AI Evals"
     }
   ],
@@ -641,7 +664,7 @@ window.FA_TOPICS = {
   "Evaluation": {
     "slug": "evaluation",
     "name": "AI agent evaluation",
-    "count": 8
+    "count": 9
   },
   "Guardrails": {
     "slug": "guardrails",

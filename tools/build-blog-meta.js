@@ -79,6 +79,9 @@ const TOPICS = {
   'Agent Replay': { slug: 'agent-replay', name: 'Agent Replay',
     title: 'Agent Replay: Fork, Fix and Rerun a Failing AI Agent Trace',
     intro: 'Agent Replay loads the recorded trace of an AI agent run, forks it at the failing step, changes one thing — the prompt, the retriever — and reruns it. These posts use it to find a bug, compare prompt versions, and turn the failure into a regression test.' },
+  'AI Evals': { slug: 'ai-evals-tutorial', name: 'AI Evals Tutorial',
+    title: 'AI Evals Tutorial: Evaluate AI Agents in Python, Step by Step',
+    intro: 'A hands-on AI evals tutorial in four parts, built on the open-source FastAIAgent SDK: write a first eval for an AI agent, add an LLM judge and check it against human labels, score tool calls and retrieval, then run the suite in CI. Every part is code you can run.' },
   'Online Evaluation': { slug: 'online-evaluation', name: 'Online evaluation for AI agents',
     intro: 'Online evaluation scores what an AI agent actually did in production: policies sample live traffic and run scorers on a schedule, a person reviews the answers a judge cannot settle, and each failure found becomes a test.' },
 };

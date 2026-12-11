@@ -8,6 +8,15 @@
     <atom:link href="https://fastaiagent.net/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
+      <title>AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge</title>
+      <link>https://fastaiagent.net/blog/ai-evals-tutorial-part-2-llm-as-a-judge/</link>
+      <guid isPermaLink="true">https://fastaiagent.net/blog/ai-evals-tutorial-part-2-llm-as-a-judge/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Code cannot grade a reply that is polite and against policy. Build an LLM judge for a support agent, write a prompt it can answer, and check it against twelve replies a person has labelled. A vague judge agrees with the reviewer on 8 of 12. A specific one agrees on all 12.</description>
+      <category>AI Evals</category>
+      <dc:creator>Upendra Bhandari</dc:creator>
+    </item>
+    <item>
       <title>AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent</title>
       <link>https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/</link>
       <guid isPermaLink="true">https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/</guid>

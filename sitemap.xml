@@ -61,6 +61,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://fastaiagent.net/blog/ai-evals-tutorial-part-2-llm-as-a-judge/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
