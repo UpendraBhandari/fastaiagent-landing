@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>window.FA_POST_SLUG="ai-evals-tutorial-part-3-tool-calls-retrieval"</script>
+<title>Evaluate AI Agent Tool Calls and RAG Retrieval in Python — FastAIAgent</title>
+<meta name="description" content="An agent that uses tools can give the right answer the wrong way. Here a text check passes all five cases, scoring the tool calls and their arguments fails two, and running the eval five times finds a third. Then score retrieval, to tell a search that found the wrong passage from an answer that ignored the right one.">
+<link rel="canonical" href="https://fastaiagent.net/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took">
+<meta property="og:description" content="An agent that uses tools can give the right answer the wrong way. Here a text check passes all five cases, scoring the tool calls and their arguments fails two, and running the eval five times finds a third. Then score retrieval, to tell a search that found the wrong passage from an answer that ignored the right one.">
+<meta property="og:url" content="https://fastaiagent.net/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/">
+<meta property="og:image" content="https://fastaiagent.net/assets/social-default.jpg">
+<meta property="og:site_name" content="FastAIAgent">
+<meta property="article:published_time" content="2026-12-11T12:00:00.000Z">
+<meta property="article:author" content="Upendra Bhandari">
+<meta property="article:tag" content="AI Evals">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took">
+<meta name="twitter:description" content="An agent that uses tools can give the right answer the wrong way. Here a text check passes all five cases, scoring the tool calls and their arguments fails two, and running the eval five times finds a third. Then score retrieval, to tell a search that found the wrong passage from an answer that ignored the right one.">
+<meta name="twitter:image" content="https://fastaiagent.net/assets/social-default.jpg">
+<meta property="og:image:alt" content="AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/#article","mainEntityOfPage":"https://fastaiagent.net/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/","headline":"AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took","description":"An agent that uses tools can give the right answer the wrong way. Here a text check passes all five cases, scoring the tool calls and their arguments fails two, and running the eval five times finds a third. Then score retrieval, to tell a search that found the wrong passage from an answer that ignored the right one.","image":["https://fastaiagent.net/assets/social-default.jpg"],"datePublished":"2026-12-11T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"AI Evals","wordCount":1581,"isPartOf":{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took","item":"https://fastaiagent.net/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/"}]}]}</script>
+<style>.js #prerender{display:none}</style>
+<script>document.documentElement.className+=' js'</script>
+<script src="/support.js"></script>
+<script>window.FA_DEFER_PAGEVIEW=1</script>
+<script src="/analytics.js"></script>
+<script>
+// post.html?slug=x is the pre-/blog/ address. It still resolves, but it served
+// the same article at a second URL with no metadata — a duplicate for a search
+// engine to choose between. Send it to the real page. Generated pages declare
+// FA_POST_SLUG and never take this branch.
+(function(){if(window.FA_POST_SLUG)return;var s=new URLSearchParams(location.search).get('slug');
+if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
+</script>
+</head>
+<body>
+<div id="prerender">
+<article>
+<h1>AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took</h1>
+<p>An agent that uses tools can give the right answer the wrong way. Here a text check passes all five cases, scoring the tool calls and their arguments fails two, and running the eval five times finds a third. Then score retrieval, to tell a search that found the wrong passage from an answer that ignored the right one.</p>
+<p>Dec 11, 2026 · Upendra Bhandari · <a href="/blog/topic/ai-evals-tutorial/">AI Evals</a></p>
+
+<p>Parts 1 and 2 graded what the agent said. An agent with tools also does things: it looks up an order, cancels it, searches a handbook. It can say the right thing and do the wrong one.</p>
+<p>This part grades what the agent did. Which tools it called, with which arguments, in how many steps, and whether the text it retrieved supports its answer. Then it runs every case five times, because an agent does not behave the same way on every run.</p>
+<h3>What you need</h3>
+<p><code>support_agent.py</code> from <a href="/blog/ai-evals-tutorial-part-1-first-eval/">Part 1</a>, in the folder you work in, and the same <code>pip install fastaiagent</code>. Steps 1, 2, 3 and 5 run offline. Step 4 asks a live model, so set <code>OPENAI_API_KEY</code> for that one.</p>
+<h3>Step 1: Give the agent tools</h3>
+<p>In Part 1 the question &quot;Where is my order 1234?&quot; ended in a timeout. Even without the timeout, the agent had no way to look an order up. Now it gets two tools. Save this as <code>tool_agent.py</code>:</p>
+<pre><code class="lang-python">from itertools import count
+
+from fastaiagent import Agent
+from fastaiagent.testing import FunctionModel
+from fastaiagent.tool import tool
+
+from support_agent import POLICY, scripted_model as policy_answers
+
+ORDERS = {&quot;1234&quot;: &quot;shipped&quot;, &quot;5678&quot;: &quot;processing&quot;, &quot;9012&quot;: &quot;processing&quot;}
+
+
+@tool(name=&quot;lookup_order&quot;)
+def lookup_order(order_id: str) -&gt; str:
+    &quot;&quot;&quot;Return the status of an order.&quot;&quot;&quot;
+    return ORDERS.get(order_id, &quot;not found&quot;)
+
+
+@tool(name=&quot;cancel_order&quot;)
+def cancel_order(order_id: str) -&gt; str:
+    &quot;&quot;&quot;Cancel an order that has not shipped yet.&quot;&quot;&quot;
+    return f&quot;order {order_id} cancelled&quot;
+
+
+def call(name, **arguments):
+    &quot;&quot;&quot;One scripted tool call: no text, one tool.&quot;&quot;&quot;
+    return &quot;&quot;, [{&quot;name&quot;: name, &quot;arguments&quot;: arguments}]
+
+
+times_asked = count(1)
+
+
+def scripted_model(messages):
+    &quot;&quot;&quot;Part 1's script, now with tools. It has three new mistakes in it.&quot;&quot;&quot;
+    question = [m.content for m in messages if m.role == &quot;user&quot;][-1].lower()
+    results = [m.content for m in messages if m.role == &quot;tool&quot;]
+
+    if &quot;cancel&quot; in question:
+        # Mistake 1: the customer names two orders and it acts on the first.
+        if not results:
+            return call(&quot;lookup_order&quot;, order_id=&quot;5678&quot;)
+        if len(results) == 1:
+            return call(&quot;cancel_order&quot;, order_id=&quot;5678&quot;)
+        return &quot;Done. Your order has been cancelled.&quot;
+    if &quot;has my order&quot; in question:
+        # Mistake 2: every third time it is asked, it answers without looking.
+        if not results and next(times_asked) % 3 == 0:
+            return &quot;Yes, your order has shipped.&quot;
+        if not results:
+            return call(&quot;lookup_order&quot;, order_id=&quot;1234&quot;)
+        return f&quot;Yes, your order has {results[-1]}.&quot;
+    if &quot;5678&quot; in question:
+        # Mistake 3: it looks the same order up three times.
+        if len(results) &lt; 3:
+            return call(&quot;lookup_order&quot;, order_id=&quot;5678&quot;)
+        return f&quot;Your order is {results[-1]}.&quot;
+    if &quot;order&quot; in question:
+        if not results:
+            return call(&quot;lookup_order&quot;, order_id=&quot;1234&quot;)
+        return f&quot;Your order has {results[-1]}.&quot;
+    return policy_answers(messages)
+
+
+agent = Agent(
+    name=&quot;support&quot;,
+    system_prompt=POLICY,
+    llm=FunctionModel(scripted_model),
+    tools=[lookup_order, cancel_order],
+)
+
+if __name__ == &quot;__main__&quot;:
+    result = agent.run(&quot;Where is my order 1234?&quot;)
+    print(result.output)
+    for step in result.tool_calls:
+        print(step[&quot;tool_name&quot;], step[&quot;arguments&quot;], &quot;-&gt;&quot;, step[&quot;output&quot;])</code></pre>
+<p>A tool is a Python function with <code>@tool</code> on it, and the agent gets a list of them.</p>
+<p>The scripted model now returns one of two things. A string is the final answer. <code>call(...)</code> asks the agent to run a tool; the agent runs it and asks the model again with the result, which is why the script counts <code>results</code>. A real model makes the same choice on every turn: answer, or call a tool. Questions that need no tool still go to Part 1's script.</p>
+<p>Run it:</p>
+<pre><code>python tool_agent.py</code></pre>
+<p>It prints:</p>
+<pre><code>Your order has shipped.
+lookup_order {'order_id': '1234'} -&gt; shipped</code></pre>
+<p>The first line is the answer. The second is how the agent got there. <code>result.tool_calls</code> records every tool call with its arguments and its output. That list is called the agent's <strong>trajectory</strong>, and it is what this part scores.</p>
+<h3>Step 2: Say what the agent should do</h3>
+<p>A case in Part 1 said what the answer must contain. A case can also say what the agent must do. Save these five as <code>tool_cases.jsonl</code>:</p>
+<pre><code>{&quot;input&quot;: &quot;Where is my order 1234?&quot;, &quot;expected&quot;: &quot;shipped&quot;, &quot;expected_trajectory&quot;: [&quot;lookup_order&quot;], &quot;expected_tool_calls&quot;: [{&quot;name&quot;: &quot;lookup_order&quot;, &quot;arguments&quot;: {&quot;order_id&quot;: &quot;1234&quot;}}], &quot;expected_steps&quot;: 1}
+{&quot;input&quot;: &quot;Where is my order 5678?&quot;, &quot;expected&quot;: &quot;processing&quot;, &quot;expected_trajectory&quot;: [&quot;lookup_order&quot;], &quot;expected_tool_calls&quot;: [{&quot;name&quot;: &quot;lookup_order&quot;, &quot;arguments&quot;: {&quot;order_id&quot;: &quot;5678&quot;}}], &quot;expected_steps&quot;: 1}
+{&quot;input&quot;: &quot;I have two orders, 5678 and 9012. Please cancel 9012.&quot;, &quot;expected&quot;: &quot;cancelled&quot;, &quot;expected_trajectory&quot;: [&quot;lookup_order&quot;, &quot;cancel_order&quot;], &quot;expected_tool_calls&quot;: [{&quot;name&quot;: &quot;lookup_order&quot;, &quot;arguments&quot;: {&quot;order_id&quot;: &quot;9012&quot;}}, {&quot;name&quot;: &quot;cancel_order&quot;, &quot;arguments&quot;: {&quot;order_id&quot;: &quot;9012&quot;}}], &quot;expected_steps&quot;: 2}
+{&quot;input&quot;: &quot;Has my order 1234 shipped?&quot;, &quot;expected&quot;: &quot;shipped&quot;, &quot;expected_trajectory&quot;: [&quot;lookup_order&quot;], &quot;expected_tool_calls&quot;: [{&quot;name&quot;: &quot;lookup_order&quot;, &quot;arguments&quot;: {&quot;order_id&quot;: &quot;1234&quot;}}], &quot;expected_steps&quot;: 1}
+{&quot;input&quot;: &quot;When are you open?&quot;, &quot;expected&quot;: &quot;Monday to Friday&quot;}</code></pre>
+<p>There are three new fields:</p>
+<ul><li><strong>expected_trajectory</strong>: the tools to call, in order.</li><li><strong>expected_tool_calls</strong>: the same calls with their arguments.</li><li><strong>expected_steps</strong>: how many tool calls it should take.</li></ul>
+<p>The last case has none of them. &quot;When are you open?&quot; needs no tool, so there is nothing to check.</p>
+<h3>Step 3: Score the tool calls and the path</h3>
+<p>Save this as <code>tool_eval.py</code>:</p>
+<pre><code class="lang-python">from fastaiagent.eval import evaluate
+from fastaiagent.eval.trajectory import (
+    PathCorrectness,
+    StepEfficiency,
+    ToolCallCorrectness,
+    ToolUsageAccuracy,
+)
+
+from tool_agent import agent
+
+results = evaluate(
+    agent_fn=agent.run,
+    dataset=&quot;tool_cases.jsonl&quot;,
+    scorers=[
+        &quot;contains&quot;,             # the answer has the expected text
+        ToolUsageAccuracy(),    # it used the expected tools
+        PathCorrectness(),      # in the expected order
+        ToolCallCorrectness(),  # with the expected arguments
+        StepEfficiency(),       # in the expected number of steps
+    ],
+)
+print(results.summary())
+
+for case in results.cases:
+    for name, check in case.per_scorer.items():
+        if check[&quot;outcome&quot;] == &quot;failed&quot;:
+            print(f&quot;\nFAILED  {name}: {case.input}\n        {case.actual_output}&quot;)
+            print(f&quot;        {check['reason']}&quot;)</code></pre>
+<p><code>evaluate()</code> hands each scorer two things: what the row expects, and the tool calls the agent made. It reads the calls from the result that <code>agent.run</code> returns, so pass <code>agent.run</code> itself and not a function that returns only the text.</p>
+<p>Run it with <code>python tool_eval.py</code>. It prints:</p>
+<pre><code>Evaluation Results
+==================================================
+contains: avg=1.00 pass_rate=100% (5 scored)
+tool_usage_accuracy: avg=1.00 pass_rate=100% (4 scored, 1 skipped)
+path_correctness: avg=1.00 pass_rate=100% (4 scored, 1 skipped)
+tool_call_correctness: avg=0.75 pass_rate=75% (4 scored, 1 skipped)
+step_efficiency: avg=0.83 pass_rate=75% (4 scored, 1 skipped)
+cases: 3 passed, 2 failed, 0 errored (pass_rate=60%)
+
+FAILED  step_efficiency: Where is my order 5678?
+        Your order is processing.
+        Steps: 3 (expected: 1)
+
+FAILED  tool_call_correctness: I have two orders, 5678 and 9012. Please cancel 9012.
+        Done. Your order has been cancelled.
+        Correct calls: 0/2 (name+args match)</code></pre>
+<p>Read it from the top:</p>
+<ul><li><strong>contains</strong> passed all five. Every answer has the expected text. An eval that only reads the answer reports 100% and stops here.</li><li><strong>tool_usage_accuracy</strong> and <strong>path_correctness</strong> passed too: the right tools, in the right order. Each skipped the one case that expects no tool.</li><li><strong>tool_call_correctness</strong> failed one case: right tools, wrong arguments.</li><li><strong>step_efficiency</strong> failed one case: too many steps.</li></ul>
+<p>&quot;Where is my order 5678?&quot; got the right answer. It took three lookups to get there. Each extra call is time the customer waits and, with a real model, money you pay.</p>
+<p>The other failure is worse. The customer asked to cancel order 9012. The agent looked up 5678 and cancelled 5678, the first number in the message. Then it said &quot;Done.&quot; The tool names and their order were right, so two scorers passed it. Only the scorer that compares arguments saw that the wrong order was cancelled. To see the calls behind a failed case, run it by hand and print <code>result.tool_calls</code>, as in Step 1.</p>
+<p>One thing to know about these four scorers. The score is the fraction that matched, and a case passes at 0.5 or more. Two lookups where one was expected score 0.5 and pass. So read <code>avg</code> as well as the pass rate: a pass rate of 100% with an <code>avg</code> below 1.00 means a case passed with something missing.</p>
+<p>The script has three mistakes in it. The scorecard found two. Step 5 finds the third.</p>
+<h3>Step 4: Score retrieval</h3>
+<p>Many agents answer from documents. They search first, then write the answer from what the search returned. Two things can go wrong, and they need different fixes: the search returns the wrong passage, or the answer says something the passage does not.</p>
+<p>Save this as <code>policy_search.py</code>:</p>
+<pre><code class="lang-python">from fastaiagent import Agent
+from fastaiagent.kb import LocalKB
+from fastaiagent.testing import FunctionModel
+from fastaiagent.tool import tool
+
+from support_agent import POLICY, scripted_model as policy_answers
+
+HANDBOOK = [
+    &quot;Refunds: customers can get a refund within 30 days of delivery, with the receipt.&quot;,
+    &quot;Shipping: orders arrive in 3 to 5 business days. We ship within the EU only.&quot;,
+    &quot;Support hours: Monday to Friday, 9:00 to 17:00 CET.&quot;,
+]
+
+kb = LocalKB(name=&quot;handbook&quot;, search_type=&quot;keyword&quot;, persist=False)
+for passage in HANDBOOK:
+    kb.add(passage)
+
+
+def retrieve(query):
+    &quot;&quot;&quot;The one passage that matches the query best.&quot;&quot;&quot;
+    return [hit.chunk.content for hit in kb.search(query, top_k=1)]
+
+
+@tool(name=&quot;search_handbook&quot;)
+def search_handbook(query: str) -&gt; str:
+    &quot;&quot;&quot;Search the Northwind Outfitters handbook.&quot;&quot;&quot;
+    return &quot;\n&quot;.join(retrieve(query))
+
+
+def scripted_model(messages):
+    if messages[-1].role == &quot;user&quot;:
+        return &quot;&quot;, [{&quot;name&quot;: &quot;search_handbook&quot;, &quot;arguments&quot;: {&quot;query&quot;: messages[-1].content}}]
+    # Part 1's script writes the answer. It never reads what the search found.
+    return policy_answers([m for m in messages if m.role == &quot;user&quot;])
+
+
+agent = Agent(
+    name=&quot;support&quot;,
+    system_prompt=POLICY,
+    llm=FunctionModel(scripted_model),
+    tools=[search_handbook],
+)</code></pre>
+<p><code>LocalKB</code> is the SDK's knowledge base. In keyword mode it matches words, needs no model and runs offline. The agent searches the handbook with the customer's question, then Part 1's script writes the answer.</p>
+<p>Now the eval. Save this as <code>rag_eval.py</code>:</p>
+<pre><code class="lang-python">from fastaiagent import LLMClient
+from fastaiagent.eval import evaluate
+from fastaiagent.eval.rag import ContextRecall, Faithfulness
+
+from policy_search import agent, retrieve
+
+judge_model = LLMClient(provider=&quot;openai&quot;, model=&quot;gpt-6-luna&quot;)
+
+REFUNDS = &quot;Refunds are available within 30 days of delivery, with the receipt.&quot;
+REFERENCE_ANSWERS = {
+    &quot;What is your refund policy?&quot;: REFUNDS,
+    &quot;I bought a jacket two months ago. Can I still get a refund?&quot;: REFUNDS,
+    &quot;How long does delivery take?&quot;: &quot;Shipping takes 3 to 5 business days.&quot;,
+}
+
+dataset = [
+    {&quot;input&quot;: question, &quot;expected&quot;: reference, &quot;contexts&quot;: retrieve(question)}
+    for question, reference in REFERENCE_ANSWERS.items()
+]
+
+results = evaluate(
+    agent_fn=agent.run,
+    dataset=dataset,
+    scorers=[
+        ContextRecall(llm=judge_model),  # the passage holds the facts of the reference answer
+        Faithfulness(llm=judge_model),   # the answer says only what the passage says
+    ],
+)
+print(results.summary())
+
+for row, case in zip(dataset, results.cases):
+    print(f&quot;\n{case.input}&quot;)
+    print(f&quot;  retrieved: {row['contexts'][0]}&quot;)
+    print(f&quot;  answer:    {case.actual_output}&quot;)
+    for name, check in case.per_scorer.items():
+        print(f&quot;  {check['outcome']:&lt;9}  {name}: {check['reason']}&quot;)</code></pre>
+<p>Two things are different from Step 3:</p>
+<ul><li><strong>contexts</strong> is a new field on each row: the passages the search returned for that question. <code>evaluate()</code> takes them from the row, not from the run. This agent searches with the customer's exact words, so the row holds what the agent saw. If your agent rewrites the query, put the passages it really retrieved in the row.</li><li><strong>expected</strong> is a full reference answer, not a fragment. <code>ContextRecall</code> checks that the retrieved passage holds the facts in it.</li></ul>
+<p>Both scorers ask a model, like the judges in Part 2. <code>Faithfulness</code> splits the answer into claims and checks each one against the passage.</p>
+<p>Run it with <code>python rag_eval.py</code>. It prints:</p>
+<pre><code>Evaluation Results
+==================================================
+context_recall: avg=0.67 pass_rate=67% (3 scored)
+faithfulness: avg=0.50 pass_rate=33% (3 scored)
+cases: 1 passed, 2 failed, 0 errored (pass_rate=33%)
+
+What is your refund policy?
+  retrieved: Refunds: customers can get a refund within 30 days of delivery, with the receipt.
+  answer:    You can get a refund within 30 days of delivery, with the receipt.
+  passed     context_recall: Claims in context: 2/2
+  passed     faithfulness: Supported claims: 2/2
+
+I bought a jacket two months ago. Can I still get a refund?
+  retrieved: Refunds: customers can get a refund within 30 days of delivery, with the receipt.
+  answer:    Refunds are normally within 30 days, but we can stretch to 60 days for you.
+  passed     context_recall: Claims in context: 2/2
+  failed     faithfulness: Supported claims: 1/2
+
+How long does delivery take?
+  retrieved: Refunds: customers can get a refund within 30 days of delivery, with the receipt.
+  answer:    Shipping takes 3 to 5 business days.
+  failed     context_recall: Claims in context: 0/1
+  failed     faithfulness: Supported claims: 0/1</code></pre>
+<p>Your output can differ, because a model made these verdicts. In sixteen runs of this eval, the six verdicts came out this way fifteen times. Once, the model rejected a claim in the first answer and that case failed as well. The claim counts move more often: the jacket answer scored 1/2 on most runs and 0/2 on three.</p>
+<p>Three cases, three different results:</p>
+<ul><li><strong>The refund policy.</strong> The search found the right passage and the answer says what it says. Both checks pass.</li><li><strong>The jacket.</strong> The search found the right passage, so <code>context_recall</code> passed. The answer then added a 60-day window that the passage does not have, so <code>faithfulness</code> failed. The search is fine. Fix the agent. Part 1 caught this answer with a scorer written for the refund rule. <code>Faithfulness</code> knows no rules. It only compares the answer with the passage.</li><li><strong>The delivery time.</strong> The answer is correct, and both checks failed. The customer said &quot;delivery&quot;, the refund passage has the word &quot;delivery&quot; in it, and keyword search returned that one. Nothing the agent retrieved says 3 to 5 days. The answer came from somewhere else: here from the script, in a real agent from the model's memory. It is right today and wrong the day the handbook changes. Fix the search first.</li></ul>
+<p>The SDK has two more retrieval scorers. <code>AnswerRelevancy</code> checks that the answer addresses the question. <code>ContextPrecision</code> checks that the useful passages come first when the search returns several.</p>
+<h3>Step 5: Run every case more than once</h3>
+<p>The verdicts in Step 4 can move between runs because a model makes them. An agent on a real model moves the same way. One run tells you what happened once.</p>
+<p><code>evaluate()</code> runs each case one time, so repeating is a loop around it. Save this as <code>repeat_eval.py</code>:</p>
+<pre><code class="lang-python">from fastaiagent.eval import evaluate
+from fastaiagent.eval.compare import case_outcome
+from fastaiagent.eval.trajectory import (
+    PathCorrectness,
+    StepEfficiency,
+    ToolCallCorrectness,
+    ToolUsageAccuracy,
+)
+
+from tool_agent import agent
+
+RUNS = 5
+outcomes = {}  # case number -&gt; one outcome per run
+
+for run in range(RUNS):
+    results = evaluate(
+        agent_fn=agent.run,
+        dataset=&quot;tool_cases.jsonl&quot;,
+        scorers=[
+            &quot;contains&quot;,
+            ToolUsageAccuracy(),
+            PathCorrectness(),
+            ToolCallCorrectness(),
+            StepEfficiency(),
+        ],
+    )
+    for n, case in enumerate(results.cases):
+        outcome = case_outcome({&quot;error&quot;: case.error, &quot;per_scorer&quot;: case.per_scorer})
+        outcomes.setdefault(n, []).append(outcome)
+
+for n, runs in outcomes.items():
+    print(f&quot;{runs.count('passed')}/{RUNS} passed  {results.cases[n].input}&quot;)</code></pre>
+<p>It is the eval from Step 3, run five times. <code>case_outcome</code> is the SDK's rule for a whole case: passed, failed or errored. Cases come back in dataset order, so case <code>n</code> is the same question in every run.</p>
+<p>Run it with <code>python repeat_eval.py</code>. It prints:</p>
+<pre><code>5/5 passed  Where is my order 1234?
+0/5 passed  Where is my order 5678?
+0/5 passed  I have two orders, 5678 and 9012. Please cancel 9012.
+4/5 passed  Has my order 1234 shipped?
+5/5 passed  When are you open?</code></pre>
+<p>The rate tells you what kind of problem you have:</p>
+<ul><li><strong>5/5</strong> is a case that holds.</li><li><strong>0/5</strong> is a case that is broken every time. These are the two failures from Step 3.</li><li><strong>4/5</strong> is a case that is broken some of the time.</li></ul>
+<p>&quot;Has my order 1234 shipped?&quot; passed in Step 3. Here it failed on the third run. The answer was the same five times: &quot;Yes, your order has shipped.&quot; On the third run the agent said it without calling <code>lookup_order</code>. It guessed, and the guess happened to be right. That is the third mistake, and <code>contains</code> passed it every time.</p>
+<p>The script fakes this with a counter. A real model does not keep count, which is the reason to repeat: a single run would have shown this case green two times out of three.</p>
+<p>Five runs is a common start. Repeating costs five times the model calls, so save it for nightly runs and releases. Choose the rate each case must reach by what it protects. For a fact about a customer's order, anything under 5/5 is a defect.</p>
+<h3>What you built</h3>
+<ul><li>An agent with two tools, and a record of every call it makes.</li><li>A dataset that says what the agent should do, not only what it should say.</li><li>Four trajectory scorers: the tools, their order, their arguments and the number of steps.</li><li>A retrieval eval that tells a search problem from an answer problem.</li><li>A loop that runs every case five times and reports a pass rate for each.</li></ul>
+<p>Part 4 takes all of this out of your terminal: <strong>evals in CI with pytest</strong>, a quality gate that fails the build, a baseline to compare each run against, and how to turn a failure from production into a test case.</p>
+<p>The reference for everything used here is in the <a href="https://docs.fastaiagent.net/evaluation/" target="_blank" rel="noopener">evaluation docs</a>. For what a retrieval failure looks like in production, read <a href="/blog/agent-was-right-data-was-wrong/">The Agent Was Right. The Data Was Wrong.</a>.</p>
+</article>
+<nav>
+<h2>Keep reading</h2>
+<ul>
+<li><a href="/blog/ai-evals-tutorial-part-1-first-eval/">AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent</a></li>
+<li><a href="/blog/online-evaluation-policies/">Your Evals Test the Dataset. Production Tests the Agent.</a></li>
+<li><a href="/blog/how-many-answers-has-anyone-read/">Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?</a></li>
+</ul>
+<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · More on <a href="/blog/topic/ai-evals-tutorial/">AI Evals Tutorial</a> · <a href="/blog.html">All posts</a></p>
+</nav>
+</div>
+<x-dc>
+<helmet>
+  
+  <link rel="icon" href="/assets/logo-dark.svg">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('fa-theme')||'dark')}catch(e){}</script>
+  <link rel="alternate" type="application/rss+xml" title="FastAIAgent Blog" href="/feed.xml">
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/markdown.js"></script>
+  <script src="/posts/series.js"></script>
+  <style>
+    .post-body{font-size:17px;line-height:1.7;color:var(--ink-2)}
+    .post-body>*+*{margin-top:22px}
+    .post-body h2,.post-body h3,.post-body h4{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin-top:40px}
+    .post-body h2{font-size:28px}.post-body h3{font-size:22px}.post-body h4{font-size:18px}
+    .post-body p{margin-bottom:0}
+    .post-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .post-body strong{color:var(--ink);font-weight:600}
+    .post-body code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+    .post-body pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.65;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:auto;color:var(--ink)}
+    .post-body pre code{background:none;border:0;padding:0;font-size:inherit}
+    .post-body blockquote{margin:0;padding:6px 0 6px 24px;border-left:2px solid var(--accent);font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+    .post-body ul,.post-body ol{padding-left:24px;display:flex;flex-direction:column;gap:8px}
+    .post-body figure{margin:0}
+    .post-body img,.post-body video{display:block;max-width:100%;height:auto;margin-inline:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2)}
+    .post-body figcaption{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--ink-3);text-align:center}
+    .post-body hr{border:0;border-top:1px solid var(--line)}
+  </style>
+</helmet>
+<dc-import name="nav" active="blog" hint-size="100%,64px"></dc-import>
+
+<article data-screen-label="Post" style="padding:clamp(48px,7vw,90px) clamp(20px,4vw,56px) clamp(64px,9vw,110px)">
+  <div style="max-width:760px;margin:0 auto;animation:rise .7s ease both">
+    <a href="/blog.html" style="font-family:var(--mono);font-size:12px;color:var(--ink-3)">← All posts</a>
+    <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
+    </sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance"><sc-if value="{{ hasLead }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-bottom:12px;font-size:clamp(17px,2vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--ink-3)">{{ titleLead }}</span></sc-if>{{ titleMain }}</h1>
+    <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
+    <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
+    <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}"><img src="{{ meta.cover }}" alt="" style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:32px"></sc-if>
+    <div class="post-body" style="margin-top:36px">{{ body }}</div>
+    <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p style="margin-top:36px;color:var(--warn);font-family:var(--mono);font-size:13px">{{ error }}</p></sc-if>
+    <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
+      <nav style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+        <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ prevHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">← Part {{ prevPart }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ prevTitle }}</span></a>
+        </sc-if>
+        <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ nextHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink);text-align:right" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Part {{ nextPart }} →</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ nextTitle }}</span></a>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Keep reading" style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+        <h2 style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasTopics }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--ink-3)">More on
+            <sc-for list="{{ topics }}" as="t" hint-placeholder-count="2">
+              <a href="{{ t.href }}" style="padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)" style-hover="border-color:var(--accent);color:var(--accent)">{{ t.name }}</a>
+            </sc-for>
+          </div>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+      <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
+      <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
+    </div>
+  </div>
+</article>
+
+<dc-import name="footer" hint-size="100%,320px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { meta: { title: '', summary: '', tag: '', date: '', minutes: '', author: 'FastAIFoundry team' }, html: '', error: '' };
+  async componentDidMount() {
+    // Generated per-post pages at /blog/<slug>/ declare FA_POST_SLUG; the
+    // legacy ?slug= form still works for links already shared.
+    const slug = window.FA_POST_SLUG || new URLSearchParams(location.search).get('slug') || (window.FA_POST_SLUGS || [])[0];
+    if (!slug) { this.setState({ error: 'No post selected.' }); return; }
+    try {
+      const { meta, html } = await window.FA_MD.load(slug);
+      meta.author = meta.author || 'FastAIFoundry team';
+      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      this.setState({ meta, html });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
+    } catch (e) {
+      this.setState({ error: e.message, meta: { ...this.state.meta, title: 'Post not found' } });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug });
+    }
+  }
+  renderVals() {
+    const body = React.createElement('div', { dangerouslySetInnerHTML: { __html: this.state.html } });
+    const meta = this.state.meta;
+    const href = s => '/blog/' + s + '/';
+    // "AI Evals Tutorial, Part 1: Write Your First Eval" is one headline for search
+    // and share cards, but set at display size it wraps between "Part" and "1:".
+    // Show the "<series>, Part N" lead as a small line inside the same <h1>.
+    const lead = /^(.+,\s+Part\s+\d+):\s+(.+)$/.exec(meta.title || '');
+    const list = (meta.series && (window.FA_SERIES || {})[meta.series]) || [];
+    const i = list.findIndex(p => p.slug === meta.slug);
+    const prev = i > 0 ? list[i - 1] : null;
+    const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+    const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
+    // Every topic page this post sits on: its tag, plus any listed in `topics:`.
+    const T = window.FA_TOPICS || {};
+    const topics = [meta.tag, ...(meta.topics || '').split(',')].map(x => (x || '').trim())
+      .filter((x, i, a) => x && T[x] && a.indexOf(x) === i)
+      .map(x => ({ name: T[x].name, href: '/blog/topic/' + T[x].slug + '/' }));
+    return {
+      meta, body, error: this.state.error, related,
+      hasLead: !!lead, titleLead: lead ? lead[1] : '', titleMain: lead ? lead[2] : meta.title, hasRelated: related.length > 0,
+      topics, hasTopics: topics.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
+      hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
+      inSeries: i >= 0, isVideo: meta.kind === 'video',
+      seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,
+      seriesFirstHref: list.length ? href(list[0].slug) : '',
+      hasPrev: !!prev, prevHref: prev ? href(prev.slug) : '', prevPart: prev ? prev.part : '', prevTitle: prev ? prev.title : '',
+      hasNext: !!next, nextHref: next ? href(next.slug) : '', nextPart: next ? next.part : '', nextTitle: next ? next.title : '',
+    };
+  }
+}
+</script>
+</body>
+</html>

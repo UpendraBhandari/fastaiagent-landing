@@ -44,7 +44,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <article>
 <h1>AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent</h1>
 <p>An eval is a dataset, a scorer and a result. Build all three for a support agent — six test cases, built-in scorers, one scorer of your own, and a scorecard that tells a wrong answer from a crash. Runs in minutes, no API key needed.</p>
-<p>Dec 11, 2026 · Upendra Bhandari · AI Evals</p>
+<p>Dec 11, 2026 · Upendra Bhandari · <a href="/blog/topic/ai-evals-tutorial/">AI Evals</a></p>
 
 <p>An eval is a test for an AI agent. It has three parts: a <strong>dataset</strong> of inputs with what a good answer must contain, a <strong>scorer</strong> that checks each answer and returns pass or fail, and a <strong>result</strong> that tells you how many held.</p>
 <p>This is Part 1 of a four-part tutorial. By the end of it you will have an agent, six test cases, five scorers and a scorecard, all running on your machine with no API key. Everything uses one library: the open-source FastAIAgent SDK.</p>
@@ -251,17 +251,17 @@ agent = Agent(
 <p>Run against a real model, all six cases pass. That is what a first eval usually looks like: the easy cases hold. The failures a real model produces are subtler than a scripted &quot;we ship worldwide&quot; — a reply that is polite and against policy, a right answer reached by calling the wrong tool. Code scorers cannot see those.</p>
 <h3>What you built</h3>
 <ul><li>An agent with a written policy.</li><li>A dataset of six cases in a file you can grow.</li><li>Four built-in scorers and one of your own.</li><li>A scorecard that separates a wrong answer from a crash.</li></ul>
-<p>Part 2 covers what code cannot grade: <strong>LLM-as-a-judge</strong>, how to write the judge's prompt, and how to check the judge against people before you trust it.</p>
+<p><a href="/blog/ai-evals-tutorial-part-2-llm-as-a-judge/">Part 2</a> covers what code cannot grade: <strong>LLM-as-a-judge</strong>, how to write the judge's prompt, and how to check the judge against people before you trust it.</p>
 <p>The reference for everything used here is in the <a href="https://docs.fastaiagent.net/evaluation/" target="_blank" rel="noopener">evaluation docs</a>. For the argument behind testing agents at all, read <a href="/blog/ship-an-agent-without-evals/">Why ship an agent without evals?</a>.</p>
 </article>
 <nav>
 <h2>Keep reading</h2>
 <ul>
+<li><a href="/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/">AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took</a></li>
 <li><a href="/blog/online-evaluation-policies/">Your Evals Test the Dataset. Production Tests the Agent.</a></li>
 <li><a href="/blog/ship-an-agent-without-evals/">You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?</a></li>
-<li><a href="/blog/five-real-cases-in-a-hundred-tests-out/">Five real cases in. A hundred tests out.</a></li>
 </ul>
-<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · <a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · More on <a href="/blog/topic/ai-evals-tutorial/">AI Evals Tutorial</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>

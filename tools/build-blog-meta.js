@@ -98,6 +98,13 @@ const topics = Object.entries(TOPICS)
   .map(([tag, t]) => ({ tag, ...t, posts: posts.filter(p => p.topics.includes(tag)),
                         href: `/blog/topic/${t.slug}/`, url: `${SITE}/blog/topic/${t.slug}/` }))
   .filter(t => t.posts.length >= 3);
+// A topic made of one series (the AI Evals Tutorial) reads in part order, part 1
+// first; every other topic stays newest-first. blog.html applies the same rule.
+topics.forEach(t => {
+  const series = t.posts[0].meta.series;
+  if (series && t.posts.every(p => p.meta.series === series))
+    t.posts.sort((x, y) => Number(x.meta.part) - Number(y.meta.part));
+});
 const topicOf = p => topics.find(t => t.tag === p.meta.tag);
 const topicsOf = p => topics.filter(t => p.topics.includes(t.tag));
 

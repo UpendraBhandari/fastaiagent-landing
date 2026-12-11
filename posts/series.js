@@ -12,6 +12,12 @@ window.FA_SERIES = {
       "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
       "part": 2,
       "of": 4
+    },
+    {
+      "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
+      "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
+      "part": 3,
+      "of": 4
     }
   ],
   "The Evaluation Series": [
@@ -98,6 +104,23 @@ window.FA_SERIES = {
   ]
 };
 window.FA_RELATED = {
+  "ai-evals-tutorial-part-3-tool-calls-retrieval": [
+    {
+      "slug": "ai-evals-tutorial-part-1-first-eval",
+      "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
+      "tag": "AI Evals"
+    },
+    {
+      "slug": "online-evaluation-policies",
+      "title": "Your Evals Test the Dataset. Production Tests the Agent.",
+      "tag": "Online Evaluation"
+    },
+    {
+      "slug": "how-many-answers-has-anyone-read",
+      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
+      "tag": "Evaluation"
+    }
+  ],
   "ai-evals-tutorial-part-2-llm-as-a-judge": [
     {
       "slug": "how-many-answers-has-anyone-read",
@@ -117,6 +140,11 @@ window.FA_RELATED = {
   ],
   "ai-evals-tutorial-part-1-first-eval": [
     {
+      "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
+      "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
+      "tag": "AI Evals"
+    },
+    {
       "slug": "online-evaluation-policies",
       "title": "Your Evals Test the Dataset. Production Tests the Agent.",
       "tag": "Online Evaluation"
@@ -124,11 +152,6 @@ window.FA_RELATED = {
     {
       "slug": "ship-an-agent-without-evals",
       "title": "You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?",
-      "tag": "Evaluation"
-    },
-    {
-      "slug": "five-real-cases-in-a-hundred-tests-out",
-      "title": "Five real cases in. A hundred tests out.",
       "tag": "Evaluation"
     }
   ],
@@ -212,9 +235,9 @@ window.FA_RELATED = {
       "tag": "AI Evals"
     },
     {
-      "slug": "how-many-answers-has-anyone-read",
-      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
-      "tag": "Evaluation"
+      "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
+      "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
+      "tag": "AI Evals"
     }
   ],
   "labels-know-the-better-prompt": [
@@ -297,9 +320,9 @@ window.FA_RELATED = {
       "tag": "Guardrails"
     },
     {
-      "slug": "frameworks-on-the-plane",
-      "title": "Keep your LangChain and CrewAI agents. Govern them anyway.",
-      "tag": "Integrations"
+      "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
+      "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
+      "tag": "AI Evals"
     }
   ],
   "online-evaluation-policies": [
@@ -309,17 +332,22 @@ window.FA_RELATED = {
       "tag": "AI Evals"
     },
     {
-      "slug": "five-real-cases-in-a-hundred-tests-out",
-      "title": "Five real cases in. A hundred tests out.",
-      "tag": "Evaluation"
+      "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
+      "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
+      "tag": "AI Evals"
     },
     {
-      "slug": "evaluation-part-2-after-it-ships",
-      "title": "Tests Passed. Production Is Different.",
+      "slug": "five-real-cases-in-a-hundred-tests-out",
+      "title": "Five real cases in. A hundred tests out.",
       "tag": "Evaluation"
     }
   ],
   "how-many-answers-has-anyone-read": [
+    {
+      "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
+      "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
+      "tag": "AI Evals"
+    },
     {
       "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
       "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
@@ -329,11 +357,6 @@ window.FA_RELATED = {
       "slug": "ai-evals-tutorial-part-1-first-eval",
       "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
       "tag": "AI Evals"
-    },
-    {
-      "slug": "evaluation-part-2-after-it-ships",
-      "title": "Tests Passed. Production Is Different.",
-      "tag": "Evaluation"
     }
   ],
   "which-agents-would-fail-an-eu-ai-act-audit": [
@@ -491,6 +514,11 @@ window.FA_RELATED = {
   ],
   "strong-model-reads-balance-sheet-wrong": [
     {
+      "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
+      "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
+      "tag": "AI Evals"
+    },
+    {
       "slug": "evaluation-part-2-after-it-ships",
       "title": "Tests Passed. Production Is Different.",
       "tag": "Evaluation"
@@ -499,11 +527,6 @@ window.FA_RELATED = {
       "slug": "evaluation-part-1-before-it-ships",
       "title": "A Prompt Change Is About to Ship. Should It?",
       "tag": "Evaluation"
-    },
-    {
-      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
-      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
-      "tag": "AI Evals"
     }
   ],
   "give-your-agent-memory": [
@@ -569,8 +592,8 @@ window.FA_RELATED = {
       "tag": "Prompts"
     },
     {
-      "slug": "ai-evals-tutorial-part-1-first-eval",
-      "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
+      "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
+      "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
       "tag": "AI Evals"
     }
   ],
@@ -593,6 +616,11 @@ window.FA_RELATED = {
   ],
   "your-agent-needs-transactions": [
     {
+      "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
+      "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
+      "tag": "AI Evals"
+    },
+    {
       "slug": "guardrails-at-every-checkpoint",
       "title": "Guardrails Aren't Just About What Goes Into Your Agent",
       "tag": "Guardrails"
@@ -601,11 +629,6 @@ window.FA_RELATED = {
       "slug": "guardrails-that-actually-block",
       "title": "Guardrails That Actually Block",
       "tag": "Guardrails"
-    },
-    {
-      "slug": "agent-framework-is-not-a-harness",
-      "title": "An Agent Framework Is Not an Agent Harness",
-      "tag": "Harness"
     }
   ],
   "prompt-changed-agent-broke-nobody-noticed": [
@@ -664,7 +687,7 @@ window.FA_TOPICS = {
   "Evaluation": {
     "slug": "evaluation",
     "name": "AI agent evaluation",
-    "count": 9
+    "count": 10
   },
   "Guardrails": {
     "slug": "guardrails",
@@ -680,6 +703,11 @@ window.FA_TOPICS = {
     "slug": "agent-replay",
     "name": "Agent Replay",
     "count": 4
+  },
+  "AI Evals": {
+    "slug": "ai-evals-tutorial",
+    "name": "AI Evals Tutorial",
+    "count": 3
   },
   "Online Evaluation": {
     "slug": "online-evaluation",

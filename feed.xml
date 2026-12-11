@@ -8,6 +8,15 @@
     <atom:link href="https://fastaiagent.net/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
+      <title>AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took</title>
+      <link>https://fastaiagent.net/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/</link>
+      <guid isPermaLink="true">https://fastaiagent.net/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <description>An agent that uses tools can give the right answer the wrong way. Here a text check passes all five cases, scoring the tool calls and their arguments fails two, and running the eval five times finds a third. Then score retrieval, to tell a search that found the wrong passage from an answer that ignored the right one.</description>
+      <category>AI Evals</category>
+      <dc:creator>Upendra Bhandari</dc:creator>
+    </item>
+    <item>
       <title>AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge</title>
       <link>https://fastaiagent.net/blog/ai-evals-tutorial-part-2-llm-as-a-judge/</link>
       <guid isPermaLink="true">https://fastaiagent.net/blog/ai-evals-tutorial-part-2-llm-as-a-judge/</guid>

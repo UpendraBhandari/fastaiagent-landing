@@ -111,6 +111,9 @@ class Component extends DCLogic {
                inSeries: list.length > 0, seriesTotal: (list[0] && list[0].of) || list.length,
                isVideo: m.kind === 'video' };
     });
+    // A topic made of one series reads in part order, as the build lists it.
+    if (topic && posts.length && posts[0].series && posts.every(x => x.series === posts[0].series))
+      posts.sort((x, y) => Number(x.part) - Number(y.part));
     return { posts, topics, empty: this.state.loaded && posts.length === 0 };
   }
 }

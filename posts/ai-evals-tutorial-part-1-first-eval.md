@@ -318,6 +318,6 @@ Run against a real model, all six cases pass. That is what a first eval usually 
 - Four built-in scorers and one of your own.
 - A scorecard that separates a wrong answer from a crash.
 
-Part 2 covers what code cannot grade: **LLM-as-a-judge**, how to write the judge's prompt, and how to check the judge against people before you trust it.
+[Part 2](/blog/ai-evals-tutorial-part-2-llm-as-a-judge/) covers what code cannot grade: **LLM-as-a-judge**, how to write the judge's prompt, and how to check the judge against people before you trust it.
 
 The reference for everything used here is in the [evaluation docs](https://docs.fastaiagent.net/evaluation/). For the argument behind testing agents at all, read [Why ship an agent without evals?](/blog/ship-an-agent-without-evals/).

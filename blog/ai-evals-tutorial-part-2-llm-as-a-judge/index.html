@@ -44,7 +44,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <article>
 <h1>AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge</h1>
 <p>Code cannot grade a reply that is polite and against policy. Build an LLM judge for a support agent, write a prompt it can answer, and check it against twelve replies a person has labelled. A vague judge agrees with the reviewer on 8 of 12. A specific one agrees on all 12.</p>
-<p>Dec 11, 2026 · Upendra Bhandari · AI Evals</p>
+<p>Dec 11, 2026 · Upendra Bhandari · <a href="/blog/topic/ai-evals-tutorial/">AI Evals</a></p>
 
 <p>LLM-as-a-judge means using one model to grade the output of another. You give the judge a question, an answer and a rule, and it returns a verdict with a reason. It grades what code cannot: whether a reply follows a policy, whether it is polite, whether it answers what was asked.</p>
 <p>A judge is also a model, so it can be wrong. This part builds one, then checks it against a person before trusting it.</p>
@@ -256,7 +256,7 @@ FAILED  follows_policy: Do you ship to Norway?
 <p>The rule that follows: let code check everything code can check, and give the judge only what is left.</p>
 <h3>What you built</h3>
 <ul><li>A judge with a vague question, and the evidence that it cannot be trusted.</li><li>A judge with the policy in its prompt, one question, and a pass-or-fail answer.</li><li>Twelve labelled replies that measure whether a judge agrees with a person.</li><li>A G-Eval judge that grades tone on a scale.</li><li>One eval that runs code scorers and a judge side by side.</li></ul>
-<p>Part 3 covers agents that use tools: scoring <strong>the tool calls, the retrieval and the path the agent took</strong>, not only the final answer.</p>
+<p><a href="/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/">Part 3</a> covers agents that use tools: scoring <strong>the tool calls, the retrieval and the path the agent took</strong>, not only the final answer.</p>
 <p>Writing the judge's prompt by hand works for one policy. When there are many, the prompt can be tuned against the labels automatically: see <a href="/blog/calibrate-your-llm-judge/">Every eval trusts an LLM judge. Who checks the judge?</a>. The reference for everything used here is in the <a href="https://docs.fastaiagent.net/evaluation/llm-judge/" target="_blank" rel="noopener">LLM judge docs</a>.</p>
 </article>
 <nav>
@@ -266,7 +266,7 @@ FAILED  follows_policy: Do you ship to Norway?
 <li><a href="/blog/evaluation-part-2-after-it-ships/">Tests Passed. Production Is Different.</a></li>
 <li><a href="/blog/evaluation-part-1-before-it-ships/">A Prompt Change Is About to Ship. Should It?</a></li>
 </ul>
-<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · <a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · More on <a href="/blog/topic/ai-evals-tutorial/">AI Evals Tutorial</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>

@@ -313,6 +313,6 @@ The rule that follows: let code check everything code can check, and give the ju
 - A G-Eval judge that grades tone on a scale.
 - One eval that runs code scorers and a judge side by side.
 
-Part 3 covers agents that use tools: scoring **the tool calls, the retrieval and the path the agent took**, not only the final answer.
+[Part 3](/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/) covers agents that use tools: scoring **the tool calls, the retrieval and the path the agent took**, not only the final answer.
 
 Writing the judge's prompt by hand works for one policy. When there are many, the prompt can be tuned against the labels automatically: see [Every eval trusts an LLM judge. Who checks the judge?](/blog/calibrate-your-llm-judge/). The reference for everything used here is in the [LLM judge docs](https://docs.fastaiagent.net/evaluation/llm-judge/).
