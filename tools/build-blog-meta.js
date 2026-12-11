@@ -150,6 +150,31 @@ function renderMarkdown(body) {
 // result. Everything here restates what is visibly on the page.
 const ORG = { '@type': 'Organization', name: 'FastAIAgent', url: SITE + '/',
               logo: { '@type': 'ImageObject', url: SITE + '/assets/logo-dark.svg' } };
+// A post in a series points at the series; when the series has its own topic
+// page (the AI Evals Tutorial does) that page is the series' URL.
+function seriesOf(p) {
+  if (!p.meta.series) return [];
+  const hub = topics.find(t => t.posts.length && t.posts.every(q => q.meta.series === p.meta.series));
+  return [{ '@type': 'CreativeWorkSeries', name: p.meta.series, url: hub ? hub.url : undefined }];
+}
+// Questions are `### ` headings under `## Questions and answers`; the answer is
+// the text up to the next heading, with markdown marks removed.
+const FAQ_HEADING = 'Questions and answers';
+function faq(body) {
+  const lines = body.replace(/```[\s\S]*?```/g, '').split('\n');
+  const start = lines.findIndex(l => l.trim() === '## ' + FAQ_HEADING);
+  if (start < 0) return [];
+  const out = [];
+  for (let i = start + 1; i < lines.length && !/^##\s/.test(lines[i]); i++) {
+    const h = lines[i].match(/^###\s+(.*)$/);
+    if (h) out.push({ q: h[1].trim(), a: [] });
+    else if (out.length && lines[i].trim()) out[out.length - 1].a.push(lines[i].trim());
+  }
+  const plain = t => t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[`*]/g, '').replace(/\s+/g, ' ').trim();
+  out.forEach(x => { x.q = plain(x.q); x.a = plain(x.a.join(' ')); });
+  if (out.some(x => !x.a)) throw new Error('a question under "' + FAQ_HEADING + '" has no answer');
+  return out;
+}
 function jsonLd(p, desc, img) {
   const { meta, body } = p;
   const graph = [{
@@ -166,7 +191,10 @@ function jsonLd(p, desc, img) {
     publisher: ORG,
     articleSection: meta.tag || undefined,
     wordCount: body.replace(/```[\s\S]*?```/g, '').split(/\s+/).filter(Boolean).length,
-    isPartOf: { '@type': 'Blog', name: TITLE, url: SITE + '/blog.html' },
+    // `keywords:` in the front matter — the phrases the post is meant to be found for.
+    keywords: meta.keywords ? meta.keywords.split(',').map(x => x.trim()).filter(Boolean).join(', ') : undefined,
+    isPartOf: [{ '@type': 'Blog', name: TITLE, url: SITE + '/blog.html' }].concat(seriesOf(p)),
+    position: meta.series && meta.part ? Number(meta.part) : undefined,
   }, {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -175,6 +203,15 @@ function jsonLd(p, desc, img) {
       { '@type': 'ListItem', position: 3, name: meta.title, item: p.url },
     ],
   }];
+  // A "## Questions and answers" section becomes FAQPage data: the same
+  // questions and answers that are visible on the page, nothing added.
+  const qa = faq(body);
+  if (qa.length) graph.push({
+    '@type': 'FAQPage',
+    '@id': p.url + '#faq',
+    mainEntity: qa.map(x => ({ '@type': 'Question', name: x.q,
+      acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+  });
   // ![alt](/posts/videos/x.mp4#portrait "caption") — the poster sits beside it as x.jpg.
   const v = body.match(/!\[([^\]]*)\]\((\/posts\/videos\/[^)\s#]+\.(?:mp4|webm))[^)\s]*(?:\s+"([^"]*)")?\)/);
   if (v) graph.push({
@@ -197,11 +234,16 @@ posts.forEach(p => {
   // page and the share card keep the author's own title.
   const title = `${meta.seo_title || meta.title} — FastAIAgent`;
   const desc = (meta.summary || '').replace(/\s+/g, ' ').trim();
+  // `seo_description:` is the snippet under a search result. Google cuts it near
+  // 160 characters, and `summary` (the card blurb and the share-card text) is
+  // usually longer and written as a hook, so a post can give search its own.
+  const sdesc = (meta.seo_description || desc).replace(/\s+/g, ' ').trim();
+  if (meta.seo_description && sdesc.length > 160) throw new Error(`seo_description is ${sdesc.length} characters, over 160: ` + p.slug);
   const img = meta.cover ? SITE + meta.cover.replace(/^\./, '') : `${SITE}/assets/social-default.jpg`;  // SVG is not rendered by social scrapers
 
   const head = [
     `<title>${esc2(title)}</title>`,
-    `<meta name="description" content="${esc2(desc)}">`,
+    `<meta name="description" content="${esc2(sdesc)}">`,
     `<link rel="canonical" href="${p.url}">`,
     `<meta property="og:type" content="article">`,
     `<meta property="og:title" content="${esc2(meta.title)}">`,
@@ -218,7 +260,7 @@ posts.forEach(p => {
     `<meta name="twitter:image" content="${esc2(img)}">`,
     `<meta property="og:image:alt" content="${esc2(meta.title)}">`,
     p.updated > p.date ? `<meta property="article:modified_time" content="${p.updated.toISOString()}">` : '',
-    `<script type="application/ld+json">${jsonLd(p, desc, img)}</script>`,
+    `<script type="application/ld+json">${jsonLd(p, sdesc, img)}</script>`,
   ].filter(Boolean).join('\n');
 
   // Pre-rendered article, hidden as soon as we know scripting is on, so a

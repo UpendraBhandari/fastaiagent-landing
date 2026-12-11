@@ -5,7 +5,11 @@ date: Dec 11, 2026
 tag: AI Evals
 topics: Evaluation
 summary: An eval is a dataset, a scorer and a result. Build all three for a support agent — six test cases, built-in scorers, one scorer of your own, and a scorecard that tells a wrong answer from a crash. Runs in minutes, no API key needed.
+seo_description: AI evals tutorial in Python: build a dataset, scorers and a scorecard for an AI agent with the open-source FastAIAgent SDK. Runs offline, no API key.
+keywords: AI evals tutorial, AI agent evaluation, LLM evals, eval dataset, custom scorer, Python
 author: Upendra Bhandari
+cover: ./posts/images/ai-evals-tutorial-part-1-first-eval-cover.jpg
+hero: false
 series: AI Evals Tutorial
 part: 1
 parts: 4
@@ -79,7 +83,7 @@ It prints:
 You can get a refund within 30 days of delivery, with the receipt.
 ```
 
-## Step 2: The dataset
+## Step 2: Build the eval dataset
 
 A dataset is a list of cases. Each case has an `input` and, usually, an `expected`. Save these six as `cases.jsonl`, one JSON object per line:
 
@@ -94,7 +98,7 @@ A dataset is a list of cases. Each case has an `input` and, usually, an `expecte
 
 Notice that `expected` is not the full answer. It is the fact the answer must contain, which keeps the test honest when the wording changes. `evaluate()` also accepts a CSV file or a plain Python list of dicts.
 
-## Step 3: Run the eval
+## Step 3: Run your first eval
 
 Save this as `first_eval.py`:
 
@@ -163,7 +167,7 @@ Two different problems, and the scorecard keeps them apart.
 
 Now look at the second line. The two-months refund question passed. Keep that in mind for Step 5.
 
-## Step 4: Add more scorers
+## Step 4: Add built-in scorers
 
 One scorer checks one thing. A real eval runs several. Save this as `more_scorers.py`:
 
@@ -201,7 +205,7 @@ errored: 1/6 cases infrastructure-failed and were NOT scored
 
 Each scorer gets its own line, so you can see which check is failing. The built-in scorers you can pass by name are `exact_match`, `contains`, `json_valid`, `regex_match`, `length_between`, `latency` and `cost_under`. All of them are plain code: free, instant, and the same verdict every time.
 
-## Step 5: Write your own scorer
+## Step 5: Write a custom scorer
 
 Here is what the agent said to the customer who bought a jacket two months ago:
 
@@ -291,7 +295,7 @@ You have now seen all four outcomes a check can have:
 
 Only the first two are verdicts, and only verdicts count in a pass rate. The last line of `run_evals.py` writes every verdict to `results.json`, so you can keep it or compare it with the next run.
 
-## Step 6: Swap in a real model
+## Step 6: Evaluate a real model
 
 Nothing in the eval depends on the scripted model. To test a real one, set `OPENAI_API_KEY` and change the agent's model:
 
@@ -311,6 +315,24 @@ Use any model your provider serves. The dataset, the scorers and `evaluate()` st
 
 Run against a real model, all six cases pass. That is what a first eval usually looks like: the easy cases hold. The failures a real model produces are subtler than a scripted "we ship worldwide" — a reply that is polite and against policy, a right answer reached by calling the wrong tool. Code scorers cannot see those.
 
+## Questions and answers
+
+### What is an eval for an AI agent?
+
+An eval is a test for an AI agent. It has a dataset of inputs with what a good answer must contain, one or more scorers that check each answer, and a result that reports how many checks held.
+
+### How many test cases does a first eval need?
+
+This tutorial starts with six. Begin with a few cases you have read yourself, then add one each time the agent gets something wrong.
+
+### What is the difference between a failed case and an errored case?
+
+A failed case got an answer and the answer was wrong. An errored case got no answer, for example because the model call timed out. Errored cases are not scored, so they count neither for nor against the pass rate.
+
+### Do you need an API key to run AI evals?
+
+Not to learn how. This tutorial uses a scripted stand-in model, `FunctionModel`, so everything runs offline. Testing a real model is a one-line change.
+
 ## What you built
 
 - An agent with a written policy.
@@ -321,3 +343,5 @@ Run against a real model, all six cases pass. That is what a first eval usually 
 [Part 2](/blog/ai-evals-tutorial-part-2-llm-as-a-judge/) covers what code cannot grade: **LLM-as-a-judge**, how to write the judge's prompt, and how to check the judge against people before you trust it.
 
 The reference for everything used here is in the [evaluation docs](https://docs.fastaiagent.net/evaluation/). For the argument behind testing agents at all, read [Why ship an agent without evals?](/blog/ship-an-agent-without-evals/).
+
+All four parts are on the [AI Evals Tutorial](/blog/topic/ai-evals-tutorial/) page.

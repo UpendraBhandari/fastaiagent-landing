@@ -18,6 +18,12 @@ window.FA_SERIES = {
       "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
       "part": 3,
       "of": 4
+    },
+    {
+      "slug": "ai-evals-tutorial-part-4-evals-in-ci",
+      "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
+      "part": 4,
+      "of": 4
     }
   ],
   "The Evaluation Series": [
@@ -104,6 +110,23 @@ window.FA_SERIES = {
   ]
 };
 window.FA_RELATED = {
+  "ai-evals-tutorial-part-4-evals-in-ci": [
+    {
+      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
+      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
+      "tag": "AI Evals"
+    },
+    {
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "ai-evals-tutorial-part-1-first-eval",
+      "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
+      "tag": "AI Evals"
+    }
+  ],
   "ai-evals-tutorial-part-3-tool-calls-retrieval": [
     {
       "slug": "ai-evals-tutorial-part-1-first-eval",
@@ -123,6 +146,11 @@ window.FA_RELATED = {
   ],
   "ai-evals-tutorial-part-2-llm-as-a-judge": [
     {
+      "slug": "ai-evals-tutorial-part-4-evals-in-ci",
+      "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
+      "tag": "AI Evals"
+    },
+    {
       "slug": "how-many-answers-has-anyone-read",
       "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
       "tag": "Evaluation"
@@ -130,11 +158,6 @@ window.FA_RELATED = {
     {
       "slug": "evaluation-part-2-after-it-ships",
       "title": "Tests Passed. Production Is Different.",
-      "tag": "Evaluation"
-    },
-    {
-      "slug": "evaluation-part-1-before-it-ships",
-      "title": "A Prompt Change Is About to Ship. Should It?",
       "tag": "Evaluation"
     }
   ],
@@ -145,14 +168,14 @@ window.FA_RELATED = {
       "tag": "AI Evals"
     },
     {
+      "slug": "ai-evals-tutorial-part-4-evals-in-ci",
+      "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
+      "tag": "AI Evals"
+    },
+    {
       "slug": "online-evaluation-policies",
       "title": "Your Evals Test the Dataset. Production Tests the Agent.",
       "tag": "Online Evaluation"
-    },
-    {
-      "slug": "ship-an-agent-without-evals",
-      "title": "You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?",
-      "tag": "Evaluation"
     }
   ],
   "eu-ai-act-requirements-for-ai-agents": [
@@ -179,13 +202,13 @@ window.FA_RELATED = {
       "tag": "Online Evaluation"
     },
     {
-      "slug": "evaluation-part-2-after-it-ships",
-      "title": "Tests Passed. Production Is Different.",
-      "tag": "Evaluation"
+      "slug": "ai-evals-tutorial-part-4-evals-in-ci",
+      "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
+      "tag": "AI Evals"
     },
     {
-      "slug": "ship-an-agent-without-evals",
-      "title": "You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?",
+      "slug": "evaluation-part-2-after-it-ships",
+      "title": "Tests Passed. Production Is Different.",
       "tag": "Evaluation"
     }
   ],
@@ -259,6 +282,11 @@ window.FA_RELATED = {
   ],
   "evaluation-part-2-after-it-ships": [
     {
+      "slug": "ai-evals-tutorial-part-4-evals-in-ci",
+      "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
+      "tag": "AI Evals"
+    },
+    {
       "slug": "online-evaluation-policies",
       "title": "Your Evals Test the Dataset. Production Tests the Agent.",
       "tag": "Online Evaluation"
@@ -267,14 +295,14 @@ window.FA_RELATED = {
       "slug": "ship-an-agent-without-evals",
       "title": "You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?",
       "tag": "Evaluation"
-    },
-    {
-      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
-      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
-      "tag": "AI Evals"
     }
   ],
   "evaluation-part-1-before-it-ships": [
+    {
+      "slug": "ai-evals-tutorial-part-4-evals-in-ci",
+      "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
+      "tag": "AI Evals"
+    },
     {
       "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
       "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
@@ -284,11 +312,6 @@ window.FA_RELATED = {
       "slug": "strong-model-reads-balance-sheet-wrong",
       "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
       "tag": "Evaluation"
-    },
-    {
-      "slug": "ai-evals-tutorial-part-1-first-eval",
-      "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
-      "tag": "AI Evals"
     }
   ],
   "guarded-at-the-edge": [
@@ -327,6 +350,11 @@ window.FA_RELATED = {
   ],
   "online-evaluation-policies": [
     {
+      "slug": "ai-evals-tutorial-part-4-evals-in-ci",
+      "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
+      "tag": "AI Evals"
+    },
+    {
       "slug": "ai-evals-tutorial-part-1-first-eval",
       "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
       "tag": "AI Evals"
@@ -335,11 +363,6 @@ window.FA_RELATED = {
       "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
       "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
       "tag": "AI Evals"
-    },
-    {
-      "slug": "five-real-cases-in-a-hundred-tests-out",
-      "title": "Five real cases in. A hundred tests out.",
-      "tag": "Evaluation"
     }
   ],
   "how-many-answers-has-anyone-read": [
@@ -497,6 +520,11 @@ window.FA_RELATED = {
   ],
   "agent-framework-is-not-a-harness": [
     {
+      "slug": "ai-evals-tutorial-part-4-evals-in-ci",
+      "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
+      "tag": "AI Evals"
+    },
+    {
       "slug": "every-production-failure-becomes-a-test",
       "title": "Every Production Failure Should Become a Test. One Click.",
       "tag": "Agent Replay"
@@ -505,14 +533,14 @@ window.FA_RELATED = {
       "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
       "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
       "tag": "AI Evals"
-    },
-    {
-      "slug": "ai-evals-tutorial-part-1-first-eval",
-      "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
-      "tag": "AI Evals"
     }
   ],
   "strong-model-reads-balance-sheet-wrong": [
+    {
+      "slug": "ai-evals-tutorial-part-4-evals-in-ci",
+      "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
+      "tag": "AI Evals"
+    },
     {
       "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
       "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
@@ -521,11 +549,6 @@ window.FA_RELATED = {
     {
       "slug": "evaluation-part-2-after-it-ships",
       "title": "Tests Passed. Production Is Different.",
-      "tag": "Evaluation"
-    },
-    {
-      "slug": "evaluation-part-1-before-it-ships",
-      "title": "A Prompt Change Is About to Ship. Should It?",
       "tag": "Evaluation"
     }
   ],
@@ -548,6 +571,11 @@ window.FA_RELATED = {
   ],
   "ship-an-agent-without-evals": [
     {
+      "slug": "ai-evals-tutorial-part-4-evals-in-ci",
+      "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
+      "tag": "AI Evals"
+    },
+    {
       "slug": "ai-evals-tutorial-part-1-first-eval",
       "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
       "tag": "AI Evals"
@@ -556,11 +584,6 @@ window.FA_RELATED = {
       "slug": "evaluation-part-2-after-it-ships",
       "title": "Tests Passed. Production Is Different.",
       "tag": "Evaluation"
-    },
-    {
-      "slug": "online-evaluation-policies",
-      "title": "Your Evals Test the Dataset. Production Tests the Agent.",
-      "tag": "Online Evaluation"
     }
   ],
   "your-agent-shouldnt-decide-alone": [
@@ -660,9 +683,9 @@ window.FA_RELATED = {
       "tag": "Observability"
     },
     {
-      "slug": "evaluation-part-2-after-it-ships",
-      "title": "Tests Passed. Production Is Different.",
-      "tag": "Evaluation"
+      "slug": "ai-evals-tutorial-part-4-evals-in-ci",
+      "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
+      "tag": "AI Evals"
     }
   ],
   "done-complaining-heres-what-im-shipping": [
@@ -687,7 +710,7 @@ window.FA_TOPICS = {
   "Evaluation": {
     "slug": "evaluation",
     "name": "AI agent evaluation",
-    "count": 10
+    "count": 11
   },
   "Guardrails": {
     "slug": "guardrails",
@@ -707,7 +730,7 @@ window.FA_TOPICS = {
   "AI Evals": {
     "slug": "ai-evals-tutorial",
     "name": "AI Evals Tutorial",
-    "count": 3
+    "count": 4
   },
   "Online Evaluation": {
     "slug": "online-evaluation",

@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Share-card template for posts that have no cover image.
+     Render at 1200x630 with headless Chrome, then convert to JPEG:
+
+       python3 -m http.server 8787 &
+       "$CHROME" --headless --disable-gpu --hide-scrollbars --window-size=1200,630 \
+         --virtual-time-budget=6000 --screenshot=card.png \
+         "http://127.0.0.1:8787/tools/share-card.html?kicker=AI%20Evals%20Tutorial%20%C2%B7%20Part%201%20of%204&title=Write%20Your%20First%20Eval%20for%20an%20AI%20Agent&foot=pip%20install%20fastaiagent"
+       sips -s format jpeg -s formatOptions 88 card.png --out posts/images/<slug>-cover.jpg
+
+     Then set `cover:` on the post, with `hero: false` so the card is used for the
+     blog card and link previews but not shown above the article. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Share card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#08080c}
+  .card{position:relative;box-sizing:border-box;width:1200px;height:630px;padding:64px 72px;display:flex;flex-direction:column;
+        background:radial-gradient(900px 520px at 88% -10%,rgba(0,212,255,.20),transparent 62%),
+                   radial-gradient(700px 420px at -6% 112%,rgba(0,136,170,.22),transparent 60%),#08080c;color:#eef2f5}
+  .card:after{content:"";position:absolute;inset:0;border:1px solid #1f242c;pointer-events:none}
+  .brand{display:flex;align-items:center;gap:14px;font:600 26px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em}
+  .brand img{width:44px;height:44px;border-radius:11px;border:1px solid #1f242c}
+  .kicker{margin-top:auto;font:500 22px 'Geist Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#00d4ff}
+  h1{margin:22px 0 0;font:700 76px/1.02 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;max-width:1010px}
+  h1.long{font-size:64px}
+  .foot{margin-top:38px;display:flex;justify-content:space-between;align-items:center;font:400 21px 'Geist Mono',ui-monospace,monospace;color:#9ea8b3}
+  .foot span:first-child{padding:9px 16px;border:1px solid #1f242c;border-radius:10px;background:#0e1014;color:#eef2f5}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand"><img src="/assets/logo-dark.svg" alt="">FastAIAgent</div>
+  <div class="kicker" id="kicker"></div>
+  <h1 id="title"></h1>
+  <div class="foot"><span id="foot"></span><span>fastaiagent.net</span></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const set = (id, v) => { document.getElementById(id).textContent = v || ''; };
+  set('kicker', q.get('kicker')); set('title', q.get('title')); set('foot', q.get('foot') || 'pip install fastaiagent');
+  if ((q.get('title') || '').length > 44) document.getElementById('title').className = 'long';
+</script>
+</body>
+</html>

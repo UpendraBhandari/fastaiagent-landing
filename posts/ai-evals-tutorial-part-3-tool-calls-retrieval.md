@@ -5,7 +5,11 @@ date: Dec 11, 2026
 tag: AI Evals
 topics: Evaluation
 summary: An agent that uses tools can give the right answer the wrong way. Here a text check passes all five cases, scoring the tool calls and their arguments fails two, and running the eval five times finds a third. Then score retrieval, to tell a search that found the wrong passage from an answer that ignored the right one.
+seo_description: Evaluate AI agent tool calls, trajectories and RAG retrieval in Python: trajectory scorers, context recall, faithfulness and repeated runs, step by step.
+keywords: tool call evaluation, agent trajectory evaluation, RAG evaluation, faithfulness, context recall, AI evals tutorial
 author: Upendra Bhandari
+cover: ./posts/images/ai-evals-tutorial-part-3-tool-calls-retrieval-cover.jpg
+hero: false
 series: AI Evals Tutorial
 part: 3
 parts: 4
@@ -118,7 +122,7 @@ lookup_order {'order_id': '1234'} -> shipped
 
 The first line is the answer. The second is how the agent got there. `result.tool_calls` records every tool call with its arguments and its output. That list is called the agent's **trajectory**, and it is what this part scores.
 
-## Step 2: Say what the agent should do
+## Step 2: Write the expected tool calls into the dataset
 
 A case in Part 1 said what the answer must contain. A case can also say what the agent must do. Save these five as `tool_cases.jsonl`:
 
@@ -138,7 +142,7 @@ There are three new fields:
 
 The last case has none of them. "When are you open?" needs no tool, so there is nothing to check.
 
-## Step 3: Score the tool calls and the path
+## Step 3: Score tool calls and the agent's trajectory
 
 Save this as `tool_eval.py`:
 
@@ -211,7 +215,7 @@ One thing to know about these four scorers. The score is the fraction that match
 
 The script has three mistakes in it. The scorecard found two. Step 5 finds the third.
 
-## Step 4: Score retrieval
+## Step 4: Score RAG retrieval
 
 Many agents answer from documents. They search first, then write the answer from what the search returned. Two things can go wrong, and they need different fixes: the search returns the wrong passage, or the answer says something the passage does not.
 
@@ -415,6 +419,24 @@ The script fakes this with a counter. A real model does not keep count, which is
 
 Five runs is a common start. Repeating costs five times the model calls, so save it for nightly runs and releases. Choose the rate each case must reach by what it protects. For a fact about a customer's order, anything under 5/5 is a defect.
 
+## Questions and answers
+
+### How do you evaluate the tool calls an AI agent makes?
+
+Record the tool calls of each run and compare them with what the test case expects: which tools, in what order, with which arguments, and in how many steps. A check on the final answer cannot see a wrong tool call.
+
+### What is trajectory evaluation?
+
+The trajectory is the list of tool calls an agent made, with their arguments and outputs. Trajectory evaluation scores that list as well as the final answer.
+
+### How do you evaluate RAG retrieval?
+
+Score two things separately. Context recall asks whether the retrieved passages hold the facts of a reference answer: if not, fix the search. Faithfulness asks whether the answer says only what the passages say: if not, fix the agent.
+
+### Why run each eval case more than once?
+
+An agent on a real model does not behave the same way on every run. Running each case several times gives a pass rate per case, which separates a case that always fails from one that fails some of the time.
+
 ## What you built
 
 - An agent with two tools, and a record of every call it makes.
@@ -423,6 +445,8 @@ Five runs is a common start. Repeating costs five times the model calls, so save
 - A retrieval eval that tells a search problem from an answer problem.
 - A loop that runs every case five times and reports a pass rate for each.
 
-Part 4 takes all of this out of your terminal: **evals in CI with pytest**, a quality gate that fails the build, a baseline to compare each run against, and how to turn a failure from production into a test case.
+[Part 4](/blog/ai-evals-tutorial-part-4-evals-in-ci/) takes all of this out of your terminal: **evals in CI with pytest**, a quality gate that fails the build, a baseline to compare each run against, and how to turn a failure from production into a test case.
 
 The reference for everything used here is in the [evaluation docs](https://docs.fastaiagent.net/evaluation/). For what a retrieval failure looks like in production, read [The Agent Was Right. The Data Was Wrong.](/blog/agent-was-right-data-was-wrong/).
+
+All four parts are on the [AI Evals Tutorial](/blog/topic/ai-evals-tutorial/) page.

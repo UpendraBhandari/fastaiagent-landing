@@ -35,6 +35,8 @@ Upload the contents of this folder to the root of the GitHub Pages branch.
    parts: 3                               (optional; declared series length while unfinished)
    hero: false                            (optional; cover used for card + preview only, not on the page)
    seo_title: Human-in-the-loop for AI agents  (optional; the <title> in search results, when the headline is a hook)
+   seo_description: ...                         (optional; the search snippet, 160 characters at most)
+   keywords: a, b, c                            (optional; goes into the post's structured data)
    updated: Nov 2, 2026                   (optional; when a published post is revised)
    topics: Agent Replay, Evaluation       (optional; extra topic pages to appear on, besides the tag's own)
    ---

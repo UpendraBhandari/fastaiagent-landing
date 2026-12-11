@@ -108,6 +108,25 @@ hook with no searchable words in it ("Everyone in the room said yes."); and
 `updated` (same format as `date`) when a post is revised, which sets
 dateModified and the sitemap's lastmod.
 
+`seo_description` (160 characters at most, the build rejects more) is the
+snippet under a search result; without it the snippet is `summary`, which is
+usually longer than Google shows and written as a hook. `summary` stays the card
+blurb and the share-card text either way. `keywords` (comma-separated) goes into
+the post's structured data.
+
+A section headed exactly `## Questions and answers`, with each question as a
+`### ` heading and its answer in the paragraph below, is also emitted as
+FAQPage structured data. Write the questions the way people type them into a
+search box, and answer in two or three sentences taken from the post.
+
+A title of the form `<series>, Part N: <headline>` is one line for search and
+share cards; on the page the part before the colon is set as a small lead above
+the headline, and blog cards show the headline only.
+
+A post with no cover gets the busy default share image. `tools/share-card.html`
+renders a 1200x630 title card instead (the command is in its first lines); set
+it as `cover:` with `hero: false`.
+
 Manifest order in `posts/index.js` is display order, and must be newest-first.
 The build fails loudly if it is not — this silently drifted twice before the
 guard existed.

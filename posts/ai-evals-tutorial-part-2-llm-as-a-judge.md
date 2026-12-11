@@ -5,7 +5,11 @@ date: Dec 11, 2026
 tag: AI Evals
 topics: Evaluation
 summary: Code cannot grade a reply that is polite and against policy. Build an LLM judge for a support agent, write a prompt it can answer, and check it against twelve replies a person has labelled. A vague judge agrees with the reviewer on 8 of 12. A specific one agrees on all 12.
+seo_description: LLM-as-a-judge tutorial in Python: write the judge prompt, check the LLM judge against human labels, and grade on a scale with G-Eval. Code you can run.
+keywords: LLM as a judge, LLM judge prompt, G-Eval, LLM judge validation, human labels, AI evals tutorial
 author: Upendra Bhandari
+cover: ./posts/images/ai-evals-tutorial-part-2-llm-as-a-judge-cover.jpg
+hero: false
 series: AI Evals Tutorial
 part: 2
 parts: 4
@@ -20,7 +24,7 @@ The three files from [Part 1](/blog/ai-evals-tutorial-part-1-first-eval/): `supp
 
 The judge's verdicts come from a live model. Your output will not match this page word for word, and the scores of a weak judge will move between runs. That is part of the lesson.
 
-## Step 1: A first judge
+## Step 1: Build a first LLM judge
 
 Save this as `judges.py`. Two of the imports are for later steps.
 
@@ -76,7 +80,7 @@ Run the script a few times. In four runs the first reply passed every time. The 
 
 The judge is not broken. The question is. "Good customer service" has no right answer, so the judge fills the gap with taste, and taste changes between runs.
 
-## Step 2: Write the judge's prompt
+## Step 2: Write the LLM judge prompt
 
 A judge you can trust gets three things: the rule, the evidence, and one narrow question. Add this to the end of `judges.py`:
 
@@ -113,7 +117,7 @@ Four choices in that prompt matter:
 
 `{input}` and `{output}` are filled in for each case. There is also `{expected}`, for judges that compare against a reference answer.
 
-## Step 3: Label some replies yourself
+## Step 3: Collect human labels
 
 Is the new judge any good? There is one way to know: grade some replies yourself, then see whether the judge agrees.
 
@@ -136,7 +140,7 @@ Here are twelve replies from the support agent. Each has a `label`, pass or fail
 
 Six pass and six fail. That balance matters: a judge that passes everything would score 100% on a set with no failures in it. The set also holds the awkward cases on purpose. A warm reply that breaks policy. A blunt one that is right. An honest "I don't know".
 
-## Step 4: Check the judge against the labels
+## Step 4: Check the LLM judge against human labels
 
 Now run both judges over the twelve replies and count how often each agrees with the reviewer. Save this as `check_judge.py`:
 
@@ -305,6 +309,24 @@ So why keep the code scorers? Because the judge costs something they do not:
 
 The rule that follows: let code check everything code can check, and give the judge only what is left.
 
+## Questions and answers
+
+### What is LLM-as-a-judge?
+
+LLM-as-a-judge is using one language model to grade the output of another. The judge gets the question, the answer and a rule, and returns a verdict with a reason.
+
+### How do you know an LLM judge is accurate?
+
+Label a set of answers yourself, run the judge on the same answers, and count how often it agrees with you. Count the two kinds of disagreement separately: bad answers the judge passed, and good answers it failed. Repeat the check whenever the judge's prompt or model changes.
+
+### Should an LLM judge answer pass or fail, or score on a scale?
+
+Use pass or fail when there is a rule to check. In this tutorial the pass-or-fail judge gave the same verdicts on every run. Use a scale with a rubric, as G-Eval does, for graded qualities such as tone.
+
+### What is G-Eval?
+
+G-Eval is an LLM judge that follows written evaluation steps and scores against a rubric, here on a scale of 1 to 5. The SDK maps the score onto 0 to 1 and applies a pass threshold.
+
 ## What you built
 
 - A judge with a vague question, and the evidence that it cannot be trusted.
@@ -316,3 +338,5 @@ The rule that follows: let code check everything code can check, and give the ju
 [Part 3](/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/) covers agents that use tools: scoring **the tool calls, the retrieval and the path the agent took**, not only the final answer.
 
 Writing the judge's prompt by hand works for one policy. When there are many, the prompt can be tuned against the labels automatically: see [Every eval trusts an LLM judge. Who checks the judge?](/blog/calibrate-your-llm-judge/). The reference for everything used here is in the [LLM judge docs](https://docs.fastaiagent.net/evaluation/llm-judge/).
+
+All four parts are on the [AI Evals Tutorial](/blog/topic/ai-evals-tutorial/) page.

@@ -8,6 +8,15 @@
     <atom:link href="https://fastaiagent.net/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
+      <title>AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests</title>
+      <link>https://fastaiagent.net/blog/ai-evals-tutorial-part-4-evals-in-ci/</link>
+      <guid isPermaLink="true">https://fastaiagent.net/blog/ai-evals-tutorial-part-4-evals-in-ci/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Evals only protect you if they run on every change. Write the suite as pytest tests, fail the build under a pass rate, catch regressions against a saved baseline, and run it all in GitHub Actions. Then turn a production failure into a new test case.</description>
+      <category>AI Evals</category>
+      <dc:creator>Upendra Bhandari</dc:creator>
+    </item>
+    <item>
       <title>AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took</title>
       <link>https://fastaiagent.net/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/</link>
       <guid isPermaLink="true">https://fastaiagent.net/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/</guid>

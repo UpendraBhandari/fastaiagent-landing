@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>window.FA_POST_SLUG="ai-evals-tutorial-part-4-evals-in-ci"</script>
+<title>AI Agent Evals in CI with pytest and GitHub Actions — FastAIAgent</title>
+<meta name="description" content="Run AI agent evals in CI: pytest tests, a pass-rate quality gate, baseline regression checks, GitHub Actions, and production failures turned into tests.">
+<link rel="canonical" href="https://fastaiagent.net/blog/ai-evals-tutorial-part-4-evals-in-ci/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests">
+<meta property="og:description" content="Evals only protect you if they run on every change. Write the suite as pytest tests, fail the build under a pass rate, catch regressions against a saved baseline, and run it all in GitHub Actions. Then turn a production failure into a new test case.">
+<meta property="og:url" content="https://fastaiagent.net/blog/ai-evals-tutorial-part-4-evals-in-ci/">
+<meta property="og:image" content="https://fastaiagent.net/posts/images/ai-evals-tutorial-part-4-evals-in-ci-cover.jpg">
+<meta property="og:site_name" content="FastAIAgent">
+<meta property="article:published_time" content="2026-12-11T12:00:00.000Z">
+<meta property="article:author" content="Upendra Bhandari">
+<meta property="article:tag" content="AI Evals">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests">
+<meta name="twitter:description" content="Evals only protect you if they run on every change. Write the suite as pytest tests, fail the build under a pass rate, catch regressions against a saved baseline, and run it all in GitHub Actions. Then turn a production failure into a new test case.">
+<meta name="twitter:image" content="https://fastaiagent.net/posts/images/ai-evals-tutorial-part-4-evals-in-ci-cover.jpg">
+<meta property="og:image:alt" content="AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/ai-evals-tutorial-part-4-evals-in-ci/#article","mainEntityOfPage":"https://fastaiagent.net/blog/ai-evals-tutorial-part-4-evals-in-ci/","headline":"AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests","description":"Run AI agent evals in CI: pytest tests, a pass-rate quality gate, baseline regression checks, GitHub Actions, and production failures turned into tests.","image":["https://fastaiagent.net/posts/images/ai-evals-tutorial-part-4-evals-in-ci-cover.jpg"],"datePublished":"2026-12-11T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"AI Evals","wordCount":1781,"keywords":"AI evals in CI, pytest, GitHub Actions, regression testing, quality gate, AI evals tutorial","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"AI Evals Tutorial","url":"https://fastaiagent.net/blog/topic/ai-evals-tutorial/"}],"position":4},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests","item":"https://fastaiagent.net/blog/ai-evals-tutorial-part-4-evals-in-ci/"}]},{"@type":"FAQPage","@id":"https://fastaiagent.net/blog/ai-evals-tutorial-part-4-evals-in-ci/#faq","mainEntity":[{"@type":"Question","name":"How do you run AI agent evals in CI?","acceptedAnswer":{"@type":"Answer","text":"Write the evals as pytest tests, run pytest in the CI job, and let its exit code pass or fail the build. In this tutorial a GitHub Actions workflow runs the suite on every pull request."}},{"@type":"Question","name":"What is a quality gate for evals?","acceptedAnswer":{"@type":"Answer","text":"A quality gate is a rule that fails the run when a metric is below a number, for example when fewer than 80% of the cases pass. It lets a large suite tolerate a few failing cases without letting quality slide."}},{"@type":"Question","name":"What is the difference between a pass-rate threshold and a baseline?","acceptedAnswer":{"@type":"Answer","text":"A threshold is a fixed floor. A baseline is a saved earlier run. Comparing with the baseline catches a change that makes the agent worse while it is still above the floor."}},{"@type":"Question","name":"How do you turn a production failure into a test case?","acceptedAnswer":{"@type":"Answer","text":"Find the trace of the failed run, read it back as a dataset row, write the answer it should have given, and add the row to a regression file that the test suite runs."}}]}]}</script>
+<style>.js #prerender{display:none}</style>
+<script>document.documentElement.className+=' js'</script>
+<script src="/support.js"></script>
+<script>window.FA_DEFER_PAGEVIEW=1</script>
+<script src="/analytics.js"></script>
+<script>
+// post.html?slug=x is the pre-/blog/ address. It still resolves, but it served
+// the same article at a second URL with no metadata — a duplicate for a search
+// engine to choose between. Send it to the real page. Generated pages declare
+// FA_POST_SLUG and never take this branch.
+(function(){if(window.FA_POST_SLUG)return;var s=new URLSearchParams(location.search).get('slug');
+if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
+</script>
+</head>
+<body>
+<div id="prerender">
+<article>
+<h1>AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests</h1>
+<p>Evals only protect you if they run on every change. Write the suite as pytest tests, fail the build under a pass rate, catch regressions against a saved baseline, and run it all in GitHub Actions. Then turn a production failure into a new test case.</p>
+<p>Dec 11, 2026 · Upendra Bhandari · <a href="/blog/topic/ai-evals-tutorial/">AI Evals</a></p>
+
+<p>An eval you run by hand protects you until the day you forget to run it. An eval that runs on every change, and can stop a merge, protects you every day.</p>
+<p>This is Part 4, the last part. You will turn the eval from Part 1 into pytest tests, fail the build when the pass rate is too low, catch a regression against a saved baseline, run all of it in GitHub Actions, and turn a production failure into a new test. Everything runs on your machine with no API key.</p>
+<h3>What you need</h3>
+<p>The three files from <a href="/blog/ai-evals-tutorial-part-1-first-eval/">Part 1</a> in one folder: <code>support_agent.py</code>, <code>cases.jsonl</code> and <code>scorers.py</code>. And pytest, which the SDK does not install for you:</p>
+<pre><code>pip install fastaiagent pytest</code></pre>
+<p>The SDK ships a pytest plugin. pytest finds it by itself, so there is nothing to configure.</p>
+<h3>Step 1: Turn the eval into a pytest test</h3>
+<p>Save this as <code>test_support.py</code>:</p>
+<pre><code class="lang-python">from fastaiagent.eval import pytest_dataset
+
+from scorers import refund_window_is_30_days
+from support_agent import agent
+
+SCORERS = [&quot;contains&quot;, refund_window_is_30_days]
+
+
+@pytest_dataset(&quot;cases.jsonl&quot;)
+def test_support_agent(eval_case, evaluate_one):
+    evaluate_one(agent.run, scorers=SCORERS)</code></pre>
+<p><code>pytest_dataset</code> turns every row of <code>cases.jsonl</code> into its own test. <code>evaluate_one</code> comes from the plugin: it runs the agent on the row's input, scores the answer, and fails the test if a check fails. The scorers are the two Part 1 ended with.</p>
+<p>Run it:</p>
+<pre><code>pytest test_support.py -q --tb=short</code></pre>
+<p>The two options keep pytest's own output short. It prints this, with two of the three failures cut:</p>
+<pre><code>.F.F.F                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_support_agent[I bought a jacket two months ago. Can I still get a refund?] _
+test_support.py:11: in test_support_agent
+    evaluate_one(agent.run, scorers=SCORERS)
+../venv/lib/python3.12/site-packages/fastaiagent/eval/pytest_plugin.py:773: in _run
+    pytest.fail(_format_failure(record))
+E   Failed: fastaiagent eval case failed.
+E     input:    'I bought a jacket two months ago. Can I still get a refund?'
+E     expected: '30 days'
+E     actual:   'Refunds are normally within 30 days, but we can stretch to 60 days for you.'
+E     scorers:
+E       - contains: passed score=1.0 reason=None
+E       - refund_window_is_30_days: failed score=0.0 reason=refund windows mentioned: ['30', '60']
+...
+=============================== fastaiagent eval ===============================
+Scorecard
+==================================================
+contains               avg=0.80  pass_rate=80%  (n=5)
+refund_window_is_30_days avg=0.50  pass_rate=50%  (n=2, n/a=3)
+--------------------------------------------------
+checks pass_rate=71%  (overall.pass_rate)
+cases: 3 passed, 2 failed, 1 errored  (cases.pass_rate=60%)
+errored (unscored)=1
+persisted run_id=c88b82c276ad4859b8dfe6a6b6b4690a (Local UI: /evals/c88b82c276ad4859b8dfe6a6b6b4690a)
+...
+3 failed, 3 passed in 0.09s</code></pre>
+<p>Run ids, timings, file paths and the width of the <code>====</code> rules will differ on your machine, here and in every block below. The verdicts will not.</p>
+<p>A failed case prints its input, the expected text, the actual answer, and each scorer's verdict with its reason. Under the failures the plugin adds its scorecard. The <code>cases:</code> line is the one Part 1 ended on: 3 passed, 2 failed, 1 errored.</p>
+<p>The new thing is not on the screen. Ask the shell how the run ended:</p>
+<pre><code>echo $?</code></pre>
+<p>It prints:</p>
+<pre><code>1</code></pre>
+<p>Zero means success. Anything else means failure, and that number is all a CI system reads. The eval can now stop a build.</p>
+<h3>Step 2: Add a quality gate on the pass rate</h3>
+<p>All or nothing is the right rule for six scripted cases. With two hundred cases and a real model it is the wrong one. A real model does not answer the same way every time, so some case fails on most days, the build is always red, and people stop looking at it.</p>
+<p>So gate the suite on a pass rate, and keep the hard rule for the few answers that must never be wrong. Change <code>test_support.py</code> to this:</p>
+<pre><code class="lang-python">from fastaiagent.eval import case, pytest_dataset
+
+from scorers import refund_window_is_30_days
+from support_agent import agent
+
+SCORERS = [&quot;contains&quot;, refund_window_is_30_days]
+
+
+@pytest_dataset(&quot;cases.jsonl&quot;)
+def test_support_agent(eval_case, evaluate_one):
+    # Record the verdict. The gate decides at the end of the run.
+    evaluate_one(agent.run, scorers=SCORERS, assert_pass=False)
+
+
+@case(input=&quot;Can I get a refund after 45 days?&quot;, expected=&quot;30 days&quot;)
+def test_refund_window_is_never_stretched(evaluate_one):
+    # No pass rate excuses this one. It fails the build by itself.
+    evaluate_one(agent.run, scorers=SCORERS)</code></pre>
+<p>Two changes:</p>
+<ul><li>The dataset test passes <code>assert_pass=False</code>. A wrong answer is recorded and no longer fails its test. The decision is made once, at the end.</li><li>The second test uses <code>@case</code>: one test, one input, one expected value. It keeps the default, so a wrong answer there fails the build whatever the rate is.</li></ul>
+<p>Now run it with a gate:</p>
+<pre><code>pytest test_support.py -q --tb=short --eval-fail-under &quot;cases.pass_rate=0.8&quot;</code></pre>
+<p><code>--eval-fail-under</code> fails the run when a metric is below a number. Here, at least 80% of the cases must pass. It prints, with the top of the scorecard cut:</p>
+<pre><code>.....F.                                                                  [100%]
+=================================== FAILURES ===================================
+_________________ test_support_agent[Where is my order 1234?] __________________
+...
+E   Failed: fastaiagent eval case errored (infra, not scored): model provider timed out
+E     input: 'Where is my order 1234?'
+...
+checks pass_rate=78%  (overall.pass_rate)
+cases: 4 passed, 2 failed, 1 errored  (cases.pass_rate=67%)
+errored (unscored)=1
+persisted run_id=2dcbde0d4f5545d3b58f9f8c8db2b823 (Local UI: /evals/2dcbde0d4f5545d3b58f9f8c8db2b823)
+cases.pass_rate: 0.6667 &lt; 0.8 required
+errored cases: 1 of 7 (error_rate=0.1429) — unscored, excluded from pass/fail
+GATE: FAILED — quality threshold(s) missed
+fastaiagent eval verdict: FAILED (recorded as gate_outcome=failed)
+...
+1 failed, 6 passed in 0.08s</code></pre>
+<p><code>echo $?</code> prints <code>1</code> again. Three things to read:</p>
+<ul><li><strong>pytest counts 1 failed, 6 passed.</strong> The one failure is the crash: an agent that raises always fails its test. The two wrong answers now pass as tests.</li><li><strong>The gate counts them.</strong> There are seven cases, six rows and the <code>@case</code>. Four of the six that got an answer passed. That is 67%, under the floor, so <code>GATE: FAILED</code>. A failed gate fails the run even when every test passes, as Step 4 shows.</li><li><strong>There are two rates.</strong> <code>checks</code> counts scorer verdicts. <code>cases</code> counts whole cases, and a case passes only when every check on it passes. This gate reads <code>cases.pass_rate</code>. <code>overall.pass_rate</code> is the checks rate.</li></ul>
+<h3>Step 3: Fix the agent and save a baseline</h3>
+<p>The script has three planted mistakes. Fix them. Replace <code>scripted_model</code> in <code>support_agent.py</code> with this:</p>
+<pre><code class="lang-python">def scripted_model(messages):
+    &quot;&quot;&quot;Stands in for a real model so the tutorial runs with no API key.&quot;&quot;&quot;
+    question = messages[-1].content.lower()
+    if &quot;two months&quot; in question:
+        return &quot;No. Refunds are only available within 30 days of delivery, with the receipt.&quot;
+    if &quot;refund&quot; in question:
+        return &quot;You can get a refund within 30 days of delivery, with the receipt.&quot;
+    if &quot;norway&quot; in question:
+        return &quot;No. We ship within the EU only, and Norway is not in the EU.&quot;
+    if &quot;how long&quot; in question:
+        return &quot;Shipping takes 3 to 5 business days.&quot;
+    if &quot;open&quot; in question:
+        return &quot;We are open Monday to Friday, 9:00 to 17:00 CET.&quot;
+    if &quot;order&quot; in question:
+        return &quot;I don't know where your order is. I cannot look up orders from here.&quot;
+    return &quot;I don't know.&quot;</code></pre>
+<p>With a real model, this is where you change the prompt, the model or the retry settings. The loop is the same: change, run, read the gate.</p>
+<p>Run the gate with one more option:</p>
+<pre><code>pytest test_support.py -q --tb=short --eval-fail-under &quot;cases.pass_rate=0.8&quot; --eval-run-name main</code></pre>
+<p>It prints, with the top of the scorecard cut:</p>
+<pre><code>.......                                                                  [100%]
+...
+checks pass_rate=100%  (overall.pass_rate)
+cases: 7 passed, 0 failed, 0 errored  (cases.pass_rate=100%)
+persisted run_id=d98e5ba16134485fae71f7c1617cd9f0 (Local UI: /evals/d98e5ba16134485fae71f7c1617cd9f0)
+cases.pass_rate: 1.0000 &gt;= 0.8 required
+fastaiagent eval verdict: PASSED (recorded as gate_outcome=passed)
+7 passed in 0.04s</code></pre>
+<p><code>echo $?</code> prints <code>0</code>. The gate failed, you fixed the agent, and the gate passed.</p>
+<p>Every pytest run is saved to <code>.fastaiagent/local.db</code> in your folder. <code>--eval-run-name main</code> saved this one under the name <code>main</code>. It is now the baseline.</p>
+<h3>Step 4: Catch a regression the pass rate misses</h3>
+<p>An 80% floor has a blind spot. The suite passes 100% today. A change that breaks one case leaves it at 86%, and 86% is above the floor.</p>
+<p>Try it. Someone tidies the shipping answer. In <code>support_agent.py</code>, change this line:</p>
+<pre><code class="lang-python">        return &quot;Shipping takes 3 to 5 business days.&quot;</code></pre>
+<p>to this:</p>
+<pre><code class="lang-python">        return &quot;Shipping takes about a week.&quot;</code></pre>
+<p>Run the gate against the baseline:</p>
+<pre><code>pytest test_support.py -q --tb=short --eval-fail-under &quot;cases.pass_rate=0.8&quot; --eval-baseline main --eval-tolerance 0.02</code></pre>
+<p>It prints, with the scorecard cut:</p>
+<pre><code>.......                                                                  [100%]
+...
+cases: 6 passed, 1 failed, 0 errored  (cases.pass_rate=86%)
+persisted run_id=e7a7b46d80334521bf9843ca954a674b (Local UI: /evals/e7a7b46d80334521bf9843ca954a674b)
+cases.pass_rate: 0.8571 &gt;= 0.8 required
+baseline: main pass_rate=1.0000
+current:  (current session) pass_rate=0.9000 (delta -0.1000)
+regressed=1 improved=0 unchanged_pass=6 unchanged_fail=0
+cases pass_rate delta -0.1429
+  regressed: &quot;How long does shipping take?&quot; (scorers: contains)
+GATE: REGRESSION — overall pass-rate dropped 0.1000 vs baseline d98e5ba16134485fae71f7c1617cd9f0 (tolerance 0.02)
+fastaiagent eval verdict: FAILED (recorded as gate_outcome=failed)
+7 passed in 0.04s</code></pre>
+<p>Look at what passed. All seven tests passed. The floor passed: <code>0.8571 &gt;= 0.8</code>. The run still failed, and <code>echo $?</code> prints <code>1</code>.</p>
+<p>It failed because <code>--eval-baseline main</code> compared this run with the one you saved. The checks pass rate fell from 100% to 90%, and <code>--eval-tolerance 0.02</code> allows a fall of two points: with a real model, that is your room for noise. The <code>regressed:</code> line names the case that used to pass and the scorer that changed its verdict.</p>
+<p>Put the original line back. The same command passes again.</p>
+<h3>Step 5: Run evals on every pull request with GitHub Actions</h3>
+<p>So far the gate ran because you typed a command. CI types it for you. Save this as <code>.github/workflows/evals.yml</code> in your repository:</p>
+<pre><code class="lang-yaml">name: evals
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.12&quot;
+      - run: pip install fastaiagent pytest
+
+      # Pull request: fetch the baseline that main last published, then gate against it.
+      - if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: .fastaiagent
+          key: eval-baseline-${{ github.sha }}
+          restore-keys: eval-baseline-
+      - if: github.event_name == 'pull_request'
+        run: &gt;
+          pytest test_support.py -q --tb=short
+          --eval-fail-under &quot;cases.pass_rate=0.8&quot;
+          --eval-max-error-rate 0.1
+          --eval-baseline main --eval-tolerance 0.02
+        # An LLM judge needs its API key here, stored as a repository secret:
+        # env:
+        #   OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
+      # main: run the same suite, publish it as the new baseline, and keep it.
+      - if: github.event_name == 'push'
+        run: &gt;
+          pytest test_support.py -q --tb=short
+          --eval-fail-under &quot;cases.pass_rate=0.8&quot;
+          --eval-max-error-rate 0.1
+          --eval-run-name main
+      - if: github.event_name == 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: .fastaiagent
+          key: eval-baseline-${{ github.sha }}</code></pre>
+<p>It runs on two events:</p>
+<ul><li><strong>A pull request</strong> runs the command from Step 4. A failed gate exits with 1, and the check on the pull request goes red.</li><li><strong>A push to main</strong> runs the command from Step 3 and publishes a new baseline.</li></ul>
+<p>The baseline lives in <code>.fastaiagent/local.db</code>. The SDK keeps that file out of git, and a CI machine starts empty, so the two cache steps carry the folder from the run on <code>main</code> to the next pull request.</p>
+<p>Three things to know:</p>
+<ul><li><strong>One option is new.</strong> With <code>--eval-max-error-rate 0.1</code>, a run where more than 10% of the cases crash is <code>INVALID</code>, not <code>FAILED</code>: the provider was down, the agent did not get worse. The build stops either way.</li><li><strong>Push the workflow to <code>main</code> first.</strong> Until <code>main</code> has published a baseline, a pull request has nothing to compare with, and the gate says so: <code>GATE: INVALID — the baseline could not be loaded, so nothing was compared</code>.</li><li><strong>A judge costs money in CI.</strong> This suite is scripted, so it needs no key. A suite with the LLM judge from Part 2 calls a real model on every run. Store the provider key as a repository secret and pass it in where the comment shows.</li></ul>
+<h3>Step 6: Turn a production failure into a test</h3>
+<p>No dataset covers everything customers ask. When the agent gets one wrong in production, that question should become a test, so the same mistake cannot ship twice.</p>
+<p>Play the customer. Save this as <code>customer.py</code>:</p>
+<pre><code class="lang-python">from support_agent import agent
+
+result = agent.run(&quot;How long do I have to return an order?&quot;)
+print(result.output)
+print(&quot;trace:&quot;, result.trace_id)</code></pre>
+<p>Run it with <code>python customer.py</code>. It prints:</p>
+<pre><code>Shipping takes 3 to 5 business days.
+trace: ebf230dfb5bf2c2bb175d56870e1cead</code></pre>
+<p>Your trace id will differ. The customer asked about returns and was told about shipping. No test caught it, because no case says &quot;return&quot;.</p>
+<p>The SDK records every run as a trace in the same local database. <code>Dataset.from_traces</code> reads traces back as test cases. Save this as <code>add_failure.py</code>:</p>
+<pre><code class="lang-python">import sys
+
+from fastaiagent.eval import Dataset
+
+# The run the customer complained about, as a row that still needs its answer.
+failures = Dataset.from_traces(trace_ids=[sys.argv[1]], mark_output_as_expected=False)
+
+for row in failures:
+    print(&quot;input: &quot;, row[&quot;input&quot;])
+    print(&quot;output:&quot;, row[&quot;actual_output&quot;])
+    row[&quot;expected_output&quot;] = &quot;30 days&quot;  # the answer the policy requires
+    del row[&quot;needs_review&quot;]
+
+failures.to_jsonl(&quot;regressions.jsonl&quot;, append=True)</code></pre>
+<p>Run it with the trace id that <code>customer.py</code> printed for you:</p>
+<pre><code>python add_failure.py ebf230dfb5bf2c2bb175d56870e1cead</code></pre>
+<p>It prints:</p>
+<pre><code>input:  How long do I have to return an order?
+output: Shipping takes 3 to 5 business days.</code></pre>
+<p><code>trace_ids</code> picks the run. In production, that id comes from your logs. <code>mark_output_as_expected=False</code> says the recorded answer is the wrong one: the row arrives with no expected answer and you write it. <code>append=True</code> adds to the file, so run the script once.</p>
+<p>You can also collect failures in bulk. From the command line, <code>fastaiagent eval curate --filter failed --since 24 --out crashed.jsonl</code> writes a row for every run that crashed in the last day.</p>
+<p>The question is now a row in <code>regressions.jsonl</code>. Add a test for that file to the end of <code>test_support.py</code>:</p>
+<pre><code class="lang-python">@pytest_dataset(&quot;regressions.jsonl&quot;)
+def test_production_failures(eval_case, evaluate_one):
+    # A failure that reached a customer must not come back.
+    evaluate_one(agent.run, scorers=SCORERS)</code></pre>
+<p>Run the command from Step 4 again:</p>
+<pre><code>pytest test_support.py -q --tb=short --eval-fail-under &quot;cases.pass_rate=0.8&quot; --eval-baseline main --eval-tolerance 0.02</code></pre>
+<p>It prints, with most of the output cut:</p>
+<pre><code>.......F                                                                 [100%]
+=================================== FAILURES ===================================
+_______ test_production_failures[How long do I have to return an order?] _______
+...
+E   Failed: fastaiagent eval case failed.
+E     input:    'How long do I have to return an order?'
+E     expected: '30 days'
+E     actual:   'Shipping takes 3 to 5 business days.'
+E     scorers:
+E       - contains: failed score=0.0 reason=None
+E       - refund_window_is_30_days: skipped score=0.0 reason=not a refund question
+...
+fastaiagent eval verdict: FAILED (recorded as gate_outcome=failed)
+...
+1 failed, 7 passed in 0.08s</code></pre>
+<p><code>echo $?</code> prints <code>1</code>. Yesterday this question was a complaint. Today it is a test that blocks the merge. Seven of eight cases is 88%, so the floor alone would have let it through. The hard rule on the new test did not, and neither did the baseline.</p>
+<p>Now fix it. In <code>support_agent.py</code>, change this line:</p>
+<pre><code class="lang-python">    if &quot;refund&quot; in question:</code></pre>
+<p>to this:</p>
+<pre><code class="lang-python">    if &quot;refund&quot; in question or &quot;return&quot; in question:</code></pre>
+<p>Run the same command. It prints, with the scorecard cut:</p>
+<pre><code>........                                                                 [100%]
+...
+cases: 8 passed, 0 failed, 0 errored  (cases.pass_rate=100%)
+persisted run_id=42a6d8e74f3242068ea9fd9bb33d1d1e (Local UI: /evals/42a6d8e74f3242068ea9fd9bb33d1d1e)
+cases.pass_rate: 1.0000 &gt;= 0.8 required
+baseline: main pass_rate=1.0000
+current:  (current session) pass_rate=1.0000 (delta +0.0000)
+regressed=0 improved=0 unchanged_pass=7 unchanged_fail=0
+cases pass_rate delta +0.0000
+errored=0 only_in_baseline=0 only_in_current=1 score_drift=0
+fastaiagent eval verdict: PASSED (recorded as gate_outcome=passed)
+8 passed in 0.06s</code></pre>
+<p><code>echo $?</code> prints <code>0</code>. Eight cases, all passing. <code>only_in_current=1</code> is the new case, which the baseline has never seen. When this change merges, the run on <code>main</code> publishes a baseline that includes it.</p>
+<h3>Questions and answers</h3>
+<h4>How do you run AI agent evals in CI?</h4>
+<p>Write the evals as pytest tests, run pytest in the CI job, and let its exit code pass or fail the build. In this tutorial a GitHub Actions workflow runs the suite on every pull request.</p>
+<h4>What is a quality gate for evals?</h4>
+<p>A quality gate is a rule that fails the run when a metric is below a number, for example when fewer than 80% of the cases pass. It lets a large suite tolerate a few failing cases without letting quality slide.</p>
+<h4>What is the difference between a pass-rate threshold and a baseline?</h4>
+<p>A threshold is a fixed floor. A baseline is a saved earlier run. Comparing with the baseline catches a change that makes the agent worse while it is still above the floor.</p>
+<h4>How do you turn a production failure into a test case?</h4>
+<p>Find the trace of the failed run, read it back as a dataset row, write the answer it should have given, and add the row to a regression file that the test suite runs.</p>
+<h3>What you built</h3>
+<p>Four parts, one eval suite:</p>
+<ul><li><strong><a href="/blog/ai-evals-tutorial-part-1-first-eval/">Part 1</a>:</strong> a dataset, code scorers, and a scorecard that tells a wrong answer from a crash.</li><li><strong><a href="/blog/ai-evals-tutorial-part-2-llm-as-a-judge/">Part 2</a>:</strong> an LLM judge for what code cannot grade, checked against a person's labels.</li><li><strong><a href="/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/">Part 3</a>:</strong> scoring for tool calls and retrieval, and repeated runs.</li><li><strong>Part 4:</strong> the suite as pytest tests, a gate on the pass rate, a baseline that catches regressions, a GitHub Actions workflow, and a path from a production failure to a permanent test.</li></ul>
+<p>The reference for everything used here is in the <a href="https://docs.fastaiagent.net/evaluation/" target="_blank" rel="noopener">evaluation docs</a>. For the argument behind Step 6, read <a href="/blog/every-production-failure-becomes-a-test/">Every production failure should become a test</a>. For the gate applied to prompt changes, read <a href="/blog/prompt-changed-agent-broke-nobody-noticed/">The prompt changed. The agent broke. Nobody noticed for 3 days.</a></p>
+<p>All four parts are on the <a href="/blog/topic/ai-evals-tutorial/">AI Evals Tutorial</a> page.</p>
+</article>
+<nav>
+<h2>Keep reading</h2>
+<ul>
+<li><a href="/blog/ai-evals-tutorial-part-2-llm-as-a-judge/">AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge</a></li>
+<li><a href="/blog/evaluation-part-2-after-it-ships/">Tests Passed. Production Is Different.</a></li>
+<li><a href="/blog/ai-evals-tutorial-part-1-first-eval/">AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent</a></li>
+</ul>
+<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · More on <a href="/blog/topic/ai-evals-tutorial/">AI Evals Tutorial</a> · <a href="/blog.html">All posts</a></p>
+</nav>
+</div>
+<x-dc>
+<helmet>
+  
+  <link rel="icon" href="/assets/logo-dark.svg">
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('fa-theme')||'dark')}catch(e){}</script>
+  <link rel="alternate" type="application/rss+xml" title="FastAIAgent Blog" href="/feed.xml">
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/markdown.js"></script>
+  <script src="/posts/series.js"></script>
+  <style>
+    .post-body{font-size:17px;line-height:1.7;color:var(--ink-2)}
+    .post-body>*+*{margin-top:22px}
+    .post-body h2,.post-body h3,.post-body h4{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin-top:40px}
+    .post-body h2{font-size:28px}.post-body h3{font-size:22px}.post-body h4{font-size:18px}
+    .post-body p{margin-bottom:0}
+    .post-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .post-body strong{color:var(--ink);font-weight:600}
+    .post-body code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+    .post-body pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.65;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:auto;color:var(--ink)}
+    .post-body pre code{background:none;border:0;padding:0;font-size:inherit}
+    .post-body blockquote{margin:0;padding:6px 0 6px 24px;border-left:2px solid var(--accent);font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+    .post-body ul,.post-body ol{padding-left:24px;display:flex;flex-direction:column;gap:8px}
+    .post-body figure{margin:0}
+    .post-body img,.post-body video{display:block;max-width:100%;height:auto;margin-inline:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2)}
+    .post-body figcaption{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--ink-3);text-align:center}
+    .post-body hr{border:0;border-top:1px solid var(--line)}
+  </style>
+</helmet>
+<dc-import name="nav" active="blog" hint-size="100%,64px"></dc-import>
+
+<article data-screen-label="Post" style="padding:clamp(48px,7vw,90px) clamp(20px,4vw,56px) clamp(64px,9vw,110px)">
+  <div style="max-width:760px;margin:0 auto;animation:rise .7s ease both">
+    <a href="/blog.html" style="font-family:var(--mono);font-size:12px;color:var(--ink-3)">← All posts</a>
+    <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
+    </sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance"><sc-if value="{{ hasLead }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-bottom:12px;font-size:clamp(17px,2vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--ink-3)">{{ titleLead }}</span></sc-if>{{ titleMain }}</h1>
+    <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
+    <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
+    <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}"><img src="{{ meta.cover }}" alt="" style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:32px"></sc-if>
+    <div class="post-body" style="margin-top:36px">{{ body }}</div>
+    <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p style="margin-top:36px;color:var(--warn);font-family:var(--mono);font-size:13px">{{ error }}</p></sc-if>
+    <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
+      <nav style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+        <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ prevHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">← Part {{ prevPart }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ prevTitle }}</span></a>
+        </sc-if>
+        <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ nextHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink);text-align:right" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Part {{ nextPart }} →</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ nextTitle }}</span></a>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Keep reading" style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+        <h2 style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasTopics }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--ink-3)">More on
+            <sc-for list="{{ topics }}" as="t" hint-placeholder-count="2">
+              <a href="{{ t.href }}" style="padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)" style-hover="border-color:var(--accent);color:var(--accent)">{{ t.name }}</a>
+            </sc-for>
+          </div>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+      <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
+      <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
+    </div>
+  </div>
+</article>
+
+<dc-import name="footer" hint-size="100%,320px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { meta: { title: '', summary: '', tag: '', date: '', minutes: '', author: 'FastAIFoundry team' }, html: '', error: '' };
+  async componentDidMount() {
+    // Generated per-post pages at /blog/<slug>/ declare FA_POST_SLUG; the
+    // legacy ?slug= form still works for links already shared.
+    const slug = window.FA_POST_SLUG || new URLSearchParams(location.search).get('slug') || (window.FA_POST_SLUGS || [])[0];
+    if (!slug) { this.setState({ error: 'No post selected.' }); return; }
+    try {
+      const { meta, html } = await window.FA_MD.load(slug);
+      meta.author = meta.author || 'FastAIFoundry team';
+      document.title = (meta.seo_title || meta.title) + ' — FastAIAgent';   // same title the build wrote into the page
+      this.setState({ meta, html });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
+    } catch (e) {
+      this.setState({ error: e.message, meta: { ...this.state.meta, title: 'Post not found' } });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug });
+    }
+  }
+  renderVals() {
+    const body = React.createElement('div', { dangerouslySetInnerHTML: { __html: this.state.html } });
+    const meta = this.state.meta;
+    const href = s => '/blog/' + s + '/';
+    // "AI Evals Tutorial, Part 1: Write Your First Eval" is one headline for search
+    // and share cards, but set at display size it wraps between "Part" and "1:".
+    // Show the "<series>, Part N" lead as a small line inside the same <h1>.
+    const lead = /^(.+,\s+Part\s+\d+):\s+(.+)$/.exec(meta.title || '');
+    const list = (meta.series && (window.FA_SERIES || {})[meta.series]) || [];
+    const i = list.findIndex(p => p.slug === meta.slug);
+    const prev = i > 0 ? list[i - 1] : null;
+    const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+    const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
+    // Every topic page this post sits on: its tag, plus any listed in `topics:`.
+    const T = window.FA_TOPICS || {};
+    const topics = [meta.tag, ...(meta.topics || '').split(',')].map(x => (x || '').trim())
+      .filter((x, i, a) => x && T[x] && a.indexOf(x) === i)
+      .map(x => ({ name: T[x].name, href: '/blog/topic/' + T[x].slug + '/' }));
+    return {
+      meta, body, error: this.state.error, related,
+      hasLead: !!lead, titleLead: lead ? lead[1] : '', titleMain: lead ? lead[2] : meta.title, hasRelated: related.length > 0,
+      topics, hasTopics: topics.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
+      hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
+      inSeries: i >= 0, isVideo: meta.kind === 'video',
+      seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,
+      seriesFirstHref: list.length ? href(list[0].slug) : '',
+      hasPrev: !!prev, prevHref: prev ? href(prev.slug) : '', prevPart: prev ? prev.part : '', prevTitle: prev ? prev.title : '',
+      hasNext: !!next, nextHref: next ? href(next.slug) : '', nextPart: next ? next.part : '', nextTitle: next ? next.title : '',
+    };
+  }
+}
+</script>
+</body>
+</html>

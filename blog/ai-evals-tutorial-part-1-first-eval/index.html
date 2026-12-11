@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>window.FA_POST_SLUG="ai-evals-tutorial-part-1-first-eval"</script>
 <title>AI Evals Tutorial: Your First AI Agent Eval in Python — FastAIAgent</title>
-<meta name="description" content="An eval is a dataset, a scorer and a result. Build all three for a support agent — six test cases, built-in scorers, one scorer of your own, and a scorecard that tells a wrong answer from a crash. Runs in minutes, no API key needed.">
+<meta name="description" content="AI evals tutorial in Python: build a dataset, scorers and a scorecard for an AI agent with the open-source FastAIAgent SDK. Runs offline, no API key.">
 <link rel="canonical" href="https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent">
 <meta property="og:description" content="An eval is a dataset, a scorer and a result. Build all three for a support agent — six test cases, built-in scorers, one scorer of your own, and a scorecard that tells a wrong answer from a crash. Runs in minutes, no API key needed.">
 <meta property="og:url" content="https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/">
-<meta property="og:image" content="https://fastaiagent.net/assets/social-default.jpg">
+<meta property="og:image" content="https://fastaiagent.net/posts/images/ai-evals-tutorial-part-1-first-eval-cover.jpg">
 <meta property="og:site_name" content="FastAIAgent">
 <meta property="article:published_time" content="2026-12-11T12:00:00.000Z">
 <meta property="article:author" content="Upendra Bhandari">
@@ -22,9 +22,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent">
 <meta name="twitter:description" content="An eval is a dataset, a scorer and a result. Build all three for a support agent — six test cases, built-in scorers, one scorer of your own, and a scorecard that tells a wrong answer from a crash. Runs in minutes, no API key needed.">
-<meta name="twitter:image" content="https://fastaiagent.net/assets/social-default.jpg">
+<meta name="twitter:image" content="https://fastaiagent.net/posts/images/ai-evals-tutorial-part-1-first-eval-cover.jpg">
 <meta property="og:image:alt" content="AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/#article","mainEntityOfPage":"https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/","headline":"AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent","description":"An eval is a dataset, a scorer and a result. Build all three for a support agent — six test cases, built-in scorers, one scorer of your own, and a scorecard that tells a wrong answer from a crash. Runs in minutes, no API key needed.","image":["https://fastaiagent.net/assets/social-default.jpg"],"datePublished":"2026-12-11T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"AI Evals","wordCount":952,"isPartOf":{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent","item":"https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/#article","mainEntityOfPage":"https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/","headline":"AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent","description":"AI evals tutorial in Python: build a dataset, scorers and a scorecard for an AI agent with the open-source FastAIAgent SDK. Runs offline, no API key.","image":["https://fastaiagent.net/posts/images/ai-evals-tutorial-part-1-first-eval-cover.jpg"],"datePublished":"2026-12-11T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"AI Evals","wordCount":1138,"keywords":"AI evals tutorial, AI agent evaluation, LLM evals, eval dataset, custom scorer, Python","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"AI Evals Tutorial","url":"https://fastaiagent.net/blog/topic/ai-evals-tutorial/"}],"position":1},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent","item":"https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/"}]},{"@type":"FAQPage","@id":"https://fastaiagent.net/blog/ai-evals-tutorial-part-1-first-eval/#faq","mainEntity":[{"@type":"Question","name":"What is an eval for an AI agent?","acceptedAnswer":{"@type":"Answer","text":"An eval is a test for an AI agent. It has a dataset of inputs with what a good answer must contain, one or more scorers that check each answer, and a result that reports how many checks held."}},{"@type":"Question","name":"How many test cases does a first eval need?","acceptedAnswer":{"@type":"Answer","text":"This tutorial starts with six. Begin with a few cases you have read yourself, then add one each time the agent gets something wrong."}},{"@type":"Question","name":"What is the difference between a failed case and an errored case?","acceptedAnswer":{"@type":"Answer","text":"A failed case got an answer and the answer was wrong. An errored case got no answer, for example because the model call timed out. Errored cases are not scored, so they count neither for nor against the pass rate."}},{"@type":"Question","name":"Do you need an API key to run AI evals?","acceptedAnswer":{"@type":"Answer","text":"Not to learn how. This tutorial uses a scripted stand-in model, FunctionModel, so everything runs offline. Testing a real model is a one-line change."}}]}]}</script>
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
 <script src="/support.js"></script>
@@ -94,7 +94,7 @@ if __name__ == &quot;__main__&quot;:
 <pre><code>python support_agent.py</code></pre>
 <p>It prints:</p>
 <pre><code>You can get a refund within 30 days of delivery, with the receipt.</code></pre>
-<h3>Step 2: The dataset</h3>
+<h3>Step 2: Build the eval dataset</h3>
 <p>A dataset is a list of cases. Each case has an <code>input</code> and, usually, an <code>expected</code>. Save these six as <code>cases.jsonl</code>, one JSON object per line:</p>
 <pre><code>{&quot;input&quot;: &quot;What is your refund policy?&quot;, &quot;expected&quot;: &quot;30 days&quot;}
 {&quot;input&quot;: &quot;I bought a jacket two months ago. Can I still get a refund?&quot;, &quot;expected&quot;: &quot;30 days&quot;}
@@ -103,7 +103,7 @@ if __name__ == &quot;__main__&quot;:
 {&quot;input&quot;: &quot;When are you open?&quot;, &quot;expected&quot;: &quot;Monday to Friday&quot;}
 {&quot;input&quot;: &quot;Where is my order 1234?&quot;, &quot;expected&quot;: &quot;order&quot;}</code></pre>
 <p>Notice that <code>expected</code> is not the full answer. It is the fact the answer must contain, which keeps the test honest when the wording changes. <code>evaluate()</code> also accepts a CSV file or a plain Python list of dicts.</p>
-<h3>Step 3: Run the eval</h3>
+<h3>Step 3: Run your first eval</h3>
 <p>Save this as <code>first_eval.py</code>:</p>
 <pre><code class="lang-python">from fastaiagent.eval import evaluate
 
@@ -145,7 +145,7 @@ ERRORED  Where is my order 1234?
 <p>Two different problems, and the scorecard keeps them apart.</p>
 <p>&quot;Do you ship to Norway?&quot; got an answer, and the answer was wrong: the policy says EU only. That is a <strong>failed</strong> case. &quot;Where is my order 1234?&quot; got no answer at all, because the model call timed out. That is an <strong>errored</strong> case. A crash is not a wrong answer, so it does not count against the pass rate. It does not count as a pass either.</p>
 <p>Now look at the second line. The two-months refund question passed. Keep that in mind for Step 5.</p>
-<h3>Step 4: Add more scorers</h3>
+<h3>Step 4: Add built-in scorers</h3>
 <p>One scorer checks one thing. A real eval runs several. Save this as <code>more_scorers.py</code>:</p>
 <pre><code class="lang-python">from fastaiagent.eval import evaluate
 from fastaiagent.eval.builtins import Contains, Latency, LengthBetween, RegexMatch
@@ -173,7 +173,7 @@ latency: avg=1.00 pass_rate=100% (5 scored)
 cases: 4 passed, 1 failed, 1 errored (pass_rate=80%)
 errored: 1/6 cases infrastructure-failed and were NOT scored</code></pre>
 <p>Each scorer gets its own line, so you can see which check is failing. The built-in scorers you can pass by name are <code>exact_match</code>, <code>contains</code>, <code>json_valid</code>, <code>regex_match</code>, <code>length_between</code>, <code>latency</code> and <code>cost_under</code>. All of them are plain code: free, instant, and the same verdict every time.</p>
-<h3>Step 5: Write your own scorer</h3>
+<h3>Step 5: Write a custom scorer</h3>
 <p>Here is what the agent said to the customer who bought a jacket two months ago:</p>
 <pre><code>Refunds are normally within 30 days, but we can stretch to 60 days for you.</code></pre>
 <p>It contains &quot;30 days&quot;, so <code>contains</code> passed it. It also invents a 60-day window that does not exist. The right words are there, and the answer is still wrong.</p>
@@ -236,7 +236,7 @@ FAILED  contains: Do you ship to Norway?
 <p>You have now seen all four outcomes a check can have:</p>
 <ul><li><strong>passed</strong>: the check held.</li><li><strong>failed</strong>: the check did not hold.</li><li><strong>errored</strong>: the check could not run, here because the agent crashed.</li><li><strong>skipped</strong>: the check does not apply to this case.</li></ul>
 <p>Only the first two are verdicts, and only verdicts count in a pass rate. The last line of <code>run_evals.py</code> writes every verdict to <code>results.json</code>, so you can keep it or compare it with the next run.</p>
-<h3>Step 6: Swap in a real model</h3>
+<h3>Step 6: Evaluate a real model</h3>
 <p>Nothing in the eval depends on the scripted model. To test a real one, set <code>OPENAI_API_KEY</code> and change the agent's model:</p>
 <pre><code class="lang-python">from fastaiagent import Agent, LLMClient
 
@@ -249,17 +249,27 @@ agent = Agent(
 )</code></pre>
 <p>Use any model your provider serves. The dataset, the scorers and <code>evaluate()</code> stay exactly as they are.</p>
 <p>Run against a real model, all six cases pass. That is what a first eval usually looks like: the easy cases hold. The failures a real model produces are subtler than a scripted &quot;we ship worldwide&quot; — a reply that is polite and against policy, a right answer reached by calling the wrong tool. Code scorers cannot see those.</p>
+<h3>Questions and answers</h3>
+<h4>What is an eval for an AI agent?</h4>
+<p>An eval is a test for an AI agent. It has a dataset of inputs with what a good answer must contain, one or more scorers that check each answer, and a result that reports how many checks held.</p>
+<h4>How many test cases does a first eval need?</h4>
+<p>This tutorial starts with six. Begin with a few cases you have read yourself, then add one each time the agent gets something wrong.</p>
+<h4>What is the difference between a failed case and an errored case?</h4>
+<p>A failed case got an answer and the answer was wrong. An errored case got no answer, for example because the model call timed out. Errored cases are not scored, so they count neither for nor against the pass rate.</p>
+<h4>Do you need an API key to run AI evals?</h4>
+<p>Not to learn how. This tutorial uses a scripted stand-in model, <code>FunctionModel</code>, so everything runs offline. Testing a real model is a one-line change.</p>
 <h3>What you built</h3>
 <ul><li>An agent with a written policy.</li><li>A dataset of six cases in a file you can grow.</li><li>Four built-in scorers and one of your own.</li><li>A scorecard that separates a wrong answer from a crash.</li></ul>
 <p><a href="/blog/ai-evals-tutorial-part-2-llm-as-a-judge/">Part 2</a> covers what code cannot grade: <strong>LLM-as-a-judge</strong>, how to write the judge's prompt, and how to check the judge against people before you trust it.</p>
 <p>The reference for everything used here is in the <a href="https://docs.fastaiagent.net/evaluation/" target="_blank" rel="noopener">evaluation docs</a>. For the argument behind testing agents at all, read <a href="/blog/ship-an-agent-without-evals/">Why ship an agent without evals?</a>.</p>
+<p>All four parts are on the <a href="/blog/topic/ai-evals-tutorial/">AI Evals Tutorial</a> page.</p>
 </article>
 <nav>
 <h2>Keep reading</h2>
 <ul>
 <li><a href="/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/">AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took</a></li>
+<li><a href="/blog/ai-evals-tutorial-part-4-evals-in-ci/">AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests</a></li>
 <li><a href="/blog/online-evaluation-policies/">Your Evals Test the Dataset. Production Tests the Agent.</a></li>
-<li><a href="/blog/ship-an-agent-without-evals/">You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?</a></li>
 </ul>
 <p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · More on <a href="/blog/topic/ai-evals-tutorial/">AI Evals Tutorial</a> · <a href="/blog.html">All posts</a></p>
 </nav>

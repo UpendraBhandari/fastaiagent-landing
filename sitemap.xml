@@ -67,6 +67,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://fastaiagent.net/blog/ai-evals-tutorial-part-4-evals-in-ci/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://fastaiagent.net/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
