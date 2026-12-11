@@ -104,7 +104,10 @@ class Component extends DCLogic {
     const inTopic = m => m.tag === topic || (m.topics || '').split(',').some(x => x.trim() === topic);
     const posts = this.state.posts.filter(m => !topic || inTopic(m)).map(m => {
       const list = (m.series && S[m.series]) || [];
-      return { ...m, href: '/blog/' + m.slug + '/', hasCover: !!m.cover,
+      // The card's series line already says "<series> · Part N of M", so a title
+      // that opens with "<series>, Part N: " shows only what follows it.
+      const lead = list.length ? /^.+,\s+Part\s+\d+:\s+(.+)$/.exec(m.title || '') : null;
+      return { ...m, title: lead ? lead[1] : m.title, href: '/blog/' + m.slug + '/', hasCover: !!m.cover,
                inSeries: list.length > 0, seriesTotal: (list[0] && list[0].of) || list.length,
                isVideo: m.kind === 'video' };
     });
