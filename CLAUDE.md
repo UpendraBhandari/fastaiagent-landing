@@ -169,6 +169,10 @@ loads — an automatic pageview reported every article under the placeholder
 title. Pages that resolve their title late set `window.FA_DEFER_PAGEVIEW`
 before loading the script and call `FA_ANALYTICS.pageView()` when ready.
 
+Only the live site reports: `analytics.js` loads Google's library when the
+hostname is fastaiagent.net, so a local preview or a test run on 127.0.0.1
+sends nothing (one test round had counted about 800 local page loads).
+
 Self-hosted video emits GA4's standard `video_start` / `video_progress` /
 `video_complete`. Media events do not bubble, so the listeners are registered
 in the **capture phase** at document level; that also covers players the app
@@ -255,6 +259,17 @@ the numbers. Each was a real regression before it was a rule.
   arrived, so they are never drawn under the header and pushed down. If the
   markdown cannot be fetched, the page shows the copy the build already wrote
   into it (`[data-post-body]` inside `#prerender`).
+- **Anything that changes by itself must keep its height.** The home page's
+  stack panel showed one layer at a time and auto-advances every three
+  seconds; on a phone each layer's text is a different height, so the whole
+  page below it moved every three seconds. All nine panels are now drawn in
+  one grid cell with only the current one visible, so the box is as tall as
+  the tallest. The loop's ticker header is one row at every width for the
+  same reason. Check with the page left idle, not only while it loads.
+- **The `rise` fade-in starts at opacity .01, not 0** (`theme.css`). Chrome
+  does not count text drawn at opacity 0 as painted, and reported the page's
+  largest paint only at a later repaint — up to a second after the header was
+  on screen.
 - **The footer must never start on screen.** `post.html`'s article and
   `blog.html`'s list have `min-height:100vh`; without it the footer was drawn
   under an empty frame and thrown down the page when the content arrived.

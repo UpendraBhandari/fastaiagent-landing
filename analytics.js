@@ -21,10 +21,14 @@
   }
   window.FA_ANALYTICS = { pageView: pageView };
 
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-  document.head.appendChild(s);
+  // Only the live site reports. A local preview or a test run on 127.0.0.1
+  // loads the same pages; without the library its events go nowhere.
+  if (/(^|\.)fastaiagent\.net$/.test(location.hostname)) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+  }
 
   // --- video engagement -----------------------------------------------------
   // GA4 only tracks embedded YouTube on its own; a self-hosted <video> emits
