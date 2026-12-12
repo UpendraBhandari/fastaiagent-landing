@@ -5,17 +5,19 @@ Upload the contents of this folder to the root of the GitHub Pages branch.
 ## Files
 - index.html, pricing.html, enterprise.html, docs.html, blog.html, post.html, about.html — pages
 - nav.dc.html, footer.dc.html — shared header/footer, loaded at runtime (keep the .dc.html names)
-- support.js — page runtime (loads React 18 from unpkg)
+- support.js — page runtime
+- assets/vendor/ — React 18.3.1, the two files support.js would otherwise fetch from unpkg; loaded by every page head
 - markdown.js — renders blog posts written in Markdown
 - theme.css — light/dark theme, fonts (Google Fonts)
 - assets/ — logos and console screenshots
 - posts/ — blog posts (see below)
 - analytics.js — Google Analytics loader (measurement ID lives here, once)
-- tools/build-blog-meta.js — regenerates feed.xml, sitemap.xml, robots.txt, posts/series.js, blog/
-- feed.xml, sitemap.xml, robots.txt, posts/series.js, blog/ — generated; do not hand-edit
+- tools/build-blog-meta.js — regenerates feed.xml, sitemap.xml, robots.txt, posts/series.js, posts/meta.js, blog/
+- feed.xml, sitemap.xml, robots.txt, posts/series.js, posts/meta.js, blog/ — generated; do not hand-edit
 - blog.html — hand-written, except the post list between the posts:start / posts:end markers, which the build rewrites
 - 404.html — served by GitHub Pages for any missing URL
 - tools/prerender-pages.js — after editing a main page (or nav/footer), rewrites the plain-HTML copy crawlers read; needs Chrome
+- tools/nav-heights.mjs — after changing the nav, prints its height at each screen width and the CSS rule every page head carries; needs Chrome
 - blog/topic/ — generated topic pages (Evaluation, Guardrails, Compliance, Agent Replay, Online Evaluation); topics are declared in tools/build-blog-meta.js
 - .nojekyll — tells GitHub Pages not to run Jekyll
 

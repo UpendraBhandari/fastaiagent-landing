@@ -95,8 +95,11 @@
     if (!r.ok) throw new Error('post not found: ' + slug);
     const { meta, body } = parseFrontMatter(await r.text());
     meta.slug = slug;
-    meta.minutes = meta.minutes || Math.max(1, Math.round(words(body) / 220));
+    meta.minutes = minutes(meta, body);
     return { meta, body, html: render(body) };
   }
-  window.FA_MD = { render, parseFrontMatter, load };
+  // Reading time: the front matter's `minutes`, else 220 words a minute. The
+  // build calls this too, so a card and its post never disagree.
+  function minutes(meta, body) { return meta.minutes || Math.max(1, Math.round(words(body) / 220)); }
+  window.FA_MD = { render, parseFrontMatter, load, minutes };
 })();

@@ -29,10 +29,13 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:64},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;&quot;,&quot;features&quot;,&quot;pricing&quot;,&quot;enterprise&quot;,&quot;docs&quot;,&quot;blog&quot;],&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { theme: 'dark' };
+  // The script in each page head has already set the theme before first paint.
+  state = { theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark' };
   componentDidMount() {
-    let t = 'dark';
-    try { t = localStorage.getItem('fa-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); } catch (e) {}
+    // The same rule as that script: the stored choice, else the device setting.
+    let t = null;
+    try { t = localStorage.getItem('fa-theme'); } catch (e) {}
+    try { if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } catch (e) { t = 'dark'; }
     this.apply(t, false);
   }
   apply(t, persist) {

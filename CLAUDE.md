@@ -9,7 +9,7 @@ and that cost debugging rounds to learn.
 
 **Run `node tools/build-blog-meta.js` before every push that touches `posts/`.**
 It regenerates `feed.xml`, `sitemap.xml`, `robots.txt`, `posts/series.js`,
-one HTML page per post under `blog/`, and the crawlable post list inside
+`posts/meta.js` (what every blog card shows), one HTML page per post under `blog/`, and the crawlable post list inside
 `blog.html` (between the `posts:start` / `posts:end` markers) plus its copy at
 `blog/index.html`. These are committed files, not generated
 on request — Pages serves the repo as-is. A post added without this step is
@@ -209,6 +209,67 @@ curl -fsS https://fastaiagent.net/feed.xml | xmllint --xpath 'count(//item)' -
 LinkedIn caches preview cards for about a week. If a URL was shared before its
 OG tags existed, clear it once at linkedin.com/post-inspector.
 
+## Page speed and layout shift
+
+Measured on a simulated phone (slow 4G, 4x slower CPU), these are what moved
+the numbers. Each was a real regression before it was a rule.
+
+- **An `<img src>` in a page template downloads before the page can render.**
+  The template inside `<x-dc>` is not shown until `support.js` runs, but the
+  browser's preload scanner reads it as plain HTML and starts every image at
+  once. Seven screenshots on enterprise.html pushed first paint from about 1.5s
+  to 3s. Every template image below the first screen gets `loading="lazy"`,
+  `decoding="async"` and its real `width` / `height`.
+- **React is served from `assets/vendor/`**, by two `<script>` tags placed before
+  `support.js` in every page head. Left alone, `support.js` fetches React from
+  unpkg after it has run: a second host, found late, and the whole site is
+  blank when unpkg is down. The two files are byte-for-byte the unpkg ones
+  (their sha384 equals the `REACT_SRI` / `REACT_DOM_SRI` constants in
+  `support.js`). If the tags are missing the runtime falls back to unpkg by
+  itself. If `support.js` is ever replaced with one built for another React
+  version, replace both files to match.
+- **The nav's placeholder must be the nav's real height.** The nav is fetched
+  after the page mounts and wraps to two, three or four rows on a narrow
+  screen (61 / 107 / 147 / 183px). A fixed 64px placeholder made every page
+  jump down on a phone. Each page head sets `--nav-h` per width and the
+  placeholder uses it (`hint-size="100%,var(--nav-h)"`). After changing the
+  nav's links or buttons run `node tools/nav-heights.mjs` and paste the rule it
+  prints into every page head (index, enterprise, pricing, docs, about, blog,
+  post, 404).
+- **Never give a template image a placeholder for its address.** The browser
+  reads `<img src="{{ x }}">` as plain HTML before the page mounts and requests
+  the placeholder itself — a 404 and a console error on every load. Build the
+  image in `renderVals` with `React.createElement` and put `{{ hero }}` in the
+  template (the post hero, the blog cards and the enterprise enlarged view all
+  do). The same goes for SVG coordinates: the home page's loop builds its
+  spokes and dot that way. A clean console is the point — any error is then a
+  real one.
+- **The theme is set in each page's native head**, before the first paint: the
+  visitor's stored choice, else the device's light or dark setting.
+  `nav.dc.html` applies the same rule when it mounts; change them together. In
+  `<helmet>` it ran late and a light-mode visitor saw the page dark first. The
+  favicon link is in the native head for the same reason (the browser asked
+  for `/favicon.ico` before the helmet was applied).
+- **What sits below an article waits for the article.** `post.html` holds the
+  series links, "Keep reading" and the "Try it" box until the markdown has
+  arrived, so they are never drawn under the header and pushed down. If the
+  markdown cannot be fetched, the page shows the copy the build already wrote
+  into it (`[data-post-body]` inside `#prerender`).
+- **The footer must never start on screen.** `post.html`'s article and
+  `blog.html`'s list have `min-height:100vh`; without it the footer was drawn
+  under an empty frame and thrown down the page when the content arrived.
+- **A post page knows its header before its markdown loads.** The build writes
+  `window.FA_POST_META` (title, summary, date, cover and its pixel size) into
+  each generated page and preloads the cover, so the first render already has
+  the headline. The article text follows.
+- **The blog index reads `posts/meta.js`**, not the posts. It used to fetch
+  every post's markdown to read the front matter — one request per post. The
+  file is loaded in the native head (with `posts/series.js`) so the cards are
+  in the first render; the old per-post fetch remains only as a fallback.
+
+To measure: Chrome's Lighthouse, or PageSpeed Insights on the live URL. The
+numbers that matter are LCP (under 2.5s) and CLS (under 0.1).
+
 ## Search engines
 
 What a crawler needs is in the **native `<head>`** of each page, not in
@@ -241,6 +302,18 @@ and no share card. Adding a page means writing that block by hand; copy it from
   `prerender:start` / `prerender:end` markers. The blog build prints a WARNING
   when a copy is older than its page.
 - **Screenshots are WebP** (`quality=86`, a fifth of the PNG size). Covers stay
-  JPEG: they are the share-card image and scrapers are pickier.
+  JPEG: they are the share-card image and scrapers are pickier. A `.webp` with
+  the same name beside a cover is what the page itself shows (the build looks
+  for it); without one the JPEG is shown. Make it with
+  `python3 -c "from PIL import Image; Image.open('x.jpg').convert('RGB').save('x.webp','WEBP',quality=86,method=6)"`.
+- **Main pages have hand-written structured data** in their head (`WebPage` or
+  `AboutPage`, `BreadcrumbList`); it repeats the page's own title and
+  description, so change them together. The pricing FAQ is different: a section
+  labelled `Questions`, each question an `<h3>` with its answer in the `<p>`
+  after it, is written out as `FAQPage` data by `tools/prerender-pages.js`
+  inside the generated block, so it always matches what the page shows.
+- A main page's `<title>` (60 characters) and `<meta name="description">` (160)
+  are what a search result shows. `og:` and `twitter:` are the share card and
+  may be longer; they do not have to match.
 - `404.html` is what Pages serves for a missing URL. It needs `<base href="/">`
   for the same reason the post pages do.

@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The nav wraps to more rows on a narrow screen. These are its real heights, so the space is held before it loads; re-measure with tools/nav-heights.mjs if its links change. -->
+<style>:root{--nav-h:61px}@media (max-width:894px){:root{--nav-h:107px}}@media (max-width:580px){:root{--nav-h:147px}}@media (max-width:409px){:root{--nav-h:183px}}</style>
+<link rel="icon" href="/assets/logo-dark.svg">
+<!-- Theme before the first paint: the visitor's stored choice, else the device's light or dark setting. nav.dc.html applies the same rule. -->
+<script>(function(){var t;try{t=localStorage.getItem('fa-theme')}catch(e){}try{if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){t='dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>window.FA_POST_SLUG="strong-model-reads-balance-sheet-wrong"</script>
+<script>window.FA_POST_SLUG="strong-model-reads-balance-sheet-wrong";window.FA_POST_META={"slug":"strong-model-reads-balance-sheet-wrong","title":"Your Strong Model Still Reads a Balance Sheet Wrong","seo_title":"LLM Financial Data Extraction: Fixing Errors with Evals","summary":"A capable model still misreads a financial table. The fix is not a bigger model — it is an eval that finds the failure and a prompt change you can prove worked.","tag":"Evaluation","topics":"Prompts","date":"Jul 10, 2026","minutes":7,"author":"Upendra Bhandari","series":"The Agent Debugging Manifesto","part":"9","cover":"/posts/images/balance-cover.jpg","heroSrc":"/posts/images/balance-cover.webp","heroW":1280,"heroH":719}</script>
 <title>LLM Financial Data Extraction: Fixing Errors with Evals</title>
 <meta name="description" content="LLM financial data extraction: a strong model still misreads a balance sheet. An eval finds the failure and a prompt loop lifts the dev score from 44% to 92%.">
 <link rel="canonical" href="https://fastaiagent.net/blog/strong-model-reads-balance-sheet-wrong/">
@@ -26,8 +31,11 @@
 <meta property="og:image:alt" content="Your Strong Model Still Reads a Balance Sheet Wrong">
 <meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/strong-model-reads-balance-sheet-wrong/#article","mainEntityOfPage":"https://fastaiagent.net/blog/strong-model-reads-balance-sheet-wrong/","headline":"Your Strong Model Still Reads a Balance Sheet Wrong","description":"LLM financial data extraction: a strong model still misreads a balance sheet. An eval finds the failure and a prompt loop lifts the dev score from 44% to 92%.","image":["https://fastaiagent.net/posts/images/balance-cover.jpg"],"datePublished":"2026-07-10T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Evaluation","wordCount":1508,"keywords":"LLM data extraction, financial statements, balance sheet extraction, prompt optimization, AI evals","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The Agent Debugging Manifesto","url":"https://fastaiagent.net/blog/topic/agent-replay/"}],"position":9},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Your Strong Model Still Reads a Balance Sheet Wrong","item":"https://fastaiagent.net/blog/strong-model-reads-balance-sheet-wrong/"}]}]}</script>
+<link rel="preload" as="image" href="/posts/images/balance-cover.webp" fetchpriority="high">
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
+<script src="/assets/vendor/react.production.min.js"></script>
+<script src="/assets/vendor/react-dom.production.min.js"></script>
 <script src="/support.js"></script>
 <script>window.FA_DEFER_PAGEVIEW=1</script>
 <script src="/analytics.js"></script>
@@ -46,7 +54,8 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <h1>Your Strong Model Still Reads a Balance Sheet Wrong</h1>
 <p>A capable model still misreads a financial table. The fix is not a bigger model — it is an eval that finds the failure and a prompt change you can prove worked.</p>
 <p>Jul 10, 2026 · Upendra Bhandari · <a href="/blog/topic/evaluation/">Evaluation</a></p>
-<img src="/posts/images/balance-cover.jpg" alt="Your Strong Model Still Reads a Balance Sheet Wrong">
+<img src="/posts/images/balance-cover.webp" alt="Your Strong Model Still Reads a Balance Sheet Wrong" width="1280" height="719">
+<div data-post-body>
 <h3>The problem</h3>
 <p>Here's a task a bank's credit team actually has: read a borrower's annual accounts and pull the ~20 figures and covenant ratios needed to assess it — revenue, EBITDA, equity, net debt, leverage, interest coverage, solvency, working capital. You write a long, careful, professional prompt. You use a strong model. And it still comes back wrong — in ways you didn't fully anticipate.</p>
 <p>Not because the model can't read the statement. Because a financial statement is full of conventions you never nailed down: the numbers are &quot;in miljoenen euro's&quot; so they need ×1,000,000; a loss prints in parentheses; equity is labelled Groepsvermogen; and your bank computes net debt, leverage and coverage with specific formulas and rounding. You can pile all of that into the prompt up front — but you don't know what you missed until you measure it, and hand-tuning a long prompt against a stack of annual reports is exactly the tedium nobody does.</p>
@@ -160,6 +169,7 @@ borrower.</code></pre>
 <p>A strong model read five real balance sheets perfectly and still scored 44%, because nobody told it your scale, your signs, and your covenant definitions. One optimize loop read the failures and turned a long, vague prompt into a longer, precise one — recovering those conventions as general rules — and took the same model to 92% on dev, holding out at 79%, with a prompt you can drop on the next borrower's report.</p>
 <p>You already wrote the test that knows the answer. Stop hand-tuning the prompt against a stack of PDFs — let your evals tune it.</p>
 <p>FastAIAgent is an open-source agent harness with <a href="/blog/topic/agent-replay/">Agent Replay</a>, crash-proof durability, and a local-first UI. pip install fastaiagent → <a href="https://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">github.com/fastaifoundry/fastaiagent-sdk</a>. Runnable example: examples/autollm/jaarrekening.py.</p>
+</div>
 </article>
 <nav>
 <h2>Keep reading</h2>
@@ -174,14 +184,12 @@ borrower.</code></pre>
 <x-dc>
 <helmet>
   
-  <link rel="icon" href="/assets/logo-dark.svg">
-  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('fa-theme')||'dark')}catch(e){}</script>
   <link rel="alternate" type="application/rss+xml" title="FastAIAgent Blog" href="/feed.xml">
   <link rel="stylesheet" href="/theme.css">
   <script src="/markdown.js"></script>
   <script src="/posts/series.js"></script>
   <style>
-    .post-body{font-size:17px;line-height:1.7;color:var(--ink-2)}
+    .post-body{font-size:17px;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word}
     .post-body>*+*{margin-top:22px}
     .post-body h2,.post-body h3,.post-body h4{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin-top:40px}
     .post-body h2{font-size:28px}.post-body h3{font-size:22px}.post-body h4{font-size:18px}
@@ -199,9 +207,9 @@ borrower.</code></pre>
     .post-body hr{border:0;border-top:1px solid var(--line)}
   </style>
 </helmet>
-<dc-import name="nav" active="blog" hint-size="100%,64px"></dc-import>
+<dc-import name="nav" active="blog" hint-size="100%,var(--nav-h)"></dc-import>
 
-<article data-screen-label="Post" style="padding:clamp(48px,7vw,90px) clamp(20px,4vw,56px) clamp(64px,9vw,110px)">
+<article data-screen-label="Post" style="min-height:100vh;padding:clamp(48px,7vw,90px) clamp(20px,4vw,56px) clamp(64px,9vw,110px)">
   <div style="max-width:760px;margin:0 auto;animation:rise .7s ease both">
     <a href="/blog.html" style="font-family:var(--mono);font-size:12px;color:var(--ink-3)">← All posts</a>
     <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
@@ -211,10 +219,10 @@ borrower.</code></pre>
     <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance"><sc-if value="{{ hasLead }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-bottom:12px;font-size:clamp(17px,2vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--ink-3)">{{ titleLead }}</span></sc-if>{{ titleMain }}</h1>
     <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
     <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
-    <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}"><img src="{{ meta.cover }}" alt="" style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:32px"></sc-if>
+    <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}">{{ hero }}</sc-if>
     <div class="post-body" style="margin-top:36px">{{ body }}</div>
     <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p style="margin-top:36px;color:var(--warn);font-family:var(--mono);font-size:13px">{{ error }}</p></sc-if>
-    <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
+    <sc-if value="{{ seriesNav }}" hint-placeholder-val="{{ false }}">
       <nav style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
         <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ false }}">
           <a href="{{ prevHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">← Part {{ prevPart }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ prevTitle }}</span></a>
@@ -241,10 +249,12 @@ borrower.</code></pre>
         </sc-if>
       </nav>
     </sc-if>
+    <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
     <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
       <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
       <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
     </div>
+    </sc-if>
   </div>
 </article>
 
@@ -252,7 +262,10 @@ borrower.</code></pre>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { meta: { title: '', summary: '', tag: '', date: '', minutes: '', author: 'FastAIFoundry team' }, html: '', error: '' };
+  // A generated page carries its own title, summary, date and cover in
+  // FA_POST_META, so the header is drawn on the first render. The article text
+  // follows when its markdown arrives.
+  state = { meta: window.FA_POST_META || { title: '', summary: '', tag: '', date: '', minutes: '', author: 'FastAIFoundry team' }, html: '', error: '' };
   async componentDidMount() {
     // Generated per-post pages at /blog/<slug>/ declare FA_POST_SLUG; the
     // legacy ?slug= form still works for links already shared.
@@ -264,10 +277,14 @@ class Component extends DCLogic {
       // The same title the build wrote into the page: the brand only when it fits in 60 characters.
       const st = meta.seo_title || meta.title;
       document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
-      this.setState({ meta, html });
+      this.setState({ meta: { ...this.state.meta, ...meta }, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {
-      this.setState({ error: e.message, meta: { ...this.state.meta, title: 'Post not found' } });
+      // A generated page already holds the article, written in by the build
+      // for crawlers. If the markdown cannot be fetched, show that copy.
+      const pre = window.FA_POST_META && document.querySelector('#prerender [data-post-body]');
+      if (pre) this.setState({ html: pre.innerHTML });
+      else this.setState({ error: e.message, meta: { ...this.state.meta, title: 'Post not found' } });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug });
     }
   }
@@ -275,6 +292,17 @@ class Component extends DCLogic {
     const body = React.createElement('div', { dangerouslySetInnerHTML: { __html: this.state.html } });
     const meta = this.state.meta;
     const href = s => '/blog/' + s + '/';
+    // What sits below the article waits for the article, so it is never drawn
+    // straight under the header and then pushed down.
+    const ready = !!this.state.html || !!this.state.error;
+    // The hero is built here, not written in the template as an image with a
+    // placeholder for its address: the browser reads the template as plain
+    // HTML before the page mounts and would request the placeholder itself.
+    // It is the .webp the build found beside the cover, with its pixel size so
+    // the space is held.
+    const hero = React.createElement('img', { src: meta.heroSrc || meta.cover || '', alt: '',
+      width: meta.heroW || undefined, height: meta.heroH || undefined,
+      style: { display: 'block', width: '100%', height: 'auto', borderRadius: 14, border: '1px solid var(--line)', marginTop: 32 } });
     // "AI Evals Tutorial, Part 1: Write Your First Eval" is one headline for search
     // and share cards, but set at display size it wraps between "Part" and "1:".
     // Show the "<series>, Part N" lead as a small line inside the same <h1>.
@@ -291,12 +319,12 @@ class Component extends DCLogic {
       .filter((x, i, a) => x && T[x] && a.indexOf(x) === i)
       .map(x => ({ name: T[x].name, href: '/blog/topic/' + T[x].slug + '/' }));
     return {
-      meta, body, error: this.state.error, related,
-      hasLead: !!lead, titleLead: lead ? lead[1] : '', titleMain: lead ? lead[2] : meta.title, hasRelated: related.length > 0,
+      meta, body, hero, ready, error: this.state.error, related,
+      hasLead: !!lead, titleLead: lead ? lead[1] : '', titleMain: lead ? lead[2] : meta.title, hasRelated: ready && related.length > 0,
       topics, hasTopics: topics.length > 0,
       hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
-      inSeries: i >= 0, isVideo: meta.kind === 'video',
+      inSeries: i >= 0, seriesNav: ready && i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,
       seriesFirstHref: list.length ? href(list[0].slug) : '',
       hasPrev: !!prev, prevHref: prev ? href(prev.slug) : '', prevPart: prev ? prev.part : '', prevTitle: prev ? prev.title : '',

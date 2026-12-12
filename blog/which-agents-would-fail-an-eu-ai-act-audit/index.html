@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The nav wraps to more rows on a narrow screen. These are its real heights, so the space is held before it loads; re-measure with tools/nav-heights.mjs if its links change. -->
+<style>:root{--nav-h:61px}@media (max-width:894px){:root{--nav-h:107px}}@media (max-width:580px){:root{--nav-h:147px}}@media (max-width:409px){:root{--nav-h:183px}}</style>
+<link rel="icon" href="/assets/logo-dark.svg">
+<!-- Theme before the first paint: the visitor's stored choice, else the device's light or dark setting. nav.dc.html applies the same rule. -->
+<script>(function(){var t;try{t=localStorage.getItem('fa-theme')}catch(e){}try{if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){t='dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>window.FA_POST_SLUG="which-agents-would-fail-an-eu-ai-act-audit"</script>
+<script>window.FA_POST_SLUG="which-agents-would-fail-an-eu-ai-act-audit";window.FA_POST_META={"slug":"which-agents-would-fail-an-eu-ai-act-audit","title":"Which of Your AI Agents Would Fail an EU AI Act Audit Today?","seo_title":"EU AI Act Audit for AI Agents: Evidence from Production","summary":"Most teams answer that with a document. This answers it with production evidence — two agents failing the audit, captured automatically, every record hash-chained for the auditor.","tag":"Compliance","date":"Sep 13, 2026","minutes":"2","author":"Upendra Bhandari","kind":"video","cover":"./posts/images/audit-failures-cover.jpg","heroSrc":"/posts/images/audit-failures-cover.webp","heroW":1152,"heroH":720}</script>
 <title>EU AI Act Audit for AI Agents: Evidence from Production</title>
 <meta name="description" content="EU AI Act audit for AI agents: answer it with production evidence, not a document. Two agents failing the audit, captured automatically and hash-chained.">
 <link rel="canonical" href="https://fastaiagent.net/blog/which-agents-would-fail-an-eu-ai-act-audit/">
@@ -25,9 +30,12 @@
 <meta name="twitter:image" content="https://fastaiagent.net/posts/images/audit-failures-cover.jpg">
 <meta property="og:image:alt" content="Which of Your AI Agents Would Fail an EU AI Act Audit Today?">
 <meta property="article:modified_time" content="2026-12-11T12:00:00.000Z">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/which-agents-would-fail-an-eu-ai-act-audit/#article","mainEntityOfPage":"https://fastaiagent.net/blog/which-agents-would-fail-an-eu-ai-act-audit/","headline":"Which of Your AI Agents Would Fail an EU AI Act Audit Today?","description":"EU AI Act audit for AI agents: answer it with production evidence, not a document. Two agents failing the audit, captured automatically and hash-chained.","image":["https://fastaiagent.net/posts/images/audit-failures-cover.jpg"],"datePublished":"2026-09-13T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Compliance","wordCount":230,"keywords":"EU AI Act audit, AI agent compliance, production evidence, hash-chained audit log, AI governance","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Which of Your AI Agents Would Fail an EU AI Act Audit Today?","item":"https://fastaiagent.net/blog/which-agents-would-fail-an-eu-ai-act-audit/"}]},{"@type":"VideoObject","name":"Two agents failing an EU AI Act audit, captured automatically from runtime evidence","description":"Monitoring: a critical control non-operational while traffic passed, and a high-severity finding for an agent with no eval evidence — both derived every 15 minutes, not filed by hand.","thumbnailUrl":["https://fastaiagent.net/posts/videos/eu-ai-act-audit-failures.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/eu-ai-act-audit-failures.mp4","uploadDate":"2026-09-13T12:00:00.000Z"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/which-agents-would-fail-an-eu-ai-act-audit/#article","mainEntityOfPage":"https://fastaiagent.net/blog/which-agents-would-fail-an-eu-ai-act-audit/","headline":"Which of Your AI Agents Would Fail an EU AI Act Audit Today?","description":"EU AI Act audit for AI agents: answer it with production evidence, not a document. Two agents failing the audit, captured automatically and hash-chained.","image":["https://fastaiagent.net/posts/images/audit-failures-cover.jpg"],"datePublished":"2026-09-13T12:00:00.000Z","dateModified":"2026-12-11T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Compliance","wordCount":230,"keywords":"EU AI Act audit, AI agent compliance, production evidence, hash-chained audit log, AI governance","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Which of Your AI Agents Would Fail an EU AI Act Audit Today?","item":"https://fastaiagent.net/blog/which-agents-would-fail-an-eu-ai-act-audit/"}]},{"@type":"VideoObject","name":"Two agents failing an EU AI Act audit, captured automatically from runtime evidence","description":"Monitoring: a critical control non-operational while traffic passed, and a high-severity finding for an agent with no eval evidence — both derived every 15 minutes, not filed by hand.","thumbnailUrl":["https://fastaiagent.net/posts/videos/eu-ai-act-audit-failures.jpg"],"contentUrl":"https://fastaiagent.net/posts/videos/eu-ai-act-audit-failures.mp4","uploadDate":"2026-09-13T12:00:00.000Z","duration":"PT1M2S"}]}</script>
+<link rel="preload" as="image" href="/posts/images/audit-failures-cover.webp" fetchpriority="high">
 <style>.js #prerender{display:none}</style>
 <script>document.documentElement.className+=' js'</script>
+<script src="/assets/vendor/react.production.min.js"></script>
+<script src="/assets/vendor/react-dom.production.min.js"></script>
 <script src="/support.js"></script>
 <script>window.FA_DEFER_PAGEVIEW=1</script>
 <script src="/analytics.js"></script>
@@ -46,7 +54,8 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <h1>Which of Your AI Agents Would Fail an EU AI Act Audit Today?</h1>
 <p>Most teams answer that with a document. This answers it with production evidence — two agents failing the audit, captured automatically, every record hash-chained for the auditor.</p>
 <p>Sep 13, 2026 · Upendra Bhandari · <a href="/blog/topic/compliance/">Compliance</a></p>
-<img src="/posts/images/audit-failures-cover.jpg" alt="Which of Your AI Agents Would Fail an EU AI Act Audit Today?">
+<img src="/posts/images/audit-failures-cover.webp" alt="Which of Your AI Agents Would Fail an EU AI Act Audit Today?" width="1152" height="720">
+<div data-post-body>
 <p>Which of your AI agents would fail an EU AI Act audit today?</p>
 <p>Most teams answer that with a document. This answers it with production evidence.</p>
 <p>In the video, two agents fail the audit: one ran with a safety <a href="https://docs.fastaiagent.net/guardrails/" target="_blank" rel="noopener">guardrail</a> that could not execute and let the request through, the other shipped with no evaluation evidence. Both were captured automatically, the failed check attached as evidence, every record hash-chained for the auditor.</p>
@@ -55,6 +64,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <figure><video controls playsinline preload="metadata" poster="/posts/videos/eu-ai-act-audit-failures.jpg"><source src="/posts/videos/eu-ai-act-audit-failures.mp4" type="video/mp4">Two agents failing an EU AI Act audit, captured automatically from runtime evidence</video><figcaption>Monitoring: a critical control non-operational while traffic passed, and a high-severity finding for an agent with no eval evidence — both derived every 15 minutes, not filed by hand.</figcaption></figure>
 <p>A guardrail that errored while traffic passed, or a system with no passing Agent-CI evidence, shows up here without anyone filing it.</p>
 <p>The argument behind this is in <a href="/blog/evidence-not-attestation/">Evidence, not attestation</a>, and the companion demo — binding obligations to live runtime evidence — is in <a href="/blog/prove-the-control-was-operating/">Can you prove that control actually operated?</a>. The <a href="/enterprise.html">Enterprise page</a> covers the governance layer in full.</p>
+</div>
 </article>
 <nav>
 <h2>Keep reading</h2>
@@ -69,14 +79,12 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <x-dc>
 <helmet>
   
-  <link rel="icon" href="/assets/logo-dark.svg">
-  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('fa-theme')||'dark')}catch(e){}</script>
   <link rel="alternate" type="application/rss+xml" title="FastAIAgent Blog" href="/feed.xml">
   <link rel="stylesheet" href="/theme.css">
   <script src="/markdown.js"></script>
   <script src="/posts/series.js"></script>
   <style>
-    .post-body{font-size:17px;line-height:1.7;color:var(--ink-2)}
+    .post-body{font-size:17px;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word}
     .post-body>*+*{margin-top:22px}
     .post-body h2,.post-body h3,.post-body h4{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin-top:40px}
     .post-body h2{font-size:28px}.post-body h3{font-size:22px}.post-body h4{font-size:18px}
@@ -94,9 +102,9 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
     .post-body hr{border:0;border-top:1px solid var(--line)}
   </style>
 </helmet>
-<dc-import name="nav" active="blog" hint-size="100%,64px"></dc-import>
+<dc-import name="nav" active="blog" hint-size="100%,var(--nav-h)"></dc-import>
 
-<article data-screen-label="Post" style="padding:clamp(48px,7vw,90px) clamp(20px,4vw,56px) clamp(64px,9vw,110px)">
+<article data-screen-label="Post" style="min-height:100vh;padding:clamp(48px,7vw,90px) clamp(20px,4vw,56px) clamp(64px,9vw,110px)">
   <div style="max-width:760px;margin:0 auto;animation:rise .7s ease both">
     <a href="/blog.html" style="font-family:var(--mono);font-size:12px;color:var(--ink-3)">← All posts</a>
     <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
@@ -106,10 +114,10 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
     <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance"><sc-if value="{{ hasLead }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-bottom:12px;font-size:clamp(17px,2vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--ink-3)">{{ titleLead }}</span></sc-if>{{ titleMain }}</h1>
     <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
     <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
-    <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}"><img src="{{ meta.cover }}" alt="" style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:32px"></sc-if>
+    <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}">{{ hero }}</sc-if>
     <div class="post-body" style="margin-top:36px">{{ body }}</div>
     <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p style="margin-top:36px;color:var(--warn);font-family:var(--mono);font-size:13px">{{ error }}</p></sc-if>
-    <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
+    <sc-if value="{{ seriesNav }}" hint-placeholder-val="{{ false }}">
       <nav style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
         <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ false }}">
           <a href="{{ prevHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">← Part {{ prevPart }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ prevTitle }}</span></a>
@@ -136,10 +144,12 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
         </sc-if>
       </nav>
     </sc-if>
+    <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
     <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
       <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
       <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
     </div>
+    </sc-if>
   </div>
 </article>
 
@@ -147,7 +157,10 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { meta: { title: '', summary: '', tag: '', date: '', minutes: '', author: 'FastAIFoundry team' }, html: '', error: '' };
+  // A generated page carries its own title, summary, date and cover in
+  // FA_POST_META, so the header is drawn on the first render. The article text
+  // follows when its markdown arrives.
+  state = { meta: window.FA_POST_META || { title: '', summary: '', tag: '', date: '', minutes: '', author: 'FastAIFoundry team' }, html: '', error: '' };
   async componentDidMount() {
     // Generated per-post pages at /blog/<slug>/ declare FA_POST_SLUG; the
     // legacy ?slug= form still works for links already shared.
@@ -159,10 +172,14 @@ class Component extends DCLogic {
       // The same title the build wrote into the page: the brand only when it fits in 60 characters.
       const st = meta.seo_title || meta.title;
       document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
-      this.setState({ meta, html });
+      this.setState({ meta: { ...this.state.meta, ...meta }, html });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
     } catch (e) {
-      this.setState({ error: e.message, meta: { ...this.state.meta, title: 'Post not found' } });
+      // A generated page already holds the article, written in by the build
+      // for crawlers. If the markdown cannot be fetched, show that copy.
+      const pre = window.FA_POST_META && document.querySelector('#prerender [data-post-body]');
+      if (pre) this.setState({ html: pre.innerHTML });
+      else this.setState({ error: e.message, meta: { ...this.state.meta, title: 'Post not found' } });
       if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug });
     }
   }
@@ -170,6 +187,17 @@ class Component extends DCLogic {
     const body = React.createElement('div', { dangerouslySetInnerHTML: { __html: this.state.html } });
     const meta = this.state.meta;
     const href = s => '/blog/' + s + '/';
+    // What sits below the article waits for the article, so it is never drawn
+    // straight under the header and then pushed down.
+    const ready = !!this.state.html || !!this.state.error;
+    // The hero is built here, not written in the template as an image with a
+    // placeholder for its address: the browser reads the template as plain
+    // HTML before the page mounts and would request the placeholder itself.
+    // It is the .webp the build found beside the cover, with its pixel size so
+    // the space is held.
+    const hero = React.createElement('img', { src: meta.heroSrc || meta.cover || '', alt: '',
+      width: meta.heroW || undefined, height: meta.heroH || undefined,
+      style: { display: 'block', width: '100%', height: 'auto', borderRadius: 14, border: '1px solid var(--line)', marginTop: 32 } });
     // "AI Evals Tutorial, Part 1: Write Your First Eval" is one headline for search
     // and share cards, but set at display size it wraps between "Part" and "1:".
     // Show the "<series>, Part N" lead as a small line inside the same <h1>.
@@ -186,12 +214,12 @@ class Component extends DCLogic {
       .filter((x, i, a) => x && T[x] && a.indexOf(x) === i)
       .map(x => ({ name: T[x].name, href: '/blog/topic/' + T[x].slug + '/' }));
     return {
-      meta, body, error: this.state.error, related,
-      hasLead: !!lead, titleLead: lead ? lead[1] : '', titleMain: lead ? lead[2] : meta.title, hasRelated: related.length > 0,
+      meta, body, hero, ready, error: this.state.error, related,
+      hasLead: !!lead, titleLead: lead ? lead[1] : '', titleMain: lead ? lead[2] : meta.title, hasRelated: ready && related.length > 0,
       topics, hasTopics: topics.length > 0,
       hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
       hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
-      inSeries: i >= 0, isVideo: meta.kind === 'video',
+      inSeries: i >= 0, seriesNav: ready && i >= 0, isVideo: meta.kind === 'video',
       seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,
       seriesFirstHref: list.length ? href(list[0].slug) : '',
       hasPrev: !!prev, prevHref: prev ? href(prev.slug) : '', prevPart: prev ? prev.part : '', prevTitle: prev ? prev.title : '',

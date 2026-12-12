@@ -68,13 +68,18 @@ for (let i = 1; i < posts.length; i++) {
 // site has a page about "AI agent evaluation" as a subject rather than thirty
 // pages each about one incident. Only tags listed here get a page, and only
 // once they have three posts — a page listing one post is a worse copy of it.
-// `name` is the heading and the search title; keep it the phrase people type.
+// `name` is the heading on the page; keep it the phrase people type. `title` is
+// what a search result shows: the phrase, then what the posts under it cover.
+// It must not repeat a post's own search title, or the two compete.
 const TOPICS = {
   Evaluation: { slug: 'evaluation', name: 'AI agent evaluation',
+    title: 'AI Agent Evaluation: Evals, LLM Judges and Release Gates',
     intro: 'How to test an AI agent before a change ships and keep testing it afterwards: datasets and scorers, release gates, LLM judges and how to check them, human review, and online evaluation of live traffic.' },
   Guardrails: { slug: 'guardrails', name: 'AI agent guardrails',
+    title: 'AI Agent and LLM Guardrails: Guides and Demos',
     intro: 'Guardrails that stop an agent\'s action instead of logging it afterwards: checks on input, tool calls and output, authored once on the control plane and enforced where the agent runs.' },
   Compliance: { slug: 'compliance', name: 'AI agent compliance and the EU AI Act',
+    title: 'EU AI Act Compliance for AI Agents: Evidence and Audits',
     intro: 'What it takes to show an auditor that an AI control actually operated: EU AI Act obligations tied to the agents in production, and evidence produced by the system rather than attested in a meeting.' },
   'Agent Replay': { slug: 'agent-replay', name: 'Agent Replay',
     title: 'Agent Replay: Fork, Fix and Rerun a Failing AI Agent Trace',
@@ -83,15 +88,19 @@ const TOPICS = {
     title: 'AI Evals Tutorial: Evaluate AI Agents in Python Step by Step',
     intro: 'A hands-on AI evals tutorial in four parts, built on the open-source FastAIAgent SDK: write a first eval for an AI agent, add an LLM judge and check it against human labels, score tool calls and retrieval, then run the suite in CI. Every part is code you can run.' },
   Observability: { slug: 'observability', name: 'AI agent observability and tracing',
+    title: 'AI Agent Observability: Tracing, Debugging and Costs',
     intro: 'What an AI agent actually did on a run: every model call, tool call, retrieval and guardrail verdict as a trace, kept on your own machine or on the control plane, for agents built with the SDK or with LangChain, LangGraph and CrewAI.' },
   HITL: { slug: 'human-in-the-loop', name: 'Human-in-the-loop for AI agents',
+    title: 'Human-in-the-Loop for AI Agents: Approvals and Review',
     intro: 'Keeping a person in command of an AI agent: approvals that can wait hours or days and still resume, a review queue for the answers a judge cannot settle, and what happens to the run in between.' },
   Prompts: { slug: 'prompts', name: 'Prompt versioning and optimization',
     title: 'Prompt Versioning and Optimization for AI Agents',
     intro: 'Prompts as something you version, test and improve with evidence: a gate that catches a bad prompt change before it ships, and loops that write a better prompt from human labels and failed evals.' },
   Architecture: { slug: 'agent-architecture', name: 'AI agent architecture',
+    title: 'AI Agent Architecture: Harness, Memory and Transactions',
     intro: 'How to build an AI agent that holds up in production: where the model should decide and where code should, what a harness adds to a framework, and what memory and transactions need before you can trust them.' },
   'Online Evaluation': { slug: 'online-evaluation', name: 'Online evaluation for AI agents',
+    title: 'Online Evaluation for AI Agents in Production',
     intro: 'Online evaluation scores what an AI agent actually did in production: policies sample live traffic and run scorers on a schedule, a person reviews the answers a judge cannot settle, and each failure found becomes a test.' },
 };
 // A post has one `tag:` — the label on its card — and may list more topics in
@@ -147,11 +156,84 @@ posts.forEach((p, idx) => {
 const esc2 = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function renderMarkdown(body) {
+// The site's own markdown.js, so the pre-rendered copy and the reading time are
+// exactly what the browser produces.
+const MD = (() => {
   const win = {};
   new Function('window', fs.readFileSync(path.join(ROOT, 'markdown.js'), 'utf8')).call(win, win);
-  return win.FA_MD.render(body);
+  return win.FA_MD;
+})();
+const renderMarkdown = body => MD.render(body);
+
+// Pixel size of a JPEG, PNG or WebP, read from the file header. Written into the
+// page as width/height so the browser holds the space before the image arrives.
+function imageSize(file) {
+  const b = fs.readFileSync(file);
+  if (b[0] === 0x89 && b.toString('latin1', 1, 4) === 'PNG') return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') {
+    const kind = b.toString('latin1', 12, 16);
+    if (kind === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (kind === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+    if (kind === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  }
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    for (let i = 2; i + 9 < b.length;) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1];
+      // SOF0..SOF15 carry the frame size; C4, C8 and CC are tables, not frames.
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  throw new Error('could not read the image size of ' + file);
 }
+// What the page shows for a cover: a .webp beside the JPEG when there is one
+// (a quarter of the bytes), else the cover itself. The JPEG stays the share
+// image either way, because social scrapers are pickier about formats.
+function shown(cover) {
+  if (!cover) return null;
+  const rel = cover.replace(/^\./, '');
+  const webp = rel.replace(/\.(jpe?g|png)$/i, '.webp');
+  // The Mac's file system ignores letter case and GitHub Pages does not, so
+  // compare against the names actually in the folder.
+  const there = f => fs.existsSync(path.dirname(path.join(ROOT, f))) &&
+    fs.readdirSync(path.dirname(path.join(ROOT, f))).includes(path.basename(f));
+  const src = webp !== rel && there(webp) ? webp : rel;
+  if (!there(src)) throw new Error('cover not found (check the letter case too): ' + cover);
+  const [w, h] = imageSize(path.join(ROOT, src));
+  return { src, w, h };
+}
+// Length of an MP4 in whole seconds, from its movie header (moov > mvhd). Video
+// results want a duration, and the build has no ffprobe to ask.
+function mp4Seconds(file) {
+  const fd = fs.openSync(file, 'r');
+  try {
+    const size = fs.fstatSync(fd).size, head = Buffer.alloc(16);
+    const find = (type, from, to) => {
+      for (let pos = from; pos + 8 <= to;) {
+        fs.readSync(fd, head, 0, 16, pos);
+        let len = head.readUInt32BE(0), hdr = 8;
+        if (len === 1) { len = Number(head.readBigUInt64BE(8)); hdr = 16; }
+        else if (len === 0) len = to - pos;
+        if (len < hdr) break;
+        if (head.toString('latin1', 4, 8) === type) return [pos + hdr, pos + len];
+        pos += len;
+      }
+      return null;
+    };
+    const moov = find('moov', 0, size);
+    const mvhd = moov && find('mvhd', moov[0], moov[1]);
+    if (!mvhd) throw new Error('no movie header in ' + file);
+    const b = Buffer.alloc(32);
+    fs.readSync(fd, b, 0, 32, mvhd[0]);
+    const v1 = b[0] === 1;                         // version 1 stores 64-bit times
+    const scale = b.readUInt32BE(v1 ? 20 : 12);
+    const ticks = v1 ? Number(b.readBigUInt64BE(24)) : b.readUInt32BE(16);
+    if (!scale || !ticks) throw new Error('no duration in ' + file);
+    return Math.round(ticks / scale);
+  } finally { fs.closeSync(fd); }
+}
+const isoDuration = s => 'PT' + (s >= 60 ? Math.floor(s / 60) + 'M' : '') + (s % 60) + 'S';
 
 // Structured data: tells a search engine this is an article (headline, author,
 // dates, image), where it sits in the site, and — for a post built around a
@@ -231,6 +313,7 @@ function jsonLd(p, desc, img) {
     thumbnailUrl: [SITE + v[2].replace(/\.(mp4|webm)$/, '.jpg')],
     contentUrl: SITE + v[2],
     uploadDate: p.date.toISOString(),
+    duration: /\.mp4$/.test(v[2]) ? isoDuration(mp4Seconds(path.join(ROOT, v[2]))) : undefined,
   });
   // "<" never appears raw, so no value can close the script element early.
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
@@ -245,6 +328,13 @@ function searchTitle(t, brand = ' — FastAIAgent') {
 }
 
 const shell = fs.readFileSync(path.join(ROOT, 'post.html'), 'utf8');
+const FIRST_SCRIPT = '<script src="./assets/vendor/react.production.min.js"></script>';
+if (shell.split(FIRST_SCRIPT).length !== 2) throw new Error('post.html no longer loads React from assets/vendor/ as its first script');
+
+posts.forEach(p => {
+  p.minutes = MD.minutes(p.meta, p.body);          // the front matter's value, else words / 220
+  p.shown = shown(p.meta.cover);
+});
 
 posts.forEach(p => {
   const { meta, body } = p;
@@ -258,6 +348,9 @@ posts.forEach(p => {
   const sdesc = (meta.seo_description || desc).replace(/\s+/g, ' ').trim();
   if (meta.seo_description && sdesc.length > 160) throw new Error(`seo_description is ${sdesc.length} characters, over 160: ` + p.slug);
   const img = meta.cover ? SITE + meta.cover.replace(/^\./, '') : `${SITE}/assets/social-default.jpg`;  // SVG is not rendered by social scrapers
+  // The image above the article, when the post shows one (`hero: false` keeps
+  // the cover for the card and the share preview only).
+  const hero = meta.hero !== 'false' ? p.shown : null;
 
   const head = [
     `<title>${esc2(title)}</title>`,
@@ -279,7 +372,17 @@ posts.forEach(p => {
     `<meta property="og:image:alt" content="${esc2(meta.title)}">`,
     p.updated > p.date ? `<meta property="article:modified_time" content="${p.updated.toISOString()}">` : '',
     `<script type="application/ld+json">${jsonLd(p, sdesc, img)}</script>`,
+    // The cover is the largest thing on the first screen and the page only asks
+    // for it once its script has run; this starts the download with the page.
+    hero ? `<link rel="preload" as="image" href="${esc2(hero.src)}" fetchpriority="high">` : '',
   ].filter(Boolean).join('\n');
+  // What post.html needs to draw the header — title, summary, date, cover —
+  // before the article's markdown has arrived. Without it the page first drew an
+  // empty frame, then pushed everything down when the post loaded.
+  const first = { slug: p.slug, title: meta.title, seo_title: meta.seo_title, summary: desc, tag: meta.tag,
+    topics: meta.topics, date: meta.date, minutes: p.minutes, author: meta.author || 'FastAIFoundry team',
+    kind: meta.kind, series: meta.series, part: meta.part, cover: meta.cover, hero: meta.hero,
+    heroSrc: hero ? hero.src : undefined, heroW: hero ? hero.w : undefined, heroH: hero ? hero.h : undefined };
 
   // Pre-rendered article, hidden as soon as we know scripting is on, so a
   // browser never shows it twice. Identical content either way.
@@ -288,8 +391,10 @@ posts.forEach(p => {
 <h1>${esc2(meta.title)}</h1>
 <p>${esc2(desc)}</p>
 <p>${esc2(meta.date)} · ${esc2(meta.author || '')}${meta.tag ? ' · ' + (topicOf(p) ? `<a href="${topicOf(p).href}">${esc2(meta.tag)}</a>` : esc2(meta.tag)) : ''}</p>
-${meta.cover && meta.hero !== 'false' ? `<img src="${esc2(meta.cover.replace(/^\./, ''))}" alt="${esc2(meta.title)}">` : ''}
+${hero ? `<img src="${esc2(hero.src)}" alt="${esc2(meta.title)}" width="${hero.w}" height="${hero.h}">` : ''}
+<div data-post-body>
 ${renderMarkdown(body)}
+</div>
 </article>
 <nav>
 <h2>Keep reading</h2>
@@ -305,10 +410,14 @@ ${p.related.map(r => `<li><a href="/blog/${r.slug}/">${esc2(r.title)}</a></li>`)
     // which from /blog/<slug>/ would look one level deep and 404. A base of /
     // makes every relative URL resolve from the site root.
     .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">')
-    .replace('<script src="./support.js"></script>',
-      `<script>window.FA_POST_SLUG=${JSON.stringify(p.slug)}</script>\n${head}\n<style>.js #prerender{display:none}</style>\n<script>document.documentElement.className+=' js'</script>\n<script src="/support.js"></script>`)
+    // The post's own tags go in ahead of the first script the shell loads, so
+    // the title and share tags are the first things in the head.
+    // (Replacements are functions: given a string, replace() would expand a
+    // "$&" or "$'" in a title, summary or code sample as a pattern.)
+    .replace(FIRST_SCRIPT, () =>
+      `<script>window.FA_POST_SLUG=${JSON.stringify(p.slug)};window.FA_POST_META=${JSON.stringify(first).replace(/</g, '\\u003c')}</script>\n${head}\n<style>.js #prerender{display:none}</style>\n<script>document.documentElement.className+=' js'</script>\n${FIRST_SCRIPT}`)
     .replace('<script>window.FA_DEFER_PAGEVIEW=1</script>', '<script>window.FA_DEFER_PAGEVIEW=1</script>')
-    .replace('<body>', '<body>\n' + pre)
+    .replace('<body>', () => '<body>\n' + pre)
     // the shell's own relative refs must resolve from /blog/<slug>/
     .replace(/(src|href)="\.\//g, '$1="/')
     // the shell's placeholder title would otherwise sit in the document twice
@@ -357,6 +466,18 @@ fs.writeFileSync(path.join(ROOT, 'posts/series.js'),
     Object.fromEntries(posts.map(p => [p.slug, p.related])), null, 2) + ';\n' +
   'window.FA_TOPICS = ' + JSON.stringify(
     Object.fromEntries(topics.map(t => [t.tag, { slug: t.slug, name: t.name, count: t.posts.length }])), null, 2) + ';\n');
+
+// --- posts/meta.js --------------------------------------------------------
+// What a blog card shows, for every post, in manifest order. blog.html used to
+// download all the posts' markdown just to read their front matter — one
+// request per post, growing with every post published.
+fs.writeFileSync(path.join(ROOT, 'posts/meta.js'),
+  '// Generated by tools/build-blog-meta.js — do not edit by hand.\n' +
+  'window.FA_POSTS = ' + JSON.stringify(posts.map(p => ({
+    slug: p.slug, title: p.meta.title, date: p.meta.date, tag: p.meta.tag, topics: p.meta.topics,
+    summary: (p.meta.summary || '').replace(/\s+/g, ' ').trim(), minutes: p.minutes,
+    cover: p.shown ? p.shown.src : undefined, kind: p.meta.kind, series: p.meta.series, part: p.meta.part,
+  })), null, 1) + ';\n');
 
 // --- blog index -----------------------------------------------------------
 // blog.html builds its cards in the browser, so a crawler that does not run
