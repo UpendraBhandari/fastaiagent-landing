@@ -26,7 +26,13 @@
                '"><source src="' + src + '" type="video/' + (/\.webm$/i.test(src) ? 'webm' : 'mp4') +
                '">' + alt + '</video>' + cap + '</figure>';
       }
-      return '<figure><img src="' + src + '" alt="' + alt + '" loading="lazy">' + cap + '</figure>';
+      // `#800x450` on the path is the size the image is drawn at (the file can hold
+      // twice the pixels). With it the browser keeps the space while the image loads,
+      // so the text below does not jump.
+      const size = /#(\d+)x(\d+)$/.exec(src);
+      if (size) src = src.slice(0, size.index);
+      const dims = size ? ' width="' + size[1] + '" height="' + size[2] + '"' : '';
+      return '<figure><img src="' + src + '" alt="' + alt + '"' + dims + ' loading="lazy">' + cap + '</figure>';
     });
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
       const ext = /^https?:\/\//.test(u) ? ' target="_blank" rel="noopener"' : '';

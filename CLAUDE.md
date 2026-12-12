@@ -254,6 +254,11 @@ the numbers. Each was a real regression before it was a rule.
   `<helmet>` it ran late and a light-mode visitor saw the page dark first. The
   favicon link is in the native head for the same reason (the browser asked
   for `/favicon.ico` before the helmet was applied).
+- **An image near the top of a post says its size.** `![alt](/posts/images/x.webp#800x450 "caption")`
+  — `markdown.js` turns the `#800x450` into `width` / `height`, so the space is
+  held while the image loads and the text below does not jump. It is the size
+  the image is drawn at; the file can hold twice the pixels. Screenshots far
+  down a post work without it.
 - **What sits below an article waits for the article.** `post.html` holds the
   series links, "Keep reading" and the "Try it" box until the markdown has
   arrived, so they are never drawn under the header and pushed down. If the

@@ -6,7 +6,16 @@
     <description>Notes from the harness: replay, guardrails, evaluation, and what it takes to operate agents in production.</description>
     <language>en</language>
     <atom:link href="https://fastaiagent.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Fast to Production, Part 1: What Makes an AI Agent Production-Ready?</title>
+      <link>https://fastaiagent.net/blog/fast-to-production-part-1-production-ready-ai-agent/</link>
+      <guid isPermaLink="true">https://fastaiagent.net/blog/fast-to-production-part-1-production-ready-ai-agent/</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Every framework is fast to a demo. The time goes into what comes after it. Ten questions a production-ready AI agent has to answer yes to, where the months between demo and production actually go, and what the &quot;fast&quot; in FastAIAgent means.</description>
+      <category>Production</category>
+      <dc:creator>Upendra Bhandari</dc:creator>
+    </item>
     <item>
       <title>AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests</title>
       <link>https://fastaiagent.net/blog/ai-evals-tutorial-part-4-evals-in-ci/</link>

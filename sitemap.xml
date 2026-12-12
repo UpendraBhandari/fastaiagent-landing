@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://fastaiagent.net/blog/topic/agent-architecture/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -88,6 +88,12 @@
     <loc>https://fastaiagent.net/blog/topic/online-evaluation/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fastaiagent.net/blog/fast-to-production-part-1-production-ready-ai-agent/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>

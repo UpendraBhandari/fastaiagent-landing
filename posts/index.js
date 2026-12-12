@@ -1,5 +1,6 @@
 // Blog manifest: list post slugs, newest first. Each slug maps to posts/<slug>.md
 window.FA_POST_SLUGS = [
+  "fast-to-production-part-1-production-ready-ai-agent",
   "ai-evals-tutorial-part-4-evals-in-ci",
   "ai-evals-tutorial-part-3-tool-calls-retrieval",
   "ai-evals-tutorial-part-2-llm-as-a-judge",
