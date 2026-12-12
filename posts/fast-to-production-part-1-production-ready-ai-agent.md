@@ -20,7 +20,7 @@ It stands for the distance between that demo and an agent you would let touch a 
 
 ![The distance between an AI agent demo and a production-ready AI agent: the demo takes one afternoon, ten questions sit between it and production](/posts/images/ai-agent-demo-to-production.webp#800x450 "The demo is one afternoon. Production is ten questions further on.")
 
-This is Part 1 of a four-part series, Fast to Production. This part sets the target: ten questions a production-ready agent has to answer yes to, and where the time between the demo and that list actually goes. Parts 2 to 4 build one agent that passes it, with a clock running.
+This is Part 1 of a four-part series, Fast to Production. This part sets the target: ten questions a production-ready AI agent has to answer yes to, and where the time between the demo and that list actually goes. Parts 2 to 4 build one agent that passes it, with a clock running.
 
 ## The demo is the fast part everywhere
 
@@ -32,9 +32,9 @@ Then someone asks the questions the demo never had to answer. What happens when 
 
 None of these is about the model. All of them are about what surrounds it. That surrounding is the harness, and [a framework that builds the agent does not give it to you](/blog/agent-framework-is-not-a-harness/).
 
-## The production-ready checklist
+## The production-ready AI agent checklist
 
-An agent is production-ready when you can answer yes to these ten. They are written as questions on purpose: you can put them to any agent, built with anything.
+An AI agent is production-ready when you can answer yes to these ten. They are written as questions on purpose: you can put them to any agent, built with anything.
 
 ![Production-ready AI agent checklist: see what it did, stop it before it acts, put a ceiling on every run, survive a restart, let a person approve later, remember the right things, answer from your documents, prove a change is better, turn a failure into a test, prove it to someone else](/posts/images/production-ready-ai-agent-checklist.webp#800x600 "The production-ready AI agent checklist, in short. Each item is a question below.")
 
@@ -58,7 +58,7 @@ An agent is production-ready when you can answer yes to these ten. They are writ
 
 **10. Can you prove all of this to someone else?** An auditor, a customer's security team, your own risk function. They want the record that the control ran, produced by the system, not a document saying the control exists. ([Evidence, not attestation](/blog/evidence-not-attestation/).)
 
-## Where the time goes
+## Where the time goes between prototype and production
 
 No item on that list is hard. Each one has a good product behind it: a tracing platform, a guardrails library, a workflow engine for the restarts, an approvals tool, a vector store, an eval framework, a prompt manager.
 
@@ -123,6 +123,10 @@ An AI agent is production-ready when you can see what it did, stop it before it 
 ### How do you take an AI agent from prototype to production?
 
 Add what the prototype never needed: tracing, guardrails that block, run limits, crash recovery, human approval, scoped memory, visible retrieval, evals with a release gate, and a way to turn a production failure into a test. Most of the time goes into connecting separate products for each of these, not into writing the agent.
+
+### What is the difference between an AI agent demo and an AI agent in production?
+
+A demo is a model, a prompt and a few tools, and it only has to work once, in the meeting. An agent in production also has to be seen, stopped, limited, restarted, approved, tested and proven. None of that is about the model. It is the harness around it.
 
 ### What does the "fast" in FastAIAgent mean?
 
