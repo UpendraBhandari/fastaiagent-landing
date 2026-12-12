@@ -12,6 +12,12 @@ window.FA_SERIES = {
       "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
       "part": 2,
       "of": 4
+    },
+    {
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "part": 3,
+      "of": 4
     }
   ],
   "AI Evals Tutorial": [
@@ -124,6 +130,23 @@ window.FA_SERIES = {
   ]
 };
 window.FA_RELATED = {
+  "fast-to-production-part-3-human-approval-crash-recovery-evals": [
+    {
+      "slug": "ai-evals-tutorial-part-1-first-eval",
+      "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
+      "tag": "AI Evals"
+    },
+    {
+      "slug": "labels-know-the-better-prompt",
+      "title": "Your Labels Already Know the Better Prompt",
+      "tag": "AutoLLM · SDK"
+    },
+    {
+      "slug": "ship-an-agent-without-evals",
+      "title": "You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?",
+      "tag": "Evaluation"
+    }
+  ],
   "fast-to-production-part-2-productionize-ai-agent": [
     {
       "slug": "agent-framework-is-not-a-harness",
@@ -143,6 +166,11 @@ window.FA_RELATED = {
   ],
   "fast-to-production-part-1-production-ready-ai-agent": [
     {
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
+    },
+    {
       "slug": "agent-framework-is-not-a-harness",
       "title": "An Agent Framework Is Not an Agent Harness",
       "tag": "Harness"
@@ -151,11 +179,6 @@ window.FA_RELATED = {
       "slug": "your-agent-needs-transactions",
       "title": "Your Agent Needs Transactions, Not Just Tools",
       "tag": "Durability"
-    },
-    {
-      "slug": "where-should-ai-actually-be",
-      "title": "Where Should AI Actually Be in the System?",
-      "tag": "Architecture"
     }
   ],
   "ai-evals-tutorial-part-4-evals-in-ci": [
@@ -182,14 +205,14 @@ window.FA_RELATED = {
       "tag": "AI Evals"
     },
     {
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
+    },
+    {
       "slug": "calibrate-your-llm-judge",
       "title": "Every Eval Trusts an LLM Judge. Who Checks the Judge?",
       "tag": "AutoLLM · SDK"
-    },
-    {
-      "slug": "online-evaluation-policies",
-      "title": "Your Evals Test the Dataset. Production Tests the Agent.",
-      "tag": "Online Evaluation"
     }
   ],
   "ai-evals-tutorial-part-2-llm-as-a-judge": [
@@ -204,12 +227,17 @@ window.FA_RELATED = {
       "tag": "AutoLLM · SDK"
     },
     {
-      "slug": "how-many-answers-has-anyone-read",
-      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
-      "tag": "Evaluation"
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
     }
   ],
   "ai-evals-tutorial-part-1-first-eval": [
+    {
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
+    },
     {
       "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
       "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
@@ -219,11 +247,6 @@ window.FA_RELATED = {
       "slug": "ai-evals-tutorial-part-4-evals-in-ci",
       "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
       "tag": "AI Evals"
-    },
-    {
-      "slug": "online-evaluation-policies",
-      "title": "Your Evals Test the Dataset. Production Tests the Agent.",
-      "tag": "Online Evaluation"
     }
   ],
   "eu-ai-act-requirements-for-ai-agents": [
@@ -313,6 +336,11 @@ window.FA_RELATED = {
   ],
   "labels-know-the-better-prompt": [
     {
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
+    },
+    {
       "slug": "strong-model-reads-balance-sheet-wrong",
       "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
       "tag": "Evaluation"
@@ -321,11 +349,6 @@ window.FA_RELATED = {
       "slug": "prompt-changed-agent-broke-nobody-noticed",
       "title": "The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.",
       "tag": "Prompts"
-    },
-    {
-      "slug": "calibrate-your-llm-judge",
-      "title": "Every Eval Trusts an LLM Judge. Who Checks the Judge?",
-      "tag": "AutoLLM · SDK"
     }
   ],
   "evaluation-part-2-after-it-ships": [
@@ -347,6 +370,11 @@ window.FA_RELATED = {
   ],
   "evaluation-part-1-before-it-ships": [
     {
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
+    },
+    {
       "slug": "ai-evals-tutorial-part-4-evals-in-ci",
       "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
       "tag": "AI Evals"
@@ -355,11 +383,6 @@ window.FA_RELATED = {
       "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
       "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
       "tag": "AI Evals"
-    },
-    {
-      "slug": "strong-model-reads-balance-sheet-wrong",
-      "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
-      "tag": "Evaluation"
     }
   ],
   "guarded-at-the-edge": [
@@ -425,9 +448,9 @@ window.FA_RELATED = {
       "tag": "AI Evals"
     },
     {
-      "slug": "calibrate-your-llm-judge",
-      "title": "Every Eval Trusts an LLM Judge. Who Checks the Judge?",
-      "tag": "AutoLLM · SDK"
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
     }
   ],
   "which-agents-would-fail-an-eu-ai-act-audit": [
@@ -517,6 +540,11 @@ window.FA_RELATED = {
   ],
   "where-should-ai-actually-be": [
     {
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
+    },
+    {
       "slug": "fast-to-production-part-2-productionize-ai-agent",
       "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
       "tag": "Production"
@@ -525,15 +553,15 @@ window.FA_RELATED = {
       "slug": "fast-to-production-part-1-production-ready-ai-agent",
       "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
       "tag": "Production"
-    },
-    {
-      "slug": "five-people-evaluating-your-agent-platform",
-      "title": "Five People Are Evaluating Your Agent Platform. One of Them Is You.",
-      "tag": "Platform"
     }
   ],
   "five-people-evaluating-your-agent-platform": [
     {
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
+    },
+    {
       "slug": "fast-to-production-part-2-productionize-ai-agent",
       "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
       "tag": "Production"
@@ -542,11 +570,6 @@ window.FA_RELATED = {
       "slug": "fast-to-production-part-1-production-ready-ai-agent",
       "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
       "tag": "Production"
-    },
-    {
-      "slug": "where-should-ai-actually-be",
-      "title": "Where Should AI Actually Be in the System?",
-      "tag": "Architecture"
     }
   ],
   "guardrails-that-actually-block": [
@@ -578,12 +601,17 @@ window.FA_RELATED = {
       "tag": "Production"
     },
     {
-      "slug": "your-agent-needs-transactions",
-      "title": "Your Agent Needs Transactions, Not Just Tools",
-      "tag": "Durability"
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
     }
   ],
   "strong-model-reads-balance-sheet-wrong": [
+    {
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
+    },
     {
       "slug": "ai-evals-tutorial-part-4-evals-in-ci",
       "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
@@ -593,11 +621,6 @@ window.FA_RELATED = {
       "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
       "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
       "tag": "AI Evals"
-    },
-    {
-      "slug": "labels-know-the-better-prompt",
-      "title": "Your Labels Already Know the Better Prompt",
-      "tag": "AutoLLM · SDK"
     }
   ],
   "give-your-agent-memory": [
@@ -607,17 +630,22 @@ window.FA_RELATED = {
       "tag": "Production"
     },
     {
-      "slug": "fast-to-production-part-1-production-ready-ai-agent",
-      "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
       "tag": "Production"
     },
     {
-      "slug": "where-should-ai-actually-be",
-      "title": "Where Should AI Actually Be in the System?",
-      "tag": "Architecture"
+      "slug": "fast-to-production-part-1-production-ready-ai-agent",
+      "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
+      "tag": "Production"
     }
   ],
   "ship-an-agent-without-evals": [
+    {
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
+    },
     {
       "slug": "ai-evals-tutorial-part-4-evals-in-ci",
       "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
@@ -627,14 +655,14 @@ window.FA_RELATED = {
       "slug": "ai-evals-tutorial-part-1-first-eval",
       "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
       "tag": "AI Evals"
-    },
-    {
-      "slug": "evaluation-part-2-after-it-ships",
-      "title": "Tests Passed. Production Is Different.",
-      "tag": "Evaluation"
     }
   ],
   "your-agent-shouldnt-decide-alone": [
+    {
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
+    },
     {
       "slug": "evaluation-part-2-after-it-ships",
       "title": "Tests Passed. Production Is Different.",
@@ -644,11 +672,6 @@ window.FA_RELATED = {
       "slug": "how-many-answers-has-anyone-read",
       "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
       "tag": "Evaluation"
-    },
-    {
-      "slug": "your-agent-needs-transactions",
-      "title": "Your Agent Needs Transactions, Not Just Tools",
-      "tag": "Durability"
     }
   ],
   "agent-was-right-data-was-wrong": [
@@ -687,6 +710,11 @@ window.FA_RELATED = {
   ],
   "your-agent-needs-transactions": [
     {
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
+    },
+    {
       "slug": "fast-to-production-part-1-production-ready-ai-agent",
       "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
       "tag": "Production"
@@ -695,14 +723,14 @@ window.FA_RELATED = {
       "slug": "agent-framework-is-not-a-harness",
       "title": "An Agent Framework Is Not an Agent Harness",
       "tag": "Harness"
-    },
-    {
-      "slug": "fast-to-production-part-2-productionize-ai-agent",
-      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
-      "tag": "Production"
     }
   ],
   "prompt-changed-agent-broke-nobody-noticed": [
+    {
+      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
+      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "tag": "Production"
+    },
     {
       "slug": "labels-know-the-better-prompt",
       "title": "Your Labels Already Know the Better Prompt",
@@ -712,11 +740,6 @@ window.FA_RELATED = {
       "slug": "strong-model-reads-balance-sheet-wrong",
       "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
       "tag": "Evaluation"
-    },
-    {
-      "slug": "see-everything-your-agent-does",
-      "title": "I See Everything My Agent Does. In My Own Environment. No Cloud Account.",
-      "tag": "Observability"
     }
   ],
   "every-production-failure-becomes-a-test": [
@@ -758,7 +781,7 @@ window.FA_TOPICS = {
   "Evaluation": {
     "slug": "evaluation",
     "name": "AI agent evaluation",
-    "count": 13
+    "count": 14
   },
   "Guardrails": {
     "slug": "guardrails",
@@ -788,17 +811,17 @@ window.FA_TOPICS = {
   "HITL": {
     "slug": "human-in-the-loop",
     "name": "Human-in-the-loop for AI agents",
-    "count": 4
+    "count": 5
   },
   "Prompts": {
     "slug": "prompts",
     "name": "Prompt versioning and optimization",
-    "count": 3
+    "count": 4
   },
   "Architecture": {
     "slug": "agent-architecture",
     "name": "AI agent architecture",
-    "count": 7
+    "count": 8
   },
   "Online Evaluation": {
     "slug": "online-evaluation",

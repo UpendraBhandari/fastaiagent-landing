@@ -96,7 +96,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <h3>How the rest of the series will show it</h3>
 <p>Parts 2 to 4 build the support agent from this article until it answers yes to the checklist. Three rules apply to all of them:</p>
 <ul><li>A clean machine and the published package. Nothing installed from source.</li><li>Every code block is run as written, and the output shown is the output it produced.</li><li>A clock and a line count for each step, including the steps that were slow.</li></ul>
-<p><strong><a href="/blog/fast-to-production-part-2-productionize-ai-agent/">Part 2</a></strong> builds it: tools, memory, the policy documents, guardrails, limits, and the trace of a run. <strong>Part 3</strong> makes it safe to change: evals, a release gate, a manager's approval, and a restart in the middle of a refund. <strong>Part 4</strong> runs it: serving it, watching what it costs, replaying a failure into a test, and the final tally of time and code.</p>
+<p><strong><a href="/blog/fast-to-production-part-2-productionize-ai-agent/">Part 2</a></strong> builds it: tools, memory, the policy documents, guardrails, limits, and the trace of a run. <strong><a href="/blog/fast-to-production-part-3-human-approval-crash-recovery-evals/">Part 3</a></strong> makes it safe to change: evals, a release gate, a manager's approval, and a restart in the middle of a refund. <strong>Part 4</strong> runs it: serving it, watching what it costs, replaying a failure into a test, and the final tally of time and code.</p>
 <h3>Questions and answers</h3>
 <h4>What makes an AI agent production-ready?</h4>
 <p>An AI agent is production-ready when you can see what it did, stop it before it acts, cap what a run can spend, restart it without repeating an action, pause it for a person's approval, and prove a change made it better before it ships. A demo needs none of these. The checklist in this article has ten such questions.</p>
@@ -115,9 +115,9 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <nav>
 <h2>Keep reading</h2>
 <ul>
+<li><a href="/blog/fast-to-production-part-3-human-approval-crash-recovery-evals/">Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent</a></li>
 <li><a href="/blog/agent-framework-is-not-a-harness/">An Agent Framework Is Not an Agent Harness</a></li>
 <li><a href="/blog/your-agent-needs-transactions/">Your Agent Needs Transactions, Not Just Tools</a></li>
-<li><a href="/blog/where-should-ai-actually-be/">Where Should AI Actually Be in the System?</a></li>
 </ul>
 <p>More on <a href="/blog/topic/agent-architecture/">AI agent architecture</a> · <a href="/blog.html">All posts</a></p>
 </nav>

@@ -112,7 +112,7 @@ Parts 2 to 4 build the support agent from this article until it answers yes to t
 - Every code block is run as written, and the output shown is the output it produced.
 - A clock and a line count for each step, including the steps that were slow.
 
-**[Part 2](/blog/fast-to-production-part-2-productionize-ai-agent/)** builds it: tools, memory, the policy documents, guardrails, limits, and the trace of a run. **Part 3** makes it safe to change: evals, a release gate, a manager's approval, and a restart in the middle of a refund. **Part 4** runs it: serving it, watching what it costs, replaying a failure into a test, and the final tally of time and code.
+**[Part 2](/blog/fast-to-production-part-2-productionize-ai-agent/)** builds it: tools, memory, the policy documents, guardrails, limits, and the trace of a run. **[Part 3](/blog/fast-to-production-part-3-human-approval-crash-recovery-evals/)** makes it safe to change: evals, a release gate, a manager's approval, and a restart in the middle of a refund. **Part 4** runs it: serving it, watching what it costs, replaying a failure into a test, and the final tally of time and code.
 
 ## Questions and answers
 
