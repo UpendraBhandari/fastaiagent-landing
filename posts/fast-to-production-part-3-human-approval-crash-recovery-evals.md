@@ -712,7 +712,7 @@ That answer is correct, and the customer is stuck, because nobody was asked. A r
 
 Eight of the ten questions from [Part 1](/blog/fast-to-production-part-1-production-ready-ai-agent/) now have a yes. One is still open for this agent: a failure does not yet become a test.
 
-Part 4 runs the agent as a service, watches what it costs, replays a failed run into a test, and adds up the time and the code of the whole series.
+[Part 4](/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/) runs the agent as a service, watches what it costs, replays a failed run into a test, and adds up the time and the code of the whole series.
 
 ## Questions and answers
 

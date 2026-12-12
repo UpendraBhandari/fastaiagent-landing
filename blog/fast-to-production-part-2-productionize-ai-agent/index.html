@@ -429,7 +429,7 @@ refunds: [('1042', 120.0)]</code></pre>
 <h3>What is still open</h3>
 <p>Five of the ten questions from Part 1 now have a yes. Four are still open for this agent.</p>
 <ul><li>It cannot survive a restart in the middle of a refund.</li><li>A refund above 500 euro needs a manager's approval, and nobody can give it yet.</li><li>Nothing proves that the next change to the prompt makes it better.</li><li>A failure does not yet become a test.</li></ul>
-<p><a href="/blog/fast-to-production-part-3-human-approval-crash-recovery-evals/">Part 3</a> takes the first three: evals and a release gate, a manager's approval that can wait until tomorrow, and a restart between the refund and the reply. Part 4 runs the agent as a service and turns a failed run into a test.</p>
+<p><a href="/blog/fast-to-production-part-3-human-approval-crash-recovery-evals/">Part 3</a> takes the first three: evals and a release gate, a manager's approval that can wait until tomorrow, and a restart between the refund and the reply. <a href="/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/">Part 4</a> runs the agent as a service and turns a failed run into a test.</p>
 <h3>Questions and answers</h3>
 <h4>How do you productionize an AI agent fast?</h4>
 <p>Keep the demo, and add what production asks for one step at a time, in the same framework: observability with a trace of every run, guardrails on tool calls and replies, limits on steps and tool calls, answers taken from your documents, and memory kept apart per customer. In this tutorial that is five steps, 61 lines of Python and one install. Most of the time usually goes into joining separate tools, so the fewer there are, the faster it goes.</p>
@@ -450,9 +450,9 @@ refunds: [('1042', 120.0)]</code></pre>
 <nav>
 <h2>Keep reading</h2>
 <ul>
+<li><a href="/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/">Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test</a></li>
 <li><a href="/blog/agent-framework-is-not-a-harness/">An Agent Framework Is Not an Agent Harness</a></li>
 <li><a href="/blog/agent-was-right-data-was-wrong/">The Agent Was Right. The Data Was Wrong.</a></li>
-<li><a href="/blog/traces-the-flight-recorder/">Every Agent Run Has a Flight Recorder</a></li>
 </ul>
 <p>More on <a href="/blog/topic/guardrails/">AI agent guardrails</a> · More on <a href="/blog/topic/observability/">AI agent observability and tracing</a> · More on <a href="/blog/topic/agent-architecture/">AI agent architecture</a> · <a href="/blog.html">All posts</a></p>
 </nav>

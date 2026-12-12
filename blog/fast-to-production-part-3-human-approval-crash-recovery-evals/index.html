@@ -493,7 +493,7 @@ persisted run_id=4d3721a8a191461ca708474408f73648</code></pre>
 <p>That answer is correct, and the customer is stuck, because nobody was asked. A real model reads the policy, so it has to be told that the tool is the way to the manager. That is the sentence Step 1 added to the tool's description.</p>
 <h3>What is still open</h3>
 <p>Eight of the ten questions from <a href="/blog/fast-to-production-part-1-production-ready-ai-agent/">Part 1</a> now have a yes. One is still open for this agent: a failure does not yet become a test.</p>
-<p>Part 4 runs the agent as a service, watches what it costs, replays a failed run into a test, and adds up the time and the code of the whole series.</p>
+<p><a href="/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/">Part 4</a> runs the agent as a service, watches what it costs, replays a failed run into a test, and adds up the time and the code of the whole series.</p>
 <h3>Questions and answers</h3>
 <h4>How do you run evals for an AI agent before it goes to production?</h4>
 <p>Write a small set of test questions with the answers you expect, run the real agent against them, and stop the release when a case fails. With FastAIAgent that is a JSONL file of cases and one command, <code>fastaiagent eval run</code> with <code>--fail-under</code>. Every eval run is kept, so you can open the case that failed and the trace behind it.</p>

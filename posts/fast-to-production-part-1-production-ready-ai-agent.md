@@ -54,7 +54,7 @@ An AI agent is production-ready when you can answer yes to these ten. They are w
 
 **8. Do you know a change made it better before it ships?** Test cases, scorers, and a gate in CI that fails the build when the pass rate drops. Prompts are versioned, so "what changed" has an answer and a rollback. ([The AI Evals Tutorial](/blog/topic/ai-evals-tutorial/) builds this in four parts.)
 
-**9. Does a production failure become a test?** The bad run can be replayed from the step where it went wrong, fixed, and kept as a test case so it cannot ship twice. ([Every production failure should become a test](/blog/every-production-failure-becomes-a-test/).)
+**9. Does a production failure become a test?** The bad run can be replayed without repeating what it did, fixed, and kept as a test case so it cannot ship twice. ([Every production failure should become a test](/blog/every-production-failure-becomes-a-test/).)
 
 **10. Can you prove all of this to someone else?** An auditor, a customer's security team, your own risk function. They want the record that the control ran, produced by the system, not a document saying the control exists. ([Evidence, not attestation](/blog/evidence-not-attestation/).)
 
@@ -90,7 +90,7 @@ Here is the checklist again, with what that one install gives you for each item.
 6. **Remember the right things.** `Memory`, scoped to one user.
 7. **Answer from your documents.** `LocalKB` indexes your documents and searches them by meaning and by keyword.
 8. **Prove a change is better.** `evaluate` runs the agent against a set of test cases and scores it. `PromptRegistry` keeps every version of a prompt.
-9. **Turn a failure into a test.** `Replay` opens a recorded run and reruns it from the step you choose.
+9. **Turn a failure into a test.** `Replay` opens a recorded run and runs it again with a change, with the tools that act switched off.
 
 A list is a claim, not a demonstration. Parts 2 to 4 use every item on it, on the support agent from this article, with the code and what it printed.
 
@@ -112,7 +112,7 @@ Parts 2 to 4 build the support agent from this article until it answers yes to t
 - Every code block is run as written, and the output shown is the output it produced.
 - A clock and a line count for each step, including the steps that were slow.
 
-**[Part 2](/blog/fast-to-production-part-2-productionize-ai-agent/)** builds it: tools, memory, the policy documents, guardrails, limits, and the trace of a run. **[Part 3](/blog/fast-to-production-part-3-human-approval-crash-recovery-evals/)** makes it safe to change: evals, a release gate, a manager's approval, and a restart in the middle of a refund. **Part 4** runs it: serving it, watching what it costs, replaying a failure into a test, and the final tally of time and code.
+**[Part 2](/blog/fast-to-production-part-2-productionize-ai-agent/)** builds it: tools, memory, the policy documents, guardrails, limits, and the trace of a run. **[Part 3](/blog/fast-to-production-part-3-human-approval-crash-recovery-evals/)** makes it safe to change: evals, a release gate, a manager's approval, and a restart in the middle of a refund. **[Part 4](/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/)** runs it: serving it, watching what it costs, replaying a failure into a test, and the final tally of time and code.
 
 ## Questions and answers
 

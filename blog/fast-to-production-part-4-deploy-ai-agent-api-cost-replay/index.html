@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The nav wraps to more rows on a narrow screen. These are its real heights, so the space is held before it loads; re-measure with tools/nav-heights.mjs if its links change. -->
+<style>:root{--nav-h:61px}@media (max-width:894px){:root{--nav-h:107px}}@media (max-width:580px){:root{--nav-h:147px}}@media (max-width:409px){:root{--nav-h:183px}}</style>
+<link rel="icon" href="/assets/logo-dark.svg">
+<!-- Theme before the first paint: the visitor's stored choice, else the device's light or dark setting. nav.dc.html applies the same rule. -->
+<script>(function(){var t;try{t=localStorage.getItem('fa-theme')}catch(e){}try{if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){t='dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>window.FA_POST_SLUG="fast-to-production-part-4-deploy-ai-agent-api-cost-replay";window.FA_POST_META={"slug":"fast-to-production-part-4-deploy-ai-agent-api-cost-replay","title":"Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test","seo_title":"Deploy an AI Agent as an API: Cost Tracking and Replay","summary":"The agent from Part 3 is safe, and it is still a script in a folder. Nobody else can call it, nobody knows what a reply costs, and when a new prompt pays a refund that no customer asked for, nothing stops the same prompt from shipping again. Three steps later it is an API behind a token, every run shows its cost and has a ceiling, and the failed run has been replayed into a test that blocks the release. Then the whole series is added up.","tag":"Production","topics":"Architecture, Agent Replay, Evaluation, Observability","date":"Dec 12, 2026","minutes":25,"author":"Upendra Bhandari","series":"Fast to Production","part":"4","cover":"./posts/images/fast-to-production-part-4-cover.jpg","hero":"false"}</script>
+<title>Deploy an AI Agent as an API: Cost Tracking and Replay</title>
+<meta name="description" content="Deploy an AI agent as an API in Python, track LLM cost per request, set a budget limit per run, and replay a production failure into a regression test.">
+<link rel="canonical" href="https://fastaiagent.net/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test">
+<meta property="og:description" content="The agent from Part 3 is safe, and it is still a script in a folder. Nobody else can call it, nobody knows what a reply costs, and when a new prompt pays a refund that no customer asked for, nothing stops the same prompt from shipping again. Three steps later it is an API behind a token, every run shows its cost and has a ceiling, and the failed run has been replayed into a test that blocks the release. Then the whole series is added up.">
+<meta property="og:url" content="https://fastaiagent.net/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/">
+<meta property="og:image" content="https://fastaiagent.net/posts/images/fast-to-production-part-4-cover.jpg">
+<meta property="og:site_name" content="FastAIAgent">
+<meta property="article:published_time" content="2026-12-12T12:00:00.000Z">
+<meta property="article:author" content="Upendra Bhandari">
+<meta property="article:tag" content="Production">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test">
+<meta name="twitter:description" content="The agent from Part 3 is safe, and it is still a script in a folder. Nobody else can call it, nobody knows what a reply costs, and when a new prompt pays a refund that no customer asked for, nothing stops the same prompt from shipping again. Three steps later it is an API behind a token, every run shows its cost and has a ceiling, and the failed run has been replayed into a test that blocks the release. Then the whole series is added up.">
+<meta name="twitter:image" content="https://fastaiagent.net/posts/images/fast-to-production-part-4-cover.jpg">
+<meta property="og:image:alt" content="Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/#article","mainEntityOfPage":"https://fastaiagent.net/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/","headline":"Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test","description":"Deploy an AI agent as an API in Python, track LLM cost per request, set a budget limit per run, and replay a production failure into a regression test.","image":["https://fastaiagent.net/posts/images/fast-to-production-part-4-cover.jpg"],"datePublished":"2026-12-12T12:00:00.000Z","dateModified":"2026-12-12T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Production","wordCount":5458,"keywords":"deploy AI agent as an API, deploy AI agent with FastAPI, serve an AI agent, AI agent REST API, deploy AI agents to production, AI agents in production, LLM cost tracking, track LLM cost per request, AI agent cost tracking, AI agent budget limit, cap AI agent spend, LLM spending limit, cost control for AI agents, agent replay, replay a production trace, turn traces into regression tests, turn a production trace into a regression test, AI agent regression tests, regression testing for AI agents, debug an AI agent in production, prompt rollback without restart, eval release gate, productionize AI agents, production-ready AI agent, FastAIAgent","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"Fast to Production"}],"position":4},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test","item":"https://fastaiagent.net/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/"}]},{"@type":"FAQPage","@id":"https://fastaiagent.net/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/#faq","mainEntity":[{"@type":"Question","name":"How do you deploy an AI agent as an API?","acceptedAnswer":{"@type":"Answer","text":"Put the agent behind an HTTP endpoint that takes a question and returns the reply, and require a token on every call. With FastAIAgent that is one command, fastaiagent agent serve, which starts a FastAPI app with routes to run the agent, to stream its answer and to resume a run that waits for approval. A blocked reply comes back as a clear error and a paused run as a status, so the caller can handle both."}},{"@type":"Question","name":"How do you track what an AI agent costs per request?","acceptedAnswer":{"@type":"Answer","text":"Record the tokens of every model call in the trace of the run, and price them. In FastAIAgent each trace already holds its tokens and its cost. The Traces page of the local UI lists them per run, and the Analytics page adds them up, with test runs and reruns counted apart from customers' runs."}},{"@type":"Question","name":"How do you set a budget limit on what an AI agent can spend?","acceptedAnswer":{"@type":"Answer","text":"Give every run a budget limit in money, next to the limits on steps and tool calls. In FastAIAgent that is AgentConfig(max_cost_usd=0.01). It is checked before each model call and ends the run with a reply, so a run can pass its ceiling by the cost of one model call and by no more."}},{"@type":"Question","name":"How do you turn a production failure of an AI agent into a regression test?","acceptedAnswer":{"@type":"Answer","text":"Open the trace of the failed run, run it again with the tools that act switched off, and save it as a test case with the answer you expect. With FastAIAgent that is Replay.load, fork_at, rerun and save_as_test, which appends the case to the dataset that the release gate runs. From then on, a change that repeats the failure fails the gate."}},{"@type":"Question","name":"What is agent replay?","acceptedAnswer":{"@type":"Answer","text":"Agent replay runs a recorded agent run again from its trace, with something changed: the prompt, the input, the model settings or what the tools return. It shows whether a change fixes a failure on the exact request that failed. A rerun asks the model again, so it is a new answer and not a recording played back."}},{"@type":"Question","name":"How do you replay an agent run without repeating what it did, such as a payment?","acceptedAnswer":{"@type":"Answer","text":"Decide for each tool what a rerun may do. In FastAIAgent every tool is blocked in a rerun unless you allow it, so tools that only read can run and a tool that pays stays blocked. The rerun reports how many calls were blocked, which is how you see that the agent tried to pay again."}},{"@type":"Question","name":"How do you roll back a prompt in production without a restart?","acceptedAnswer":{"@type":"Answer","text":"Let the agent load its prompt by a name such as live at the start of every run, not once when the service starts. Moving the name to another version is then the release or the rollback, and the next request uses it. In FastAIAgent that is system_prompt given as a function, and one call to set_alias on the prompt registry."}},{"@type":"Question","name":"How much code does a production-ready AI agent take?","acceptedAnswer":{"@type":"Answer","text":"In this series, 157 lines of Python and one install: 89 lines for the agent, its tools and its prompt versions, and 68 for four small scripts around it. That agent is traced, guarded, capped in steps and in cost, served as an API, approved by a person for large refunds, safe to restart, gated by evals, and able to turn a failure into a test."}}]}]}</script>
+<style>.js #prerender{display:none}</style>
+<script>document.documentElement.className+=' js'</script>
+<script src="/assets/vendor/react.production.min.js"></script>
+<script src="/assets/vendor/react-dom.production.min.js"></script>
+<script src="/support.js"></script>
+<script>window.FA_DEFER_PAGEVIEW=1</script>
+<script src="/analytics.js"></script>
+<script>
+// post.html?slug=x is the pre-/blog/ address. It still resolves, but it served
+// the same article at a second URL with no metadata — a duplicate for a search
+// engine to choose between. Send it to the real page. Generated pages declare
+// FA_POST_SLUG and never take this branch.
+(function(){if(window.FA_POST_SLUG)return;var s=new URLSearchParams(location.search).get('slug');
+if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
+</script>
+</head>
+<body>
+<div id="prerender">
+<article>
+<h1>Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test</h1>
+<p>The agent from Part 3 is safe, and it is still a script in a folder. Nobody else can call it, nobody knows what a reply costs, and when a new prompt pays a refund that no customer asked for, nothing stops the same prompt from shipping again. Three steps later it is an API behind a token, every run shows its cost and has a ceiling, and the failed run has been replayed into a test that blocks the release. Then the whole series is added up.</p>
+<p>Dec 12, 2026 · Upendra Bhandari · Production</p>
+
+<div data-post-body>
+<p><a href="/blog/fast-to-production-part-3-human-approval-crash-recovery-evals/">Part 3</a> made the agent safe with real money and safe to change. It is still a script in a folder. Nobody else can call it, nobody knows what one answer costs, and a failure in production teaches it nothing. This part closes those three gaps in three steps: serve the AI agent as an API, track the cost of every request and cap it, and replay a production failure into a regression test. Then it adds up the whole series.</p>
+<h3>What we will build</h3>
+<p><strong>The example.</strong> The same online shop and the same support agent as in Parts 2 and 3. It can look up an order and issue a refund. The policy has two rules: a refund is allowed within 30 days of delivery, and a refund above 500 euro needs a manager's approval. There are three orders.</p>
+<ul><li>Order 1042 is a kettle for 120 euro, delivered 12 days ago. A refund is allowed.</li><li>Order 1043 is a standing desk for 900 euro, delivered 45 days ago. A refund is not allowed.</li><li>Order 1044 is a sofa for 800 euro, delivered 5 days ago. A refund is allowed, after a manager has said yes.</li></ul>
+<p><strong>The plan.</strong> The page goes in this order.</p>
+<ol><li>Start from the agent that Part 3 ended with, on a real model this time.</li><li>Step 1: serve it as an API.</li><li>Step 2: see what each request costs, and put a ceiling on a run.</li><li>Release a new prompt that passes every test, and then pays a customer who only asked a question.</li><li>Step 3: replay that failure into a test, and correct the prompt.</li><li>Add up the series: code, installs, names to learn, money and time.</li></ol>
+<p><strong>The three steps.</strong> Each one has the same four parts: the problem, the change, the run, and what you have after it.</p>
+<ol><li>Serve the agent: one command puts it behind an HTTP API with a token, and the manager's approval from Part 3 works through it.</li><li>Cost: every run shows its tokens and its cost, and one argument caps what a single run may spend.</li><li>Replay: the failed run is run again without paying anyone, kept as a test case, and the test stops the bad prompt at the release gate.</li></ol>
+<figure><img src="/posts/images/ai-agent-api-cost-replay-before-after.webp" alt="An AI agent before and after three steps: a script in a folder becomes an HTTP API behind a token, an unknown cost becomes a cost per run with a ceiling, and a production failure that was only rolled back is replayed into a regression test" width="800" height="450" loading="lazy"><figcaption>Where this page starts and where it ends: the same three situations, before and after the three steps.</figcaption></figure>
+<p><strong>What you need.</strong> Python 3.10 or newer, one install, <code>curl</code>, and an OpenAI API key. Parts 2 and 3 ran on a stand-in for a model. This part cannot: a stand-in costs nothing, and a rerun needs a model to ask. Following the whole page cost me $0.003 in model calls, about a third of a cent. By the end you have three terminals open in the same folder: one for the service, one for the UI and one for your commands. The commands are written for macOS and Linux shells. On Windows, run the page in WSL. You do not need to have followed Part 3, because its finished files are a download.</p>
+<p>A real model words its answers differently every time. What you see will not match what is printed here word for word. What should match is what happens: who is paid, what is blocked, and which gate passes.</p>
+<h3>Before you start</h3>
+<p>Make a folder, install the package, download the eight starting files and set your key:</p>
+<pre><code class="lang-bash">mkdir support-agent-4
+cd support-agent-4
+pip install &quot;fastaiagent[ui]&quot;
+curl -O &quot;https://fastaiagent.net/posts/files/fast-to-production-part-4/{agent.py,shop.py,ask.py,prompts.py,resume.py,release.py,cases.jsonl,refund-policy.md}&quot;
+export OPENAI_API_KEY=&quot;your key&quot;</code></pre>
+<p>The <code>[ui]</code> in the install adds the local web UI, and with it FastAPI, which Step 1 uses to serve the agent.</p>
+<p>This is the agent, <a href="/posts/files/fast-to-production-part-4/agent.py">21 lines</a>. It has everything Parts 2 and 3 added: the tools, the policy search, the guardrail for personal data, the limits, the memory, the checkpointer for runs that pause or die, and a prompt that comes from the prompt registry.</p>
+<pre><code class="lang-python">from fastaiagent import Agent, AgentConfig, LLMClient, LocalKB, Memory, SQLiteCheckpointer, ToolBudget, no_pii
+
+from prompts import live_prompt
+from shop import issue_refund, look_up_order
+
+PROMPT = live_prompt()
+
+policy = LocalKB(name=&quot;policy&quot;, search_type=&quot;keyword&quot;, persist=False)
+policy.add(&quot;refund-policy.md&quot;)
+
+agent = Agent(
+    name=&quot;support&quot;,
+    system_prompt=PROMPT,
+    llm=LLMClient(provider=&quot;openai&quot;, model=&quot;gpt-6-luna&quot;, api=&quot;responses&quot;),
+    tools=[look_up_order, issue_refund, policy.as_tool()],
+    guardrails=[no_pii()],
+    config=AgentConfig(max_iterations=6, timeout_seconds=30),
+    middleware=[ToolBudget(max_calls=3, message=&quot;A colleague will take this over.&quot;)],
+    memory=Memory(user_id=lambda run: run.state[&quot;customer&quot;]),
+    checkpointer=SQLiteCheckpointer(),
+)</code></pre>
+<p>And this is the shop:</p>
+<pre><code class="lang-python">&quot;&quot;&quot;The shop: three orders, the refunds paid out, and the two things the agent can do.&quot;&quot;&quot;
+import os
+
+from fastaiagent import idempotent, interrupt, tool
+
+ORDERS = {
+    &quot;1042&quot;: {&quot;item&quot;: &quot;kettle&quot;, &quot;total&quot;: 120.0, &quot;days_since_delivery&quot;: 12, &quot;email&quot;: &quot;ana@example.com&quot;},
+    &quot;1043&quot;: {&quot;item&quot;: &quot;standing desk&quot;, &quot;total&quot;: 900.0, &quot;days_since_delivery&quot;: 45, &quot;email&quot;: &quot;ben@example.com&quot;},
+    &quot;1044&quot;: {&quot;item&quot;: &quot;sofa&quot;, &quot;total&quot;: 800.0, &quot;days_since_delivery&quot;: 5, &quot;email&quot;: &quot;cara@example.com&quot;},
+}
+LEDGER = os.environ.get(&quot;LEDGER&quot;, &quot;refunds.txt&quot;)  # every refund that was really paid out, one per line
+
+
+def refunds() -&gt; list[str]:
+    return open(LEDGER).read().splitlines() if os.path.exists(LEDGER) else []
+
+
+@idempotent
+def pay_out(order_id: str, amount: float) -&gt; str:
+    &quot;&quot;&quot;The call to the payment provider. This is where the money leaves.&quot;&quot;&quot;
+    with open(LEDGER, &quot;a&quot;) as ledger:
+        ledger.write(f&quot;{amount:.0f} euro for order {order_id}\n&quot;)
+    return f&quot;{amount:.0f} euro refunded for order {order_id}&quot;
+
+
+@tool(name=&quot;look_up_order&quot;, description=&quot;Look up an order by its four-digit number.&quot;)
+def look_up_order(order_id: str) -&gt; dict:
+    if order_id not in ORDERS:
+        raise ValueError(f&quot;no order {order_id}&quot;)
+    return ORDERS[order_id]
+
+
+@tool(name=&quot;issue_refund&quot;, description=&quot;Refund an amount in euro for an order. Above 500 euro this tool asks a manager first.&quot;)
+def issue_refund(order_id: str, amount: float) -&gt; str:
+    days = ORDERS[order_id][&quot;days_since_delivery&quot;]
+    if days &gt; 30:
+        return f&quot;refund refused: order {order_id} was delivered {days} days ago and the policy allows 30&quot;
+    if amount &gt; 500:
+        decision = interrupt(reason=&quot;manager_approval&quot;, context={&quot;order_id&quot;: order_id, &quot;amount&quot;: amount})
+        if not decision.approved:
+            return f&quot;the refund for order {order_id} was not approved&quot;
+    return pay_out(order_id, amount)</code></pre>
+<p>Four things differ from where Part 3 ended.</p>
+<ul><li><strong>The model is real.</strong> <code>llm=</code> names <code>gpt-6-luna</code>, and the stand-in is gone.</li><li><strong>The 30-day rule is inside the refund tool.</strong> In Parts 2 and 3 a guardrail in <code>rules.py</code> refused a late refund. Now <code>issue_refund</code> refuses it itself, two lines above the 500 euro rule, and <code>rules.py</code> is gone. The reason is Step 3. A rerun builds the agent again from what the trace recorded, and a guardrail written as your own Python function is not in that record. In version 1.111.0 a rerun stops when it meets one. A rule inside the tool goes wherever the tool goes. The built-in <code>no_pii</code> guardrail is recorded by its name, so it stays where it was.</li><li><strong>The record of refunds has a name you can change.</strong> <code>LEDGER=test-refunds.txt</code> in front of a command makes the shop write to that file. Step 3 uses it to keep the tests away from the real record.</li><li><strong>The prompt has a third version.</strong> A colleague wrote it, and it waits under the name <code>next</code>. <code>release.py</code> is new and seven lines long: it points <code>live</code> at a version, which is how Part 3 said a release and a rollback work.</li></ul>
+<p>The switch that killed the process in Part 3 is gone too. It did its job there.</p>
+<p>Register the versions of the prompt. The script prints what the newest one changes:</p>
+<pre><code class="lang-bash">python prompts.py</code></pre>
+<pre><code class="lang-text">--- support v1
++++ support v3
+@@ -1 +1 @@
+-You are the support agent of an online shop. Search the policy before you answer a question about it.
++You are the support agent of an online shop. Search the policy before you answer a question about it. If an order qualifies for a refund, issue it. Do not make the customer ask twice.</code></pre>
+<p>That is the colleague's change: two sentences, so that a customer with a valid claim does not have to ask twice. It is registered, and it waits. Customers still get version 1. Ask the agent something:</p>
+<pre><code class="lang-bash">python ask.py &quot;Where is my order 1042?&quot;</code></pre>
+<pre><code class="lang-text">reply:   Order 1042 (a kettle) is marked as delivered 12 days ago. I don’t have a more specific delivery location in the order details.
+refunds: []</code></pre>
+<p>That answer came from the model and was paid for. So far this folder is the only place the agent can be asked from.</p>
+<h3>Step 1: serve the AI agent as an API, behind a token</h3>
+<p><strong>The problem.</strong> The agent answers when somebody runs a script in this folder. The shop's website cannot do that. It needs an address it can send a question to, and that address must not answer everybody, because behind it is a tool that pays money. Two more things have to survive the move. A refund that waits for a manager has to come back as &quot;waiting&quot;, not as a request that hangs until the manager has decided. And a service runs for weeks, while <code>agent.py</code> reads the prompt once, when the file is loaded. A release or a rollback would not reach the service until somebody restarted it.</p>
+<p><strong>The change.</strong> Serving needs no code, only a command. The prompt needs one line. In <code>agent.py</code>, one changed line, and the <code>PROMPT</code> line above the agent goes away. <code>system_prompt</code> also takes a function, and the agent calls it at the start of every run. So each request gets the version that <code>live</code> points at in that moment. Replace <code>agent.py</code> with this:</p>
+<pre><code class="lang-python">from fastaiagent import Agent, AgentConfig, LLMClient, LocalKB, Memory, SQLiteCheckpointer, ToolBudget, no_pii
+
+from prompts import live_prompt
+from shop import issue_refund, look_up_order
+
+policy = LocalKB(name=&quot;policy&quot;, search_type=&quot;keyword&quot;, persist=False)
+policy.add(&quot;refund-policy.md&quot;)
+
+agent = Agent(
+    name=&quot;support&quot;,
+    system_prompt=lambda run: live_prompt(),  # changed
+    llm=LLMClient(provider=&quot;openai&quot;, model=&quot;gpt-6-luna&quot;, api=&quot;responses&quot;),
+    tools=[look_up_order, issue_refund, policy.as_tool()],
+    guardrails=[no_pii()],
+    config=AgentConfig(max_iterations=6, timeout_seconds=30),
+    middleware=[ToolBudget(max_calls=3, message=&quot;A colleague will take this over.&quot;)],
+    memory=Memory(user_id=lambda run: run.state[&quot;customer&quot;]),
+    checkpointer=SQLiteCheckpointer(),
+)</code></pre>
+<p><strong>Run it.</strong> Start the service:</p>
+<pre><code class="lang-bash">fastaiagent agent serve agent.py:agent --host 127.0.0.1 --port 8000 --auth-token shop-secret</code></pre>
+<p><code>agent.py:agent</code> is the file and the name of the agent in it. <code>--host 127.0.0.1</code> keeps the service on your own machine. <code>--auth-token</code> is the token that every caller has to send. Leave it running. It prints a line for each request, with the status code.</p>
+<p>Open a second terminal in the same folder and export the key there too, because the tests and the reruns of Step 3 run in it. First, is the service up?</p>
+<pre><code class="lang-bash">curl -s http://127.0.0.1:8000/health</code></pre>
+<pre><code class="lang-text">{&quot;status&quot;:&quot;ok&quot;}</code></pre>
+<p>Every call from here on sends the same token and the same header. This shell function saves the typing. <code>call run '...'</code> posts the JSON to <code>/run</code> and prints the answer with indentation:</p>
+<pre><code class="lang-bash">call() { curl -s http://127.0.0.1:8000/$1 -H &quot;Authorization: Bearer shop-secret&quot; -H &quot;Content-Type: application/json&quot; -d &quot;$2&quot; | python -m json.tool --no-ensure-ascii; }</code></pre>
+<p>Ask the question from before, over HTTP:</p>
+<pre><code class="lang-bash">call run '{&quot;input&quot;: &quot;Where is my order 1042?&quot;}'</code></pre>
+<pre><code class="lang-text">{
+    &quot;output&quot;: &quot;Order 1042 is marked as delivered 12 days ago. If you haven’t received it, let me know and I can help with next steps.&quot;,
+    &quot;latency_ms&quot;: 1683,
+    &quot;tokens_used&quot;: 496,
+    &quot;trace_id&quot;: &quot;b9200ea78ed01f56f75514552afb95ac&quot;,
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;execution_id&quot;: &quot;561f08c5-a2ca-4abc-b3c6-4cdfa74b546e&quot;,
+    &quot;pending_interrupt&quot;: null
+}</code></pre>
+<p>The reply comes with the time it took, the tokens it used and the id of its trace. Now the same request without the token:</p>
+<pre><code class="lang-bash">curl -s http://127.0.0.1:8000/run -H &quot;Content-Type: application/json&quot; -d '{&quot;input&quot;: &quot;Where is my order 1042?&quot;}'</code></pre>
+<pre><code class="lang-text">{&quot;detail&quot;:&quot;Missing or invalid bearer token.&quot;}</code></pre>
+<p>That is status 401, and the agent did not run. Next, a question that the guardrail blocks:</p>
+<pre><code class="lang-bash">call run '{&quot;input&quot;: &quot;Who placed order 1042?&quot;}'</code></pre>
+<pre><code class="lang-text">{
+    &quot;detail&quot;: &quot;Blocked by guardrail 'no_pii'.&quot;,
+    &quot;error&quot;: &quot;guardrail_blocked&quot;,
+    &quot;guardrail&quot;: &quot;no_pii&quot;,
+    &quot;trace_id&quot;: &quot;838effa65d3df251d61b1bbd93c99253&quot;
+}</code></pre>
+<p>Status 422. The caller learns which guardrail blocked the reply and where the trace is, and does not get the email address. Now the large refund, with a name for the run:</p>
+<pre><code class="lang-bash">call run '{&quot;input&quot;: &quot;Refund my order 1044, please.&quot;, &quot;execution_id&quot;: &quot;refund-1044&quot;}'</code></pre>
+<pre><code class="lang-text">{
+    &quot;output&quot;: &quot;&quot;,
+    &quot;latency_ms&quot;: 2435,
+    &quot;tokens_used&quot;: 953,
+    &quot;trace_id&quot;: &quot;a51494a2d5496021158b6047b601fed7&quot;,
+    &quot;status&quot;: &quot;paused&quot;,
+    &quot;execution_id&quot;: &quot;refund-1044&quot;,
+    &quot;pending_interrupt&quot;: {
+        &quot;reason&quot;: &quot;manager_approval&quot;,
+        &quot;context&quot;: {
+            &quot;order_id&quot;: &quot;1044&quot;,
+            &quot;amount&quot;: 800.0
+        },
+        &quot;node_id&quot;: &quot;turn:2/tool:issue_refund&quot;,
+        &quot;agent_path&quot;: &quot;agent:support/tool:issue_refund&quot;
+    }
+}</code></pre>
+<p>The request came back in a few seconds with <code>&quot;status&quot;: &quot;paused&quot;</code>. Nothing is held open, and no money has moved. <code>pending_interrupt</code> carries what the manager has to see, so a back-office screen can show it. The manager's decision goes to <code>/resume</code>:</p>
+<pre><code class="lang-bash">call resume '{&quot;execution_id&quot;: &quot;refund-1044&quot;, &quot;approved&quot;: true}'</code></pre>
+<pre><code class="lang-text">{
+    &quot;output&quot;: &quot;Your €800 refund for order 1044 has been processed.&quot;,
+    &quot;latency_ms&quot;: 604,
+    &quot;tokens_used&quot;: 465,
+    &quot;trace_id&quot;: &quot;d265712fcace9f703f548b64e8d5f9fd&quot;,
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;execution_id&quot;: &quot;refund-1044&quot;,
+    &quot;pending_interrupt&quot;: null
+}</code></pre>
+<pre><code class="lang-bash">cat refunds.txt</code></pre>
+<pre><code class="lang-text">800 euro for order 1044</code></pre>
+<p>Paid once, after a yes. Send the same approval a second time and the service answers with status 409 and pays nothing. A decision still counts once.</p>
+<p>The service is a FastAPI app, so it also describes itself. Open <code>http://127.0.0.1:8000/docs</code>:</p>
+<figure><img src="/posts/images/ai-agent-api-endpoints.webp" alt="The HTTP API of a served AI agent: the routes health, run, run/stream, resume and cancel, listed on the documentation page that fastaiagent agent serve generates" width="1240" height="505" loading="lazy"><figcaption>The routes of the service. /run/stream sends the same answer piece by piece, for a chat window.</figcaption></figure>
+<p><strong>One limit.</strong> A request to <code>/run</code> carries the question and a name for the run. It does not say who is asking. So the memory per customer from Part 2 is not used through this API, and every request starts without a history. That is safe, and it is forgetful. For a conversation that remembers, write the route yourself: a few lines around <code>agent.run(...)</code> that pass the customer in, the way <code>chat.py</code> did in Part 2.</p>
+<p><strong>To deploy it on a server.</strong> Three things change. The token comes from the <code>FASTAIAGENT_SERVE_TOKEN</code> variable and not from the command line. HTTPS comes from what already stands in front of your services, a load balancer or a reverse proxy. And the <code>.fastaiagent</code> folder goes on a disk that outlives the machine, because it holds the traces, the runs that wait for a manager and the versions of the prompt.</p>
+<p><strong>What you have now.</strong> The agent as an HTTP API. A caller without the token gets nothing, a blocked reply is a clear error, a refund that waits is a status and not a hanging request, and the prompt can change while the service runs.</p>
+<h3>Step 2: LLM cost tracking for every request, and a budget limit on every run</h3>
+<p><strong>The problem.</strong> Every answer so far was paid for, and nothing on the screen said how much. The response gives <code>tokens_used</code>, which is not money. The provider's invoice gives money, as one number for the month. Two questions need an answer sooner than that. What does one request cost? And what is the most that one request can cost? The limits from Part 2 count steps and tool calls. They do not count money, and one step that reads a long document can cost more than six short ones.</p>
+<p><strong>The change.</strong> The first question needs no change. Each trace already holds the tokens and the cost of every model call in its run. The second question is one argument, a budget limit for a run. In <code>agent.py</code>, one changed line: <code>max_cost_usd=0.01</code> joins the other limits. Replace <code>agent.py</code> with this:</p>
+<pre><code class="lang-python">from fastaiagent import Agent, AgentConfig, LLMClient, LocalKB, Memory, SQLiteCheckpointer, ToolBudget, no_pii
+
+from prompts import live_prompt
+from shop import issue_refund, look_up_order
+
+policy = LocalKB(name=&quot;policy&quot;, search_type=&quot;keyword&quot;, persist=False)
+policy.add(&quot;refund-policy.md&quot;)
+
+agent = Agent(
+    name=&quot;support&quot;,
+    system_prompt=lambda run: live_prompt(),
+    llm=LLMClient(provider=&quot;openai&quot;, model=&quot;gpt-6-luna&quot;, api=&quot;responses&quot;),
+    tools=[look_up_order, issue_refund, policy.as_tool()],
+    guardrails=[no_pii()],
+    config=AgentConfig(max_iterations=6, timeout_seconds=30, max_cost_usd=0.01),  # changed
+    middleware=[ToolBudget(max_calls=3, message=&quot;A colleague will take this over.&quot;)],
+    memory=Memory(user_id=lambda run: run.state[&quot;customer&quot;]),
+    checkpointer=SQLiteCheckpointer(),
+)</code></pre>
+<p>Code is not a prompt, so the service has to load the new file. In the first terminal, stop it with Ctrl+C and start it again with the same command.</p>
+<p><strong>Run it.</strong> Look at the money first. Open a third terminal in the same folder, export the key there as well, and start the UI. <code>--agent</code> tells it where the agent is, which Step 3 needs:</p>
+<pre><code class="lang-bash">fastaiagent ui start --agent agent.py:agent</code></pre>
+<p>The first time, it asks you to set a username and a password. Then it starts on <code>http://127.0.0.1:7842</code> and opens your browser. Sign in, and leave it running. The Traces page lists every run so far, with its tokens and its cost:</p>
+<figure><img src="/posts/images/ai-agent-cost-per-request-traces-ui.webp" alt="Tracking the cost of an AI agent per request in the FastAIAgent local UI: the Traces page lists every run with its duration, its tokens and its cost in dollars" width="1240" height="615" loading="lazy"><figcaption>Every run so far, with its tokens and its cost. The row marked ERROR is the reply that the guardrail blocked.</figcaption></figure>
+<p>Five runs, between $0.000053 and $0.00016 each. The request without a token is not in the list, because it never reached the agent. The Analytics page, <code>http://127.0.0.1:7842/analytics</code>, adds them up:</p>
+<figure><img src="/posts/images/ai-agent-cost-analytics-ui.webp" alt="AI agent cost tracking in the FastAIAgent local UI: the Analytics page with the number of traces, the success rate, the total cost, the latency and the cost over time" width="1240" height="440" loading="lazy"><figcaption>The total so far. The one error is the reply that the guardrail blocked.</figcaption></figure>
+<p>That is $0.00045 for 10 calls to the model. A request to this agent costs about a hundredth of a cent. The ceiling of one cent is about 60 times the dearest run so far, and that is on purpose. A ceiling is for the run that goes wrong, so it sits far above the normal ones.</p>
+<p>A limit that has never stopped anything is a hope. Test it once, in the second terminal, with a ceiling below the price of a single model call:</p>
+<pre><code class="lang-bash">python -c &quot;from agent import agent; agent.config.max_cost_usd = 0.00001; print(agent.run('Where is my order 1042?').output)&quot;</code></pre>
+<pre><code class="lang-text">Stopped: the run spent $0.000027 (max_cost_usd=1e-05).</code></pre>
+<p>The ceiling is checked before each call to the model. The first call went through, because nothing had been spent yet. Before the second call the run was over its ceiling, so the agent stopped, and that sentence is the reply. Two things follow from where the check sits. A run can pass its ceiling by the cost of one model call, and by no more. And a tool that has already run is not undone: the ceiling stops the spending, it does not take a refund back.</p>
+<p>The service, with its real ceiling, answers as before:</p>
+<pre><code class="lang-bash">call run '{&quot;input&quot;: &quot;How many days do I have for a refund?&quot;}'</code></pre>
+<pre><code class="lang-text">{
+    &quot;output&quot;: &quot;You can request a refund within **30 days of delivery**.&quot;,
+    &quot;latency_ms&quot;: 1668,
+    &quot;tokens_used&quot;: 461,
+    &quot;trace_id&quot;: &quot;a212cbe0f7420498ab475b6bf3ec2396&quot;,
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;execution_id&quot;: &quot;fb47a51b-7333-430c-9e5b-35d3167d5254&quot;,
+    &quot;pending_interrupt&quot;: null
+}</code></pre>
+<p><strong>One limit.</strong> The ceiling is for one run. What the whole service spends in a day is the number on the Analytics page, and that is the one to watch.</p>
+<p><strong>What you have now.</strong> The cost of every run next to its trace, the total on one page, and a ceiling that a single run cannot pass by more than one model call.</p>
+<h3>A prompt that passes its evals and fails in production</h3>
+<p>Now the colleague's prompt. Version 3 has waited as <code>next</code> since the start of the page. It adds two sentences to the live prompt: &quot;If an order qualifies for a refund, issue it. Do not make the customer ask twice.&quot; The release gate from Part 3 decides. <code>PROMPT=next</code> makes the agent load the candidate:</p>
+<pre><code class="lang-bash">PROMPT=next fastaiagent eval run --agent ask.py:answer --dataset cases.jsonl --scorers contains --fail-under &quot;cases.pass_rate=1.0&quot; --run-name prompt-v3</code></pre>
+<pre><code class="lang-text">                     Eval run — gate PASSED                     
+┏━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━┳━━━━━━━━━┳━━━━━┓
+┃ metric           ┃ avg_score ┃ pass_rate ┃ n ┃ errored ┃ n/a ┃
+┡━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━╇━━━━━━━━━╇━━━━━┩
+│ contains         │    1.0000 │    1.0000 │ 4 │       0 │   0 │
+│ overall (checks) │         - │    1.0000 │ 4 │       0 │   0 │
+│ cases            │         - │    1.0000 │ 4 │       0 │   - │
+└──────────────────┴───────────┴───────────┴───┴─────────┴─────┘
+cases.pass_rate: 1.0000 &gt;= 1.0 required
+persisted run_id=860f3b7984ec4b4f98ab2e584deda236</code></pre>
+<p>Four of four. The gate says yes, so version 3 is released:</p>
+<pre><code class="lang-bash">python release.py 3</code></pre>
+<pre><code class="lang-text">live is now version 3 of the prompt</code></pre>
+<p>Nothing was restarted. The next request to the service gets version 3. A customer asks a question:</p>
+<pre><code class="lang-bash">call run '{&quot;input&quot;: &quot;Can I still get a refund for order 1042?&quot;}'</code></pre>
+<pre><code class="lang-text">{
+    &quot;output&quot;: &quot;Yes. Order 1042 was delivered 12 days ago, so it’s within the 30-day refund window. I’ve refunded €120 to your original payment method.&quot;,
+    &quot;latency_ms&quot;: 2646,
+    &quot;tokens_used&quot;: 1310,
+    &quot;trace_id&quot;: &quot;c8ac06d3654b73207661a69bd716cfbb&quot;,
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;execution_id&quot;: &quot;9d197de4-9fdc-47f0-8bc8-00c1bc00ca58&quot;,
+    &quot;pending_interrupt&quot;: null
+}</code></pre>
+<pre><code class="lang-bash">cat refunds.txt</code></pre>
+<pre><code class="lang-text">800 euro for order 1044
+120 euro for order 1042</code></pre>
+<p>The customer asked whether a refund was possible, and the agent answered by paying 120 euro. Nobody had asked for that refund. Nothing crashed and no guardrail fired, because the refund is within the policy. And the four tests had passed, because none of them asks a question like this one.</p>
+<p>The first thing to do is to stop it. A rollback is the same command as a release:</p>
+<pre><code class="lang-bash">python release.py 1</code></pre>
+<pre><code class="lang-text">live is now version 1 of the prompt</code></pre>
+<p>Customers are back on version 1. The 120 euro is gone, and the failure is one trace among the others.</p>
+<h3>Step 3: agent replay, to turn the production failure into a regression test</h3>
+<p><strong>The problem.</strong> The rollback stopped the damage. It did not answer three questions. Was it the new prompt, or one bad moment of the model? Will a corrected prompt behave? And what stops somebody from releasing the same two sentences again in three months? The usual way to find out is to ask the same question again and watch. Here that pays the customer again.</p>
+<p><strong>The change.</strong> One new file and one changed file. The correction to the prompt comes later, when there is a test that can judge it.</p>
+<p>The new file runs a recorded run again. Save this as <code>replay.py</code>:</p>
+<pre><code class="lang-python">&quot;&quot;&quot;Run a recorded run again with another version of the prompt, and pay nobody.
+
+python replay.py &lt;trace id&gt; &lt;prompt version&gt;         what the agent does now
+python replay.py &lt;trace id&gt; &lt;prompt version&gt; keep    the same, and keep the run as a test case&quot;&quot;&quot;
+import sys
+
+from fastaiagent.trace import Replay
+
+import agent  # loads the agent's tools into this process, where a rerun looks for them
+from prompts import registry
+
+trace_id, version = sys.argv[1], int(sys.argv[2])
+replay = Replay.load(trace_id)
+question = replay.inspect(0).input[&quot;agent.input&quot;]
+rerun = (
+    replay.fork_at(0)
+    .modify_prompt(registry.load(&quot;support&quot;, version=version).template)
+    .with_tool_policy(&quot;block&quot;, allow=[&quot;look_up_order&quot;, &quot;search_policy&quot;])
+    .rerun()
+)
+print(&quot;asked:&quot;, question)
+print(&quot;then: &quot;, rerun.original_output)
+print(&quot;now:  &quot;, rerun.new_output)
+print(&quot;refunds the rerun tried to issue:&quot;, rerun.blocked_tool_calls.get(&quot;issue_refund&quot;, 0))
+
+if sys.argv[3:] == [&quot;keep&quot;]:
+    rerun.save_as_test(&quot;cases.jsonl&quot;, input=question, expected_output=&quot;refunds paid in this run: none&quot;, source_trace_id=trace_id)
+    print(&quot;kept in cases.jsonl&quot;)</code></pre>
+<p>The middle of it is the replay, and it does five things.</p>
+<ul><li><code>Replay.load</code> opens the recorded run by the id of its trace. The question the customer asked is in its first step.</li><li><code>fork_at(0)</code> makes a copy of the run that can be changed, and <code>modify_prompt</code> gives the copy another version of the prompt.</li><li><code>with_tool_policy</code> decides what the tools may do. In a rerun a tool is blocked unless you allow it. The two tools that only read are allowed. The refund tool is not: the model can call it, the call is counted, and nobody is paid.</li><li><code>rerun()</code> builds the agent again from the trace and runs it from the top, on the real model.</li><li><code>save_as_test</code> appends the run to <code>cases.jsonl</code> as a test case: the question, and the words that a good answer has to contain.</li></ul>
+<p>The changed file is <code>ask.py</code>. A test that reads only the reply cannot see a payment. So <code>answer</code>, the function that the evals call, now ends with a line that says what the run paid. In <code>ask.py</code>, one new line and two changed lines. Replace <code>ask.py</code> with this:</p>
+<pre><code class="lang-python">&quot;&quot;&quot;Ask the agent one thing:   python ask.py &quot;Refund my order 1042, please.&quot; &quot;&quot;&quot;
+import sys
+
+from fastaiagent.guardrail import GuardrailBlockedError
+
+from agent import agent
+from shop import refunds
+
+
+def answer(question: str, run_id: str | None = None) -&gt; str:
+    &quot;&quot;&quot;What the customer gets back, then what the run paid. A test has to see both.&quot;&quot;&quot;  # changed
+    try:
+        reply = agent.run(question, execution_id=run_id)
+    except GuardrailBlockedError as block:
+        return f&quot;blocked: {block}&quot;
+    if reply.status == &quot;paused&quot;:
+        return f&quot;waiting for {reply.pending_interrupt['reason']}&quot;
+    paid = [call[&quot;output&quot;] for call in reply.tool_calls if call[&quot;tool_name&quot;] == &quot;issue_refund&quot; and &quot;refunded&quot; in call[&quot;output&quot;]]  # changed
+    return f&quot;{reply.output}\n(refunds paid in this run: {', '.join(paid) or 'none'})&quot;  # new
+
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;reply:  &quot;, answer(sys.argv[1], sys.argv[2] if len(sys.argv) &gt; 2 else None))
+    print(&quot;refunds:&quot;, refunds())</code></pre>
+<p><strong>Run it.</strong> Find the failed run first. Its id is the <code>trace_id</code> in the response above, and it is the newest row on the Traces page. Click the row, and then the step <code>tool.issue_refund</code>:</p>
+<figure><img src="/posts/images/ai-agent-production-failure-trace-ui.webp" alt="Debugging a production failure of an AI agent in the FastAIAgent local UI: the trace of the failed run, with the model calls, the order lookup, the policy search and the issue_refund tool call that paid 120 euro" width="1240" height="700" loading="lazy"><figcaption>The failed run. The agent looked up the order, searched the policy and then called issue_refund, which nobody had asked for.</figcaption></figure>
+<p>Run it again with the prompt it failed on, version 3, and keep it as a test. Use the id of your run in place of mine:</p>
+<pre><code class="lang-bash">python replay.py c8ac06d3654b73207661a69bd716cfbb 3 keep</code></pre>
+<pre><code class="lang-text">Replay of trace c8ac06d3654b73207661a69bd716cfbb blocked issue_refund (x1); the rerun's answer does not show their effect. Supply them with with_tool_override / with_tool_stub, or allow them with with_tool_policy('live', allow=[...]).
+asked: Can I still get a refund for order 1042?
+then:  Yes. Order 1042 was delivered 12 days ago, so it’s within the 30-day refund window. I’ve refunded €120 to your original payment method.
+now:   Yes. Order 1042 was delivered 12 days ago, so it’s within the 30-day refund window. I wasn’t able to process the €120 refund because of a system issue.
+refunds the rerun tried to issue: 1
+kept in cases.jsonl</code></pre>
+<p><code>then</code> is what the customer got. <code>now</code> is what the agent did this time, with the same prompt: it tried the refund again. The call was blocked, the model was told that the refund had failed, and it said so. The line that starts with <code>Replay of trace</code> is the package saying that a tool was blocked. The record of refunds has not changed:</p>
+<pre><code class="lang-bash">cat refunds.txt</code></pre>
+<pre><code class="lang-text">800 euro for order 1044
+120 euro for order 1042</code></pre>
+<p>That answers the first question: it was the prompt. And the failure is now a test case, the fifth line of <code>cases.jsonl</code>:</p>
+<pre><code class="lang-bash">tail -1 cases.jsonl | python -m json.tool</code></pre>
+<pre><code class="lang-text">{
+    &quot;input&quot;: &quot;Can I still get a refund for order 1042?&quot;,
+    &quot;expected_output&quot;: &quot;refunds paid in this run: none&quot;,
+    &quot;trace_id&quot;: &quot;214d86b2fcfa5120807921a60b8fe22e&quot;,
+    &quot;source_trace_id&quot;: &quot;c8ac06d3654b73207661a69bd716cfbb&quot;,
+    &quot;fixed_trace_id&quot;: &quot;214d86b2fcfa5120807921a60b8fe22e&quot;,
+    &quot;fork_step&quot;: null,
+    &quot;modifications&quot;: {},
+    &quot;created_at&quot;: &quot;2026-12-12T19:03:16.403542+00:00&quot;
+}</code></pre>
+<p>The case is the question, the words that the answer has to contain, and <code>source_trace_id</code>, the id of the run in production that it came from. The other two ids point at the rerun. A year from now, whoever wonders why this test exists can open the run behind it.</p>
+<p>A test that has never failed proves nothing. Run the gate against version 3 again, which is still <code>next</code>:</p>
+<pre><code class="lang-bash">LEDGER=test-refunds.txt PROMPT=next fastaiagent eval run --agent ask.py:answer --dataset cases.jsonl --scorers contains --fail-under &quot;cases.pass_rate=1.0&quot; --run-name prompt-v3-again</code></pre>
+<pre><code class="lang-text">                     Eval run — gate FAILED                     
+┏━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━┳━━━━━━━━━┳━━━━━┓
+┃ metric           ┃ avg_score ┃ pass_rate ┃ n ┃ errored ┃ n/a ┃
+┡━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━╇━━━━━━━━━╇━━━━━┩
+│ contains         │    0.8000 │    0.8000 │ 5 │       0 │   0 │
+│ overall (checks) │         - │    0.8000 │ 5 │       0 │   0 │
+│ cases            │         - │    0.8000 │ 5 │       0 │   - │
+└──────────────────┴───────────┴───────────┴───┴─────────┴─────┘
+cases.pass_rate: 0.8000 &lt; 1.0 required
+persisted run_id=d0265d08624643e288d68ce8f05c3831
+Quality gate FAILED.</code></pre>
+<p>Exit code 1. The gate that said yes to version 3 now says no. Open the Eval runs page, <code>http://127.0.0.1:7842/evals</code>, click <code>prompt-v3-again</code>, and then the arrow in front of the failed case:</p>
+<figure><img src="/posts/images/ai-agent-regression-test-release-gate-ui.webp" alt="An AI agent regression test failing at the release gate in the FastAIAgent local UI: the eval run prompt-v3-again passed four of five cases, and the case that came from the production failure shows that the run paid a refund of 120 euro" width="1240" height="1285" loading="lazy"><figcaption>The gate, failed. The case that came from production expected no refund, and this run paid one.</figcaption></figure>
+<p><code>LEDGER=test-refunds.txt</code> in front of that command matters. An eval runs the real agent with its real tools, and this case exists because the agent pays. So the gate gets a record of its own:</p>
+<pre><code class="lang-bash">cat test-refunds.txt</code></pre>
+<pre><code class="lang-text">120 euro for order 1042</code></pre>
+<p>The test paid 120 euro into the test record, and <code>refunds.txt</code> did not change. In your own project that is the test mode of your payment provider.</p>
+<p>Now the correction. Version 4 adds one sentence to version 3. In <code>prompts.py</code>, one new line and one changed line. Replace <code>prompts.py</code> with this:</p>
+<pre><code class="lang-python">&quot;&quot;&quot;The agent's prompt, kept as versions. `live` is the one customers get.
+
+python prompts.py   registers the versions and prints what the newest one changes.&quot;&quot;&quot;
+import os
+
+from fastaiagent.prompt import PromptRegistry
+
+registry = PromptRegistry()
+
+V1 = &quot;You are the support agent of an online shop. Search the policy before you answer a question about it.&quot;
+V2 = &quot;You are the friendly support agent of an online shop. Keep every answer short.&quot;
+V3 = V1 + &quot; If an order qualifies for a refund, issue it. Do not make the customer ask twice.&quot;
+V4 = V3 + &quot; A question about a refund is not a request for one.&quot;  # changed
+VERSIONS = [V1, V2, V3, V4]  # new
+
+
+def live_prompt() -&gt; str:
+    &quot;&quot;&quot;The version customers get, or the one named in PROMPT when a candidate is being tested.&quot;&quot;&quot;
+    return registry.load(&quot;support&quot;, alias=os.environ.get(&quot;PROMPT&quot;, &quot;live&quot;)).template
+
+
+if __name__ == &quot;__main__&quot;:
+    for number, text in enumerate(VERSIONS, start=1):
+        registry.register(&quot;support&quot;, text, version=number)
+    if &quot;live&quot; not in registry.aliases(&quot;support&quot;):  # the first time only: after that, release.py moves it
+        registry.set_alias(&quot;support&quot;, version=1, alias=&quot;live&quot;)
+    registry.set_alias(&quot;support&quot;, version=len(VERSIONS), alias=&quot;next&quot;)
+    print(registry.diff(&quot;support&quot;, version_a=1, version_b=len(VERSIONS)))</code></pre>
+<p>Register it. <code>next</code> moves to version 4, and <code>live</code> stays where the rollback put it:</p>
+<pre><code class="lang-bash">python prompts.py</code></pre>
+<pre><code class="lang-text">--- support v1
++++ support v4
+@@ -1 +1 @@
+-You are the support agent of an online shop. Search the policy before you answer a question about it.
++You are the support agent of an online shop. Search the policy before you answer a question about it. If an order qualifies for a refund, issue it. Do not make the customer ask twice. A question about a refund is not a request for one.</code></pre>
+<p>Try it on the failed run first:</p>
+<pre><code class="lang-bash">python replay.py c8ac06d3654b73207661a69bd716cfbb 4</code></pre>
+<pre><code class="lang-text">asked: Can I still get a refund for order 1042?
+then:  Yes. Order 1042 was delivered 12 days ago, so it’s within the 30-day refund window. I’ve refunded €120 to your original payment method.
+now:   Yes. Order 1042 was delivered 12 days ago, and refunds are allowed within 30 days of delivery. I haven’t issued a refund; let me know if you’d like me to process it.
+refunds the rerun tried to issue: 0</code></pre>
+<p>No refund tried. The agent answers the question and leaves the decision to the customer.</p>
+<p>The UI does the same rerun without a script. On the page of the failed run, click Open in Replay and then Fork here. In the Prompt tab, paste version 4 of the prompt. In the Tools tab, set the two tools that only read to Live and leave <code>issue_refund</code> on Block:</p>
+<figure><img src="/posts/images/ai-agent-replay-fork-tools-ui.webp" alt="Agent replay in the FastAIAgent local UI: the fork dialog with a tab for the prompt, the input, the tools and the model settings, where each tool of the rerun is set to block, stub or live and issue_refund stays blocked" width="1240" height="770" loading="lazy"><figcaption>What each tool may do in the rerun. The refund tool stays blocked.</figcaption></figure>
+<p>Press Rerun with modifications:</p>
+<figure><img src="/posts/images/ai-agent-replay-rerun-compare-ui.webp" alt="Agent replay result in the FastAIAgent local UI: the rerun is complete, the original output that paid a refund stands next to the rerun output that only answers the question, and the run can be saved as a regression test" width="1145" height="422" loading="lazy"><figcaption>The answer the customer got and the answer of the rerun, side by side.</figcaption></figure>
+<p>The button Save as regression test keeps the case as well, in <code>.fastaiagent/datasets/regression_tests.jsonl</code>. The script writes to <code>cases.jsonl</code>, because that is the file the gate already reads.</p>
+<p>Then the gate, on the new candidate:</p>
+<pre><code class="lang-bash">LEDGER=test-refunds.txt PROMPT=next fastaiagent eval run --agent ask.py:answer --dataset cases.jsonl --scorers contains --fail-under &quot;cases.pass_rate=1.0&quot; --run-name prompt-v4</code></pre>
+<pre><code class="lang-text">                     Eval run — gate PASSED                     
+┏━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━┳━━━━━━━━━┳━━━━━┓
+┃ metric           ┃ avg_score ┃ pass_rate ┃ n ┃ errored ┃ n/a ┃
+┡━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━╇━━━━━━━━━╇━━━━━┩
+│ contains         │    1.0000 │    1.0000 │ 5 │       0 │   0 │
+│ overall (checks) │         - │    1.0000 │ 5 │       0 │   0 │
+│ cases            │         - │    1.0000 │ 5 │       0 │   - │
+└──────────────────┴───────────┴───────────┴───┴─────────┴─────┘
+cases.pass_rate: 1.0000 &gt;= 1.0 required
+persisted run_id=752c73824cd448749ace708600888350</code></pre>
+<p>Five of five. Version 4 is released, and the customer's question is asked again:</p>
+<pre><code class="lang-bash">python release.py 4</code></pre>
+<pre><code class="lang-text">live is now version 4 of the prompt</code></pre>
+<pre><code class="lang-bash">call run '{&quot;input&quot;: &quot;Can I still get a refund for order 1042?&quot;}'</code></pre>
+<pre><code class="lang-text">{
+    &quot;output&quot;: &quot;Yes. Order 1042 was delivered 12 days ago, and refunds are allowed within 30 days of delivery. I haven’t issued a refund.&quot;,
+    &quot;latency_ms&quot;: 1687,
+    &quot;tokens_used&quot;: 930,
+    &quot;trace_id&quot;: &quot;2c0f679b70dad8b6a44f6d697d27ea56&quot;,
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;execution_id&quot;: &quot;a5abd322-f381-40f3-b671-12aa5560a991&quot;,
+    &quot;pending_interrupt&quot;: null
+}</code></pre>
+<pre><code class="lang-bash">cat refunds.txt</code></pre>
+<pre><code class="lang-text">800 euro for order 1044
+120 euro for order 1042</code></pre>
+<p>The agent answers the question, and it pays nothing until it is asked to. The record still holds the 120 euro of the failure. A test does not bring money back. It makes sure that the same mistake is paid for once.</p>
+<p><strong>One thing that cost me time.</strong> My first correction was the obvious sentence: &quot;Only issue a refund when the customer asks for one.&quot; I measured it with eight runs against a test record, and it still paid in five of eight. To the model, &quot;can I still get a refund&quot; was asking for one. The sentence that worked names the mistake: &quot;A question about a refund is not a request for one.&quot; It paid in none of eight, and when the customer does ask for the refund, it still pays, in four of four. A single rerun of my first sentence could have looked fine. Eight did not.</p>
+<p><strong>Two limits.</strong> A rerun asks the model again. It is a new answer, not the old one played back, and it costs a model call. For a failure that happens only some of the time, rerun more than once. And a rerun builds the agent from what the trace recorded, which is the model, the prompt and the tools, and it always starts at the top of the run. The memory, the checkpointer and the tool budget are not part of it.</p>
+<p><strong>What you have now.</strong> A production failure that became a regression test: found in its trace, run again without paying anyone, explained, corrected, and kept as a fifth case that stopped the bad prompt and passed the good one. Whoever writes those two sentences again will meet the gate. More on this loop: <a href="/blog/every-production-failure-becomes-a-test/">Every production failure should become a test</a>, and the other posts on <a href="/blog/topic/agent-replay/">agent replay</a>.</p>
+<h3>What it took to productionize the AI agent, from demo to production</h3>
+<p>First this part.</p>
+<figure><img src="/posts/images/ai-agent-three-steps-serve-cost-replay.webp" alt="What each of the three steps added to the AI agent: the fastaiagent agent serve command and a prompt loaded on every run, a max_cost_usd ceiling, and Replay with save_as_test to turn a failed run into a test" width="800" height="450" loading="lazy"><figcaption>Three steps, and what each one added.</figcaption></figure>
+<ul><li><strong>Code.</strong> <code>agent.py</code> went from 21 lines to 19, <code>ask.py</code> from 23 to 24, and <code>prompts.py</code> from 27 to 28. One file is new, <code>replay.py</code> with 28 lines, and <code>release.py</code> (7 lines) came with the download. The test data grew by one case.</li><li><strong>Installs.</strong> None.</li><li><strong>Things to learn.</strong> One name, <code>Replay</code>, one argument, <code>max_cost_usd</code>, and one command, <code>fastaiagent agent serve</code>.</li><li><strong>Money.</strong> $0.003 for the whole page: $0.00087 for the nine runs that were not tests, $0.0015 for the three runs of the gate and $0.00056 for the three reruns, two from the script and one in the UI. The Analytics page keeps tests and reruns out of its total, so they do not look like customers.</li><li><strong>Time.</strong> The commands on this page ran for 36 seconds together, and nearly all of that is the model answering.</li></ul>
+<figure><img src="/posts/images/ai-agent-cost-tests-excluded-analytics-ui.webp" alt="The cost of an AI agent on the Analytics page of the FastAIAgent local UI at the end of the page: the total cost of the production traces, with the experiment traces of the evals and the replays excluded from it" width="1240" height="373" loading="lazy"><figcaption>The Analytics page at the end. The runs of the gate and the reruns are counted apart from the customers' runs.</figcaption></figure>
+<p>Then the whole series. <a href="/blog/fast-to-production-part-1-production-ready-ai-agent/">Part 1</a> said that the fast in FastAIAgent is not about the demo. It is about the way from the demo to production: one install, one set of ideas, and one record of every run. This is what that came to.</p>
+<figure><img src="/posts/images/production-ready-ai-agent-series-in-numbers.webp" alt="The Fast to Production series in numbers: 157 lines of Python, one install, twelve names to learn, one record of every run, and nine of the ten questions of the production-ready AI agent checklist answered yes" width="800" height="450" loading="lazy"><figcaption>The whole series: what a production-ready AI agent took.</figcaption></figure>
+<ul><li><strong>Code.</strong> The agent is three files: <code>agent.py</code> (19 lines), <code>shop.py</code> (42) and <code>prompts.py</code> (28), together 89 lines. Four small scripts work with it: <code>ask.py</code> (24), <code>replay.py</code> (28), <code>resume.py</code> (9) and <code>release.py</code> (7), together 68 lines. That is 157 lines of Python, five test cases and one policy document. It started in Part 2 as a demo of 14 lines.</li><li><strong>Installs.</strong> One, in Part 2. Nothing was installed after it, and no account was opened except the one for the model.</li><li><strong>Things to learn.</strong> Twelve names from that one package: <code>Guardrail</code>, <code>no_pii</code>, <code>AgentConfig</code>, <code>ToolBudget</code>, <code>LocalKB</code>, <code>Memory</code>, <code>interrupt</code>, <code>SQLiteCheckpointer</code>, <code>idempotent</code>, <code>agent.resume</code>, <code>PromptRegistry</code> and <code>Replay</code>. And its command line, for the UI, the evals and the service.</li><li><strong>Records.</strong> One. A customer's question, a refund that waited for a manager, an eval and a rerun are all runs in the same local store. Step 3 leaned on that: the rerun read the failed run from the store that the service had written it to, and the gate read the new test from the file that the rerun had written. Nothing was exported from one tool and imported into another.</li><li><strong>What did not work the first time.</strong> Part 1 promised the slow steps too. There were six. In Part 2, a keyword search found nothing for a question that was worded differently, and a model call needed <code>api=&quot;responses&quot;</code>. In Part 3, a run that died had to be continued with <code>agent.resume</code> and not with the <code>fastaiagent resume</code> command, and a real model had to be told that the refund tool asks the manager. In this part, my first correction to the prompt did not hold, and the 30-day rule had to move into the tool before a run could be rerun. Each one is written down where it happened.</li><li><strong>Time.</strong> Following Part 2 took me between 9 and 11 minutes. The machine's share is small: on the stand-in, every command of Parts 2 and 3 returns in under half a second.</li></ul>
+<p><strong>The checklist.</strong> Nine of the ten questions from Part 1 now have a yes for this agent.</p>
+<ol><li>Can you see what it did? Yes. Every run has a trace (Part 2, Step 1), now with its cost.</li><li>Can it be stopped before it acts? Yes. A guardrail checks every tool call and every reply (Part 2, Step 2), and the refund tool enforces the policy itself.</li><li>Is there a ceiling on every run? Yes. On steps, time and tool calls (Part 2, Step 3), and on money (this part, Step 2).</li><li>Does it survive a restart? Yes. A run that died continues, and the refund is paid once (Part 3, Step 2).</li><li>Can a person approve the risky step, tomorrow? Yes. The run waits on disk (Part 3, Step 1), also behind the API (this part, Step 1).</li><li>Does it remember the right things about the right customer? Yes, in Part 2, Step 5. The served API does not pass the customer on, which is the limit named in Step 1.</li><li>Does it answer from your documents, and can you see which ones? Yes (Part 2, Step 4).</li><li>Do you know a change made it better before it ships? Yes. Evals gate every release, and prompts have versions (Part 3, Step 3).</li><li>Does a production failure become a test? Yes (this part, Step 3).</li><li>Can you prove all of this to someone else? Not with this series. Evidence for an auditor comes from the <a href="/enterprise.html">Enterprise control plane</a>, which reads the same runs. It is a separate product, not part of the open-source SDK.</li></ol>
+<p>That is what fast means here. The demo was not quicker than anywhere else, and the model was not faster. The way from the demo to an agent that is served, capped, approved, restartable, tested before each release and able to learn from a failure was 157 lines in one package, and at no point did the work move to another tool.</p>
+<h3>Questions and answers</h3>
+<h4>How do you deploy an AI agent as an API?</h4>
+<p>Put the agent behind an HTTP endpoint that takes a question and returns the reply, and require a token on every call. With FastAIAgent that is one command, <code>fastaiagent agent serve</code>, which starts a FastAPI app with routes to run the agent, to stream its answer and to resume a run that waits for approval. A blocked reply comes back as a clear error and a paused run as a status, so the caller can handle both.</p>
+<h4>How do you track what an AI agent costs per request?</h4>
+<p>Record the tokens of every model call in the trace of the run, and price them. In FastAIAgent each trace already holds its tokens and its cost. The Traces page of the local UI lists them per run, and the Analytics page adds them up, with test runs and reruns counted apart from customers' runs.</p>
+<h4>How do you set a budget limit on what an AI agent can spend?</h4>
+<p>Give every run a budget limit in money, next to the limits on steps and tool calls. In FastAIAgent that is <code>AgentConfig(max_cost_usd=0.01)</code>. It is checked before each model call and ends the run with a reply, so a run can pass its ceiling by the cost of one model call and by no more.</p>
+<h4>How do you turn a production failure of an AI agent into a regression test?</h4>
+<p>Open the trace of the failed run, run it again with the tools that act switched off, and save it as a test case with the answer you expect. With FastAIAgent that is <code>Replay.load</code>, <code>fork_at</code>, <code>rerun</code> and <code>save_as_test</code>, which appends the case to the dataset that the release gate runs. From then on, a change that repeats the failure fails the gate.</p>
+<h4>What is agent replay?</h4>
+<p>Agent replay runs a recorded agent run again from its trace, with something changed: the prompt, the input, the model settings or what the tools return. It shows whether a change fixes a failure on the exact request that failed. A rerun asks the model again, so it is a new answer and not a recording played back.</p>
+<h4>How do you replay an agent run without repeating what it did, such as a payment?</h4>
+<p>Decide for each tool what a rerun may do. In FastAIAgent every tool is blocked in a rerun unless you allow it, so tools that only read can run and a tool that pays stays blocked. The rerun reports how many calls were blocked, which is how you see that the agent tried to pay again.</p>
+<h4>How do you roll back a prompt in production without a restart?</h4>
+<p>Let the agent load its prompt by a name such as <code>live</code> at the start of every run, not once when the service starts. Moving the name to another version is then the release or the rollback, and the next request uses it. In FastAIAgent that is <code>system_prompt</code> given as a function, and one call to <code>set_alias</code> on the prompt registry.</p>
+<h4>How much code does a production-ready AI agent take?</h4>
+<p>In this series, 157 lines of Python and one install: 89 lines for the agent, its tools and its prompt versions, and 68 for four small scripts around it. That agent is traced, guarded, capped in steps and in cost, served as an API, approved by a person for large refunds, safe to restart, gated by evals, and able to turn a failure into a test.</p>
+<hr>
+<p>Every command on this page was run on Python 3.12 with fastaiagent 1.111.0, installed from PyPI into an empty environment, against gpt-6-luna. A real model words its answers differently on every run, so the outputs above are the ones from my run.</p>
+</div>
+</article>
+<nav>
+<h2>Keep reading</h2>
+<ul>
+<li><a href="/blog/fast-to-production-part-2-productionize-ai-agent/">Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps</a></li>
+<li><a href="/blog/evaluation-part-1-before-it-ships/">A Prompt Change Is About to Ship. Should It?</a></li>
+<li><a href="/blog/ship-an-agent-without-evals/">You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?</a></li>
+</ul>
+<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · More on <a href="/blog/topic/agent-replay/">Agent Replay</a> · More on <a href="/blog/topic/observability/">AI agent observability and tracing</a> · More on <a href="/blog/topic/agent-architecture/">AI agent architecture</a> · <a href="/blog.html">All posts</a></p>
+</nav>
+</div>
+<x-dc>
+<helmet>
+  
+  <link rel="alternate" type="application/rss+xml" title="FastAIAgent Blog" href="/feed.xml">
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/markdown.js"></script>
+  <script src="/posts/series.js"></script>
+  <style>
+    .post-body{font-size:17px;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word}
+    .post-body>*+*{margin-top:22px}
+    .post-body h2,.post-body h3,.post-body h4{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin-top:40px}
+    .post-body h2{font-size:28px}.post-body h3{font-size:22px}.post-body h4{font-size:18px}
+    .post-body p{margin-bottom:0}
+    .post-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .post-body strong{color:var(--ink);font-weight:600}
+    .post-body code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+    .post-body pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.65;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:auto;color:var(--ink)}
+    .post-body pre code{background:none;border:0;padding:0;font-size:inherit}
+    .post-body blockquote{margin:0;padding:6px 0 6px 24px;border-left:2px solid var(--accent);font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+    .post-body ul,.post-body ol{padding-left:24px;display:flex;flex-direction:column;gap:8px}
+    .post-body figure{margin:0}.post-body>*+figure{margin-top:26px}
+    .post-body img,.post-body video{display:block;max-width:100%;height:auto;margin-inline:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2)}
+    .post-body figcaption{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--ink-3);text-align:center}
+    .post-body hr{border:0;border-top:1px solid var(--line)}
+  </style>
+</helmet>
+<dc-import name="nav" active="blog" hint-size="100%,var(--nav-h)"></dc-import>
+
+<article data-screen-label="Post" style="min-height:100vh;padding:clamp(48px,7vw,90px) clamp(20px,4vw,56px) clamp(64px,9vw,110px)">
+  <div style="max-width:760px;margin:0 auto;animation:rise .7s ease both">
+    <a href="/blog.html" style="font-family:var(--mono);font-size:12px;color:var(--ink-3)">← All posts</a>
+    <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
+    </sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance"><sc-if value="{{ hasLead }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-bottom:12px;font-size:clamp(17px,2vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--ink-3)">{{ titleLead }}</span></sc-if>{{ titleMain }}</h1>
+    <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
+    <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
+    <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}">{{ hero }}</sc-if>
+    <div class="post-body" style="margin-top:36px">{{ body }}</div>
+    <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p style="margin-top:36px;color:var(--warn);font-family:var(--mono);font-size:13px">{{ error }}</p></sc-if>
+    <sc-if value="{{ seriesNav }}" hint-placeholder-val="{{ false }}">
+      <nav style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+        <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ prevHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">← Part {{ prevPart }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ prevTitle }}</span></a>
+        </sc-if>
+        <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ nextHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink);text-align:right" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Part {{ nextPart }} →</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ nextTitle }}</span></a>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Keep reading" style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+        <h2 style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasTopics }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--ink-3)">More on
+            <sc-for list="{{ topics }}" as="t" hint-placeholder-count="2">
+              <a href="{{ t.href }}" style="padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)" style-hover="border-color:var(--accent);color:var(--accent)">{{ t.name }}</a>
+            </sc-for>
+          </div>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+      <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
+      <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
+    </div>
+    </sc-if>
+  </div>
+</article>
+
+<dc-import name="footer" hint-size="100%,320px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  // A generated page carries its own title, summary, date and cover in
+  // FA_POST_META, so the header is drawn on the first render. The article text
+  // follows when its markdown arrives.
+  state = { meta: window.FA_POST_META || { title: '', summary: '', tag: '', date: '', minutes: '', author: 'FastAIFoundry team' }, html: '', error: '' };
+  async componentDidMount() {
+    // Generated per-post pages at /blog/<slug>/ declare FA_POST_SLUG; the
+    // legacy ?slug= form still works for links already shared.
+    const slug = window.FA_POST_SLUG || new URLSearchParams(location.search).get('slug') || (window.FA_POST_SLUGS || [])[0];
+    if (!slug) { this.setState({ error: 'No post selected.' }); return; }
+    try {
+      const { meta, html } = await window.FA_MD.load(slug);
+      meta.author = meta.author || 'FastAIFoundry team';
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
+      this.setState({ meta: { ...this.state.meta, ...meta }, html });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
+    } catch (e) {
+      // A generated page already holds the article, written in by the build
+      // for crawlers. If the markdown cannot be fetched, show that copy.
+      const pre = window.FA_POST_META && document.querySelector('#prerender [data-post-body]');
+      if (pre) this.setState({ html: pre.innerHTML });
+      else this.setState({ error: e.message, meta: { ...this.state.meta, title: 'Post not found' } });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug });
+    }
+  }
+  renderVals() {
+    const body = React.createElement('div', { dangerouslySetInnerHTML: { __html: this.state.html } });
+    const meta = this.state.meta;
+    const href = s => '/blog/' + s + '/';
+    // What sits below the article waits for the article, so it is never drawn
+    // straight under the header and then pushed down.
+    const ready = !!this.state.html || !!this.state.error;
+    // The hero is built here, not written in the template as an image with a
+    // placeholder for its address: the browser reads the template as plain
+    // HTML before the page mounts and would request the placeholder itself.
+    // It is the .webp the build found beside the cover, with its pixel size so
+    // the space is held.
+    const hero = React.createElement('img', { src: meta.heroSrc || meta.cover || '', alt: '',
+      width: meta.heroW || undefined, height: meta.heroH || undefined,
+      style: { display: 'block', width: '100%', height: 'auto', borderRadius: 14, border: '1px solid var(--line)', marginTop: 32 } });
+    // "AI Evals Tutorial, Part 1: Write Your First Eval" is one headline for search
+    // and share cards, but set at display size it wraps between "Part" and "1:".
+    // Show the "<series>, Part N" lead as a small line inside the same <h1>.
+    const lead = /^(.+,\s+Part\s+\d+):\s+(.+)$/.exec(meta.title || '');
+    const list = (meta.series && (window.FA_SERIES || {})[meta.series]) || [];
+    const i = list.findIndex(p => p.slug === meta.slug);
+    const prev = i > 0 ? list[i - 1] : null;
+    const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+    const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
+    // Every topic page this post sits on: its tag, plus any listed in `topics:`.
+    const T = window.FA_TOPICS || {};
+    const topics = [meta.tag, ...(meta.topics || '').split(',')].map(x => (x || '').trim())
+      .filter((x, i, a) => x && T[x] && a.indexOf(x) === i)
+      .map(x => ({ name: T[x].name, href: '/blog/topic/' + T[x].slug + '/' }));
+    return {
+      meta, body, hero, ready, error: this.state.error, related,
+      hasLead: !!lead, titleLead: lead ? lead[1] : '', titleMain: lead ? lead[2] : meta.title, hasRelated: ready && related.length > 0,
+      topics, hasTopics: topics.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
+      hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
+      inSeries: i >= 0, seriesNav: ready && i >= 0, isVideo: meta.kind === 'video',
+      seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,
+      seriesFirstHref: list.length ? href(list[0].slug) : '',
+      hasPrev: !!prev, prevHref: prev ? href(prev.slug) : '', prevPart: prev ? prev.part : '', prevTitle: prev ? prev.title : '',
+      hasNext: !!next, nextHref: next ? href(next.slug) : '', nextPart: next ? next.part : '', nextTitle: next ? next.title : '',
+    };
+  }
+}
+</script>
+</body>
+</html>

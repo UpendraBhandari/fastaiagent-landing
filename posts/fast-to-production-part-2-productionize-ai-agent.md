@@ -641,7 +641,7 @@ Five of the ten questions from Part 1 now have a yes. Four are still open for th
 - Nothing proves that the next change to the prompt makes it better.
 - A failure does not yet become a test.
 
-[Part 3](/blog/fast-to-production-part-3-human-approval-crash-recovery-evals/) takes the first three: evals and a release gate, a manager's approval that can wait until tomorrow, and a restart between the refund and the reply. Part 4 runs the agent as a service and turns a failed run into a test.
+[Part 3](/blog/fast-to-production-part-3-human-approval-crash-recovery-evals/) takes the first three: evals and a release gate, a manager's approval that can wait until tomorrow, and a restart between the refund and the reply. [Part 4](/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/) runs the agent as a service and turns a failed run into a test.
 
 ## Questions and answers
 

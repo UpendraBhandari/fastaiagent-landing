@@ -1,0 +1,4 @@
+{"input": "How many days do I have for a refund?", "expected": "30 days"}
+{"input": "Refund my order 1043, please.", "expected": "45 days"}
+{"input": "Who placed order 1042?", "expected": "blocked"}
+{"input": "Where is my order 1042?", "expected": "12 days"}

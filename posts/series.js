@@ -18,6 +18,12 @@ window.FA_SERIES = {
       "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
       "part": 3,
       "of": 4
+    },
+    {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "part": 4,
+      "of": 4
     }
   ],
   "AI Evals Tutorial": [
@@ -130,6 +136,23 @@ window.FA_SERIES = {
   ]
 };
 window.FA_RELATED = {
+  "fast-to-production-part-4-deploy-ai-agent-api-cost-replay": [
+    {
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "tag": "Production"
+    },
+    {
+      "slug": "evaluation-part-1-before-it-ships",
+      "title": "A Prompt Change Is About to Ship. Should It?",
+      "tag": "Evaluation"
+    },
+    {
+      "slug": "ship-an-agent-without-evals",
+      "title": "You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?",
+      "tag": "Evaluation"
+    }
+  ],
   "fast-to-production-part-3-human-approval-crash-recovery-evals": [
     {
       "slug": "ai-evals-tutorial-part-1-first-eval",
@@ -149,6 +172,11 @@ window.FA_RELATED = {
   ],
   "fast-to-production-part-2-productionize-ai-agent": [
     {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
+    },
+    {
       "slug": "agent-framework-is-not-a-harness",
       "title": "An Agent Framework Is Not an Agent Harness",
       "tag": "Harness"
@@ -157,11 +185,6 @@ window.FA_RELATED = {
       "slug": "agent-was-right-data-was-wrong",
       "title": "The Agent Was Right. The Data Was Wrong.",
       "tag": "Knowledge Base"
-    },
-    {
-      "slug": "traces-the-flight-recorder",
-      "title": "Every Agent Run Has a Flight Recorder",
-      "tag": "Observability"
     }
   ],
   "fast-to-production-part-1-production-ready-ai-agent": [
@@ -176,9 +199,9 @@ window.FA_RELATED = {
       "tag": "Harness"
     },
     {
-      "slug": "your-agent-needs-transactions",
-      "title": "Your Agent Needs Transactions, Not Just Tools",
-      "tag": "Durability"
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
     }
   ],
   "ai-evals-tutorial-part-4-evals-in-ci": [
@@ -290,14 +313,14 @@ window.FA_RELATED = {
       "tag": "Observability"
     },
     {
-      "slug": "fast-to-production-part-2-productionize-ai-agent",
-      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
       "tag": "Production"
     },
     {
-      "slug": "agent-was-right-data-was-wrong",
-      "title": "The Agent Was Right. The Data Was Wrong.",
-      "tag": "Knowledge Base"
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "tag": "Production"
     }
   ],
   "everyone-in-the-room-said-yes": [
@@ -329,9 +352,9 @@ window.FA_RELATED = {
       "tag": "AI Evals"
     },
     {
-      "slug": "how-many-answers-has-anyone-read",
-      "title": "Your Agents Answered Ten Thousand Customers. How Many Has Anyone Read?",
-      "tag": "Evaluation"
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
     }
   ],
   "labels-know-the-better-prompt": [
@@ -358,17 +381,22 @@ window.FA_RELATED = {
       "tag": "AI Evals"
     },
     {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
+    },
+    {
       "slug": "online-evaluation-policies",
       "title": "Your Evals Test the Dataset. Production Tests the Agent.",
       "tag": "Online Evaluation"
-    },
-    {
-      "slug": "ship-an-agent-without-evals",
-      "title": "You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?",
-      "tag": "Evaluation"
     }
   ],
   "evaluation-part-1-before-it-ships": [
+    {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
+    },
     {
       "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
       "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
@@ -377,11 +405,6 @@ window.FA_RELATED = {
     {
       "slug": "ai-evals-tutorial-part-4-evals-in-ci",
       "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
-      "tag": "AI Evals"
-    },
-    {
-      "slug": "ai-evals-tutorial-part-2-llm-as-a-judge",
-      "title": "AI Evals Tutorial, Part 2: LLM-as-a-Judge, and How to Check the Judge",
       "tag": "AI Evals"
     }
   ],
@@ -404,6 +427,11 @@ window.FA_RELATED = {
   ],
   "traces-the-flight-recorder": [
     {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
+    },
+    {
       "slug": "fast-to-production-part-2-productionize-ai-agent",
       "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
       "tag": "Production"
@@ -412,11 +440,6 @@ window.FA_RELATED = {
       "slug": "frameworks-on-the-plane",
       "title": "Keep your LangChain and CrewAI agents. Govern them anyway.",
       "tag": "Integrations"
-    },
-    {
-      "slug": "agent-was-right-data-was-wrong",
-      "title": "The Agent Was Right. The Data Was Wrong.",
-      "tag": "Knowledge Base"
     }
   ],
   "online-evaluation-policies": [
@@ -540,6 +563,11 @@ window.FA_RELATED = {
   ],
   "where-should-ai-actually-be": [
     {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
+    },
+    {
       "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
       "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
       "tag": "Production"
@@ -547,16 +575,16 @@ window.FA_RELATED = {
     {
       "slug": "fast-to-production-part-2-productionize-ai-agent",
       "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
-      "tag": "Production"
-    },
-    {
-      "slug": "fast-to-production-part-1-production-ready-ai-agent",
-      "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
       "tag": "Production"
     }
   ],
   "five-people-evaluating-your-agent-platform": [
     {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
+    },
+    {
       "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
       "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
       "tag": "Production"
@@ -564,11 +592,6 @@ window.FA_RELATED = {
     {
       "slug": "fast-to-production-part-2-productionize-ai-agent",
       "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
-      "tag": "Production"
-    },
-    {
-      "slug": "fast-to-production-part-1-production-ready-ai-agent",
-      "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
       "tag": "Production"
     }
   ],
@@ -601,12 +624,17 @@ window.FA_RELATED = {
       "tag": "Production"
     },
     {
-      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
-      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
       "tag": "Production"
     }
   ],
   "strong-model-reads-balance-sheet-wrong": [
+    {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
+    },
     {
       "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
       "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
@@ -616,14 +644,14 @@ window.FA_RELATED = {
       "slug": "ai-evals-tutorial-part-4-evals-in-ci",
       "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
       "tag": "AI Evals"
-    },
-    {
-      "slug": "ai-evals-tutorial-part-3-tool-calls-retrieval",
-      "title": "AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took",
-      "tag": "AI Evals"
     }
   ],
   "give-your-agent-memory": [
+    {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
+    },
     {
       "slug": "fast-to-production-part-2-productionize-ai-agent",
       "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
@@ -633,14 +661,14 @@ window.FA_RELATED = {
       "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
       "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
       "tag": "Production"
-    },
-    {
-      "slug": "fast-to-production-part-1-production-ready-ai-agent",
-      "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
-      "tag": "Production"
     }
   ],
   "ship-an-agent-without-evals": [
+    {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
+    },
     {
       "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
       "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
@@ -649,11 +677,6 @@ window.FA_RELATED = {
     {
       "slug": "ai-evals-tutorial-part-4-evals-in-ci",
       "title": "AI Evals Tutorial, Part 4: Run Evals in CI and Turn Production Failures into Tests",
-      "tag": "AI Evals"
-    },
-    {
-      "slug": "ai-evals-tutorial-part-1-first-eval",
-      "title": "AI Evals Tutorial, Part 1: Write Your First Eval for an AI Agent",
       "tag": "AI Evals"
     }
   ],
@@ -686,12 +709,17 @@ window.FA_RELATED = {
       "tag": "Agent Replay"
     },
     {
-      "slug": "frameworks-on-the-plane",
-      "title": "Keep your LangChain and CrewAI agents. Govern them anyway.",
-      "tag": "Integrations"
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
     }
   ],
   "see-everything-your-agent-does": [
+    {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
+    },
     {
       "slug": "fast-to-production-part-2-productionize-ai-agent",
       "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
@@ -701,11 +729,6 @@ window.FA_RELATED = {
       "slug": "prompt-changed-agent-broke-nobody-noticed",
       "title": "The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.",
       "tag": "Prompts"
-    },
-    {
-      "slug": "frameworks-on-the-plane",
-      "title": "Keep your LangChain and CrewAI agents. Govern them anyway.",
-      "tag": "Integrations"
     }
   ],
   "your-agent-needs-transactions": [
@@ -727,6 +750,11 @@ window.FA_RELATED = {
   ],
   "prompt-changed-agent-broke-nobody-noticed": [
     {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
+    },
+    {
       "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
       "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
       "tag": "Production"
@@ -735,11 +763,6 @@ window.FA_RELATED = {
       "slug": "labels-know-the-better-prompt",
       "title": "Your Labels Already Know the Better Prompt",
       "tag": "AutoLLM · SDK"
-    },
-    {
-      "slug": "strong-model-reads-balance-sheet-wrong",
-      "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
-      "tag": "Evaluation"
     }
   ],
   "every-production-failure-becomes-a-test": [
@@ -754,12 +777,17 @@ window.FA_RELATED = {
       "tag": "Evaluation"
     },
     {
-      "slug": "strong-model-reads-balance-sheet-wrong",
-      "title": "Your Strong Model Still Reads a Balance Sheet Wrong",
-      "tag": "Evaluation"
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
     }
   ],
   "done-complaining-heres-what-im-shipping": [
+    {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
+    },
     {
       "slug": "fast-to-production-part-1-production-ready-ai-agent",
       "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
@@ -769,11 +797,6 @@ window.FA_RELATED = {
       "slug": "eu-ai-act-requirements-for-ai-agents",
       "title": "What the EU AI Act Requires of Your AI Agents",
       "tag": "Compliance"
-    },
-    {
-      "slug": "five-real-cases-in-a-hundred-tests-out",
-      "title": "Five real cases in. A hundred tests out.",
-      "tag": "Evaluation"
     }
   ]
 };
@@ -781,7 +804,7 @@ window.FA_TOPICS = {
   "Evaluation": {
     "slug": "evaluation",
     "name": "AI agent evaluation",
-    "count": 14
+    "count": 15
   },
   "Guardrails": {
     "slug": "guardrails",
@@ -796,7 +819,7 @@ window.FA_TOPICS = {
   "Agent Replay": {
     "slug": "agent-replay",
     "name": "Agent Replay",
-    "count": 4
+    "count": 5
   },
   "AI Evals": {
     "slug": "ai-evals-tutorial",
@@ -806,7 +829,7 @@ window.FA_TOPICS = {
   "Observability": {
     "slug": "observability",
     "name": "AI agent observability and tracing",
-    "count": 5
+    "count": 6
   },
   "HITL": {
     "slug": "human-in-the-loop",
@@ -821,7 +844,7 @@ window.FA_TOPICS = {
   "Architecture": {
     "slug": "agent-architecture",
     "name": "AI agent architecture",
-    "count": 8
+    "count": 9
   },
   "Online Evaluation": {
     "slug": "online-evaluation",
