@@ -6,7 +6,7 @@ tag: Production
 topics: Architecture
 summary: Every framework is fast to a demo. The time goes into what comes after it. Ten questions a production-ready AI agent has to answer yes to, where the months between demo and production actually go, and what the "fast" in FastAIAgent means.
 seo_description: A 10-question checklist for a production-ready AI agent, where the time between prototype and production goes, and how one framework shortens it.
-keywords: production-ready AI agent, AI agent production checklist, AI agent prototype to production, generative AI agent in production, agent harness, FastAIAgent
+keywords: production-ready AI agent, productionize AI agents, AI agent production checklist, AI agent prototype to production, generative AI agent in production, agent harness, FastAIAgent
 author: Upendra Bhandari
 cover: ./posts/images/fast-to-production-part-1-cover.jpg
 hero: false
@@ -72,7 +72,7 @@ It is also why the end of the checklist is usually the part that is missing. Rep
 
 ## What "fast" means
 
-Fast is the time from the first working agent to an agent that answers yes to the checklist.
+Fast is the time from the first working agent to an agent that answers yes to the checklist: how quickly you can productionize it.
 
 FastAIAgent shortens that time in one way: nine of the ten are already in the package you installed for the demo.
 
@@ -112,7 +112,7 @@ Parts 2 to 4 build the support agent from this article until it answers yes to t
 - Every code block is run as written, and the output shown is the output it produced.
 - A clock and a line count for each step, including the steps that were slow.
 
-**Part 2** builds it: tools, memory, the policy documents, guardrails, limits, and the trace of a run. **Part 3** makes it safe to change: evals, a release gate, a manager's approval, and a restart in the middle of a refund. **Part 4** runs it: serving it, watching what it costs, replaying a failure into a test, and the final tally of time and code.
+**[Part 2](/blog/fast-to-production-part-2-productionize-ai-agent/)** builds it: tools, memory, the policy documents, guardrails, limits, and the trace of a run. **Part 3** makes it safe to change: evals, a release gate, a manager's approval, and a restart in the middle of a refund. **Part 4** runs it: serving it, watching what it costs, replaying a failure into a test, and the final tally of time and code.
 
 ## Questions and answers
 
@@ -122,7 +122,7 @@ An AI agent is production-ready when you can see what it did, stop it before it 
 
 ### How do you take an AI agent from prototype to production?
 
-Add what the prototype never needed: tracing, guardrails that block, run limits, crash recovery, human approval, scoped memory, visible retrieval, evals with a release gate, and a way to turn a production failure into a test. Most of the time goes into connecting separate products for each of these, not into writing the agent.
+To productionize an agent, add what the prototype never needed: tracing, guardrails that block, run limits, crash recovery, human approval, scoped memory, visible retrieval, evals with a release gate, and a way to turn a production failure into a test. Most of the time goes into connecting separate products for each of these, not into writing the agent.
 
 ### What is the difference between an AI agent demo and an AI agent in production?
 

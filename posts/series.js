@@ -6,6 +6,12 @@ window.FA_SERIES = {
       "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
       "part": 1,
       "of": 4
+    },
+    {
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "part": 2,
+      "of": 4
     }
   ],
   "AI Evals Tutorial": [
@@ -118,6 +124,23 @@ window.FA_SERIES = {
   ]
 };
 window.FA_RELATED = {
+  "fast-to-production-part-2-productionize-ai-agent": [
+    {
+      "slug": "agent-framework-is-not-a-harness",
+      "title": "An Agent Framework Is Not an Agent Harness",
+      "tag": "Harness"
+    },
+    {
+      "slug": "agent-was-right-data-was-wrong",
+      "title": "The Agent Was Right. The Data Was Wrong.",
+      "tag": "Knowledge Base"
+    },
+    {
+      "slug": "traces-the-flight-recorder",
+      "title": "Every Agent Run Has a Flight Recorder",
+      "tag": "Observability"
+    }
+  ],
   "fast-to-production-part-1-production-ready-ai-agent": [
     {
       "slug": "agent-framework-is-not-a-harness",
@@ -244,14 +267,14 @@ window.FA_RELATED = {
       "tag": "Observability"
     },
     {
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "tag": "Production"
+    },
+    {
       "slug": "agent-was-right-data-was-wrong",
       "title": "The Agent Was Right. The Data Was Wrong.",
       "tag": "Knowledge Base"
-    },
-    {
-      "slug": "see-everything-your-agent-does",
-      "title": "I See Everything My Agent Does. In My Own Environment. No Cloud Account.",
-      "tag": "Observability"
     }
   ],
   "everyone-in-the-room-said-yes": [
@@ -358,6 +381,11 @@ window.FA_RELATED = {
   ],
   "traces-the-flight-recorder": [
     {
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "tag": "Production"
+    },
+    {
       "slug": "frameworks-on-the-plane",
       "title": "Keep your LangChain and CrewAI agents. Govern them anyway.",
       "tag": "Integrations"
@@ -366,11 +394,6 @@ window.FA_RELATED = {
       "slug": "agent-was-right-data-was-wrong",
       "title": "The Agent Was Right. The Data Was Wrong.",
       "tag": "Knowledge Base"
-    },
-    {
-      "slug": "see-everything-your-agent-does",
-      "title": "I See Everything My Agent Does. In My Own Environment. No Cloud Account.",
-      "tag": "Observability"
     }
   ],
   "online-evaluation-policies": [
@@ -494,6 +517,11 @@ window.FA_RELATED = {
   ],
   "where-should-ai-actually-be": [
     {
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "tag": "Production"
+    },
+    {
       "slug": "fast-to-production-part-1-production-ready-ai-agent",
       "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
       "tag": "Production"
@@ -502,14 +530,14 @@ window.FA_RELATED = {
       "slug": "five-people-evaluating-your-agent-platform",
       "title": "Five People Are Evaluating Your Agent Platform. One of Them Is You.",
       "tag": "Platform"
-    },
-    {
-      "slug": "agent-framework-is-not-a-harness",
-      "title": "An Agent Framework Is Not an Agent Harness",
-      "tag": "Harness"
     }
   ],
   "five-people-evaluating-your-agent-platform": [
+    {
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "tag": "Production"
+    },
     {
       "slug": "fast-to-production-part-1-production-ready-ai-agent",
       "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
@@ -519,11 +547,6 @@ window.FA_RELATED = {
       "slug": "where-should-ai-actually-be",
       "title": "Where Should AI Actually Be in the System?",
       "tag": "Architecture"
-    },
-    {
-      "slug": "agent-framework-is-not-a-harness",
-      "title": "An Agent Framework Is Not an Agent Harness",
-      "tag": "Harness"
     }
   ],
   "guardrails-that-actually-block": [
@@ -538,12 +561,17 @@ window.FA_RELATED = {
       "tag": "Guardrails"
     },
     {
-      "slug": "guarded-at-the-edge",
-      "title": "Guarded at the Edge. Governed from the Plane.",
-      "tag": "Guardrails"
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "tag": "Production"
     }
   ],
   "agent-framework-is-not-a-harness": [
+    {
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "tag": "Production"
+    },
     {
       "slug": "fast-to-production-part-1-production-ready-ai-agent",
       "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
@@ -553,11 +581,6 @@ window.FA_RELATED = {
       "slug": "your-agent-needs-transactions",
       "title": "Your Agent Needs Transactions, Not Just Tools",
       "tag": "Durability"
-    },
-    {
-      "slug": "where-should-ai-actually-be",
-      "title": "Where Should AI Actually Be in the System?",
-      "tag": "Architecture"
     }
   ],
   "strong-model-reads-balance-sheet-wrong": [
@@ -579,6 +602,11 @@ window.FA_RELATED = {
   ],
   "give-your-agent-memory": [
     {
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "tag": "Production"
+    },
+    {
       "slug": "fast-to-production-part-1-production-ready-ai-agent",
       "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
       "tag": "Production"
@@ -587,11 +615,6 @@ window.FA_RELATED = {
       "slug": "where-should-ai-actually-be",
       "title": "Where Should AI Actually Be in the System?",
       "tag": "Architecture"
-    },
-    {
-      "slug": "five-people-evaluating-your-agent-platform",
-      "title": "Five People Are Evaluating Your Agent Platform. One of Them Is You.",
-      "tag": "Platform"
     }
   ],
   "ship-an-agent-without-evals": [
@@ -630,6 +653,11 @@ window.FA_RELATED = {
   ],
   "agent-was-right-data-was-wrong": [
     {
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "tag": "Production"
+    },
+    {
       "slug": "every-production-failure-becomes-a-test",
       "title": "Every Production Failure Should Become a Test. One Click.",
       "tag": "Agent Replay"
@@ -638,14 +666,14 @@ window.FA_RELATED = {
       "slug": "frameworks-on-the-plane",
       "title": "Keep your LangChain and CrewAI agents. Govern them anyway.",
       "tag": "Integrations"
-    },
-    {
-      "slug": "traces-the-flight-recorder",
-      "title": "Every Agent Run Has a Flight Recorder",
-      "tag": "Observability"
     }
   ],
   "see-everything-your-agent-does": [
+    {
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "tag": "Production"
+    },
     {
       "slug": "prompt-changed-agent-broke-nobody-noticed",
       "title": "The Prompt Changed. The Agent Broke. Nobody Noticed for 3 Days.",
@@ -655,11 +683,6 @@ window.FA_RELATED = {
       "slug": "frameworks-on-the-plane",
       "title": "Keep your LangChain and CrewAI agents. Govern them anyway.",
       "tag": "Integrations"
-    },
-    {
-      "slug": "traces-the-flight-recorder",
-      "title": "Every Agent Run Has a Flight Recorder",
-      "tag": "Observability"
     }
   ],
   "your-agent-needs-transactions": [
@@ -674,9 +697,9 @@ window.FA_RELATED = {
       "tag": "Harness"
     },
     {
-      "slug": "evaluation-part-2-after-it-ships",
-      "title": "Tests Passed. Production Is Different.",
-      "tag": "Evaluation"
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "tag": "Production"
     }
   ],
   "prompt-changed-agent-broke-nobody-noticed": [
@@ -740,7 +763,7 @@ window.FA_TOPICS = {
   "Guardrails": {
     "slug": "guardrails",
     "name": "AI agent guardrails",
-    "count": 4
+    "count": 5
   },
   "Compliance": {
     "slug": "compliance",
@@ -760,7 +783,7 @@ window.FA_TOPICS = {
   "Observability": {
     "slug": "observability",
     "name": "AI agent observability and tracing",
-    "count": 4
+    "count": 5
   },
   "HITL": {
     "slug": "human-in-the-loop",
@@ -775,7 +798,7 @@ window.FA_TOPICS = {
   "Architecture": {
     "slug": "agent-architecture",
     "name": "AI agent architecture",
-    "count": 6
+    "count": 7
   },
   "Online Evaluation": {
     "slug": "online-evaluation",
