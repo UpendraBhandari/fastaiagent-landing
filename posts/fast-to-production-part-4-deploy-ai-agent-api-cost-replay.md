@@ -14,7 +14,7 @@ series: Fast to Production
 part: 4
 parts: 4
 ---
-[Part 3](/blog/fast-to-production-part-3-human-approval-crash-recovery-evals/) made the agent safe with real money and safe to change. It is still a script in a folder. Nobody else can call it, nobody knows what one answer costs, and a failure in production teaches it nothing. This part closes those three gaps in three steps: serve the AI agent as an API, track the cost of every request and cap it, and replay a production failure into a regression test. Then it adds up the whole series.
+[Part 3](/blog/fast-to-production-part-3-human-approval-crash-recovery-evals/) made the agent safe with real money and safe to change. It is still a script in a folder. Nobody else can call it, nobody knows what one answer costs, and a failure in production teaches it nothing. This part closes those three gaps in three steps: serve the AI agent as an API, track the cost of every request and cap it, and replay a production failure into a regression test. Then it adds up the whole series. Following the page takes about 15 minutes.
 
 ## What we will build
 
@@ -799,7 +799,7 @@ Then the whole series. [Part 1](/blog/fast-to-production-part-1-production-ready
 - **Things to learn.** Twelve names from that one package: `Guardrail`, `no_pii`, `AgentConfig`, `ToolBudget`, `LocalKB`, `Memory`, `interrupt`, `SQLiteCheckpointer`, `idempotent`, `agent.resume`, `PromptRegistry` and `Replay`. And its command line, for the UI, the evals and the service.
 - **Records.** One. A customer's question, a refund that waited for a manager, an eval and a rerun are all runs in the same local store. Step 3 leaned on that: the rerun read the failed run from the store that the service had written it to, and the gate read the new test from the file that the rerun had written. Nothing was exported from one tool and imported into another.
 - **What did not work the first time.** Part 1 promised the slow steps too. There were six. In Part 2, a keyword search found nothing for a question that was worded differently, and a model call needed `api="responses"`. In Part 3, a run that died had to be continued with `agent.resume` and not with the `fastaiagent resume` command, and a real model had to be told that the refund tool asks the manager. In this part, my first correction to the prompt did not hold, and the 30-day rule had to move into the tool before a run could be rerun. Each one is written down where it happened.
-- **Time.** Following Part 2 took me between 9 and 11 minutes. The machine's share is small: on the stand-in, every command of Parts 2 and 3 returns in under half a second.
+- **Time.** Following Part 2 took me between 9 and 11 minutes, by the clock. I did not put a clock on Parts 3 and 4. Counted in things to do (a command to run, a file to save, a screen to open), Part 2 has 32, Part 3 has 34 and this part has 47. At the pace of Part 2 that is about 10 to 12 minutes for Part 3 and about 14 to 17 for this part. Those two are estimates, not measurements. The machine's share is small: on the stand-in, every command of Parts 2 and 3 returns in under half a second.
 
 **The checklist.** Nine of the ten questions from Part 1 now have a yes for this agent.
 
