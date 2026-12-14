@@ -4,7 +4,7 @@ seo_title: Durable Execution for AI Agents: ACID and Crash Recovery
 date: May 29, 2026
 updated: Dec 11, 2026
 tag: Durability
-topics: Architecture, HITL
+topics: Architecture, HITL, Production
 minutes: 7
 summary: Databases solved this 40 years ago. Every framework gives agents tools to act; none give them transactions to act safely. ACID — atomicity, consistency, isolation, durability — mapped onto action-taking agents.
 seo_description: Durable execution for AI agents: idempotent tool calls, checkpoints and crash recovery, and how each ACID property maps onto an agent that takes actions.
@@ -251,5 +251,25 @@ The [closed loop](/blog/every-production-failure-becomes-a-test/) is: develop �
 ACID properties operate before the loop. A double-charge isn't a wrong answer you detect in an eval. No scorer catches it. No regression test prevents it. It's a side effect in the real world that happens because the infrastructure failed, not because the agent reasoned badly.
 
 The loop makes agents smarter. ACID makes agents safe. You need both.
+
+## Questions and answers
+
+### What is durable execution for AI agents?
+
+Durable execution means the work an agent has completed survives a crash. The chain writes a checkpoint to SQLite or Postgres as it runs, so a new process resumes at the step that was interrupted instead of starting again from step 1. Any process with the same checkpoint store can resume any execution.
+
+### How does an AI agent recover from a crash without repeating its actions?
+
+The checkpoint lets the run skip the steps it already completed, and `@idempotent` caches a tool's result per execution. When a step is re-entered after a crash, the tool returns its cached result instead of calling the external system again, so the charge or the email happens once.
+
+### How do you stop an AI agent from charging a customer twice?
+
+A double charge has two causes: a crash that re-runs a step, and two processes resuming the same paused run. Mark the payment tool `@idempotent` for the first. For the second, resuming first claims the paused run in the database, so exactly one resumer wins and the other gets an `AlreadyResumed` exception.
+
+### Why are retries not enough for AI agents that take actions?
+
+Re-running code that already changed something in the real world produces a duplicate: a second charge, a second email, a second cloud resource. An agent needs what databases have had for decades: checkpointed state, cached side effects, clean suspension for long waits, and a claim before resuming.
+
+---
 
 > FastAIAgent is an open-source agent harness with Agent Replay, crash-proof durability, and a local-first UI. `pip install fastaiagent` — the SDK is on [GitHub](https://github.com/fastaifoundry/fastaiagent-sdk).

@@ -111,4 +111,24 @@ The honest edge, stated as plainly as the strength: if memory is your hardest pr
 
 Give your agent memory. Just don't give it memory you can't see — because your agent remembered the wrong thing once, and now you can finally catch it.
 
+## Questions and answers
+
+### How do you give an AI agent long-term memory?
+
+Declare memory once on the agent, for example `Memory(location="sqlite", user_id=...)`, and keep it in SQLite, Postgres or Redis. With `learn` on, the agent extracts durable facts from its conversations and stores them, and `recall="auto"` makes past exchanges searchable by meaning on later turns.
+
+### What are memory scopes for an AI agent?
+
+There are three tiers. Session memory is the working window of the current conversation, user memory is private to one user across all their conversations, and global memory is true for everyone using the agent. An empty user id returns nothing, so one user's facts never reach another user's conversation.
+
+### Why does an AI agent remember something that never happened?
+
+Often semantic recall pulled in an old message that was barely related, because recall returns the top matches whatever their scores. The `memory.read` span in the trace shows exactly what was injected and with what score; a relevance threshold, a smaller `top_k` or a recency weight fixes it.
+
+### How do you know where an AI agent's remembered fact came from?
+
+With `learn` on, each extracted fact is stamped with the trace of the run that produced it, so the memory page shows its source, a confidence and its history. Facts are versioned: an update supersedes the old fact instead of overwriting it.
+
+---
+
 FastAIAgent is an open-source agent harness with [Agent Replay](/blog/topic/agent-replay/), crash-proof durability, and a local-first UI. pip install fastaiagent → [github.com/fastaifoundry/fastaiagent-sdk](https://github.com/fastaifoundry/fastaiagent-sdk)

@@ -116,3 +116,17 @@ If you hit a bug, a rough edge, anything that breaks — open an issue on [GitHu
 If it doesn't fit your problem, tell me why. The articles came from real frustration on real projects. The SDK comes from the same place. I'd rather hear what you'd want fixed first than have you nod politely and move on.
 
 That's the series. Thanks for reading it.
+
+## Questions and answers
+
+### What is FastAIAgent?
+
+FastAIAgent is an open-source Python SDK for building and operating AI agents, under the Apache 2.0 license. `pip install fastaiagent` gives you a prompt registry, evals, knowledge bases, durable human-in-the-loop and tracing, and it runs locally with no platform, signup or hosted infrastructure.
+
+### How do you build an AI agent in Python with FastAIAgent?
+
+Install it with `pip install fastaiagent`, create an `LLMClient` for your model provider, turn a Python function into a tool with `@fa.tool()`, and pass both to `fa.Agent`. `agent.run()` then answers the question and calls the tool when it needs to, and `fastaiagent ui` shows the trace of every run in a local web UI.
+
+### Does FastAIAgent work with LangChain, LangGraph or CrewAI agents?
+
+Yes. Agents built on LangChain, LangGraph, CrewAI or PydanticAI are wrapped through thin adapters, so tracing, evals, prompts, guardrails and knowledge bases work without a rewrite. Agent Replay, durable human-in-the-loop and full checkpointing need the agent to run natively on FastAIAgent.

@@ -161,6 +161,10 @@ Every capability above has a runnable example:
 
 ## Questions and answers
 
+### How do you evaluate an AI agent?
+
+Run the agent on a dataset of cases and grade each output with scorers, which return a score, a pass or fail and a reason. Grade the path as well as the answer: which tools the agent called, in what order and with what arguments. Take the cases from production traces and fixed bugs, and run the eval in CI so a regression blocks the change.
+
 ### What is an eval for an AI agent?
 
 An eval is a test for a system that does not return the same string twice. It has three parts: an agent function, a dataset of cases, and scorers that grade the output. A scorer returns a score, a pass or fail, and a reason, and it is allowed to be fuzzy.

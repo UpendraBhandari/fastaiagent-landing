@@ -168,7 +168,7 @@ refunds: []
 
 That answer came from the model and was paid for. So far this folder is the only place the agent can be asked from.
 
-## Step 1: serve the AI agent as an API, behind a token
+## Step 1: serve the AI agent as an API with FastAPI, behind a token
 
 **The problem.** The agent answers when somebody runs a script in this folder. The shop's website cannot do that. It needs an address it can send a question to, and that address must not answer everybody, because behind it is a tool that pays money. Two more things have to survive the move. A refund that waits for a manager has to come back as "waiting", not as a request that hangs until the manager has decided. And a service runs for weeks, while `agent.py` reads the prompt once, when the file is loaded. A release or a rollback would not reach the service until somebody restarted it.
 

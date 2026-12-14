@@ -850,5 +850,10 @@ window.FA_TOPICS = {
     "slug": "online-evaluation",
     "name": "Online evaluation for AI agents",
     "count": 3
+  },
+  "Production": {
+    "slug": "ai-agents-in-production",
+    "name": "AI agents in production",
+    "count": 5
   }
 };

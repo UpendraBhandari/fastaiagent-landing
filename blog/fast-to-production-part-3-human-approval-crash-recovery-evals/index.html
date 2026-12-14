@@ -51,7 +51,7 @@ if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
 <article>
 <h1>Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent</h1>
 <p>The agent from Part 2 refunds 800 euro that nobody approved, pays a refund twice when the machine restarts, and gives a wrong answer after a prompt is tidied. Three steps later a manager approves in a local UI, a run that died continues and pays once, and evals stop the bad prompt before it is released.</p>
-<p>Dec 12, 2026 · Upendra Bhandari · Production</p>
+<p>Dec 12, 2026 · Upendra Bhandari · <a href="/blog/topic/ai-agents-in-production/">Production</a></p>
 
 <div data-post-body>
 <p><a href="/blog/fast-to-production-part-2-productionize-ai-agent/">Part 2</a> productionized a demo in five steps. The agent it ended with refuses a late refund, stops when it is stuck, quotes the policy and remembers the right customer. It is still not safe with real money, and it is not safe to change. This part shows three ways an agent like it still fails in production, and fixes each one in a step: human approval for a large refund, recovery from a crash in the middle of a refund, and evals that gate every change to the prompt.</p>
@@ -520,7 +520,7 @@ persisted run_id=4d3721a8a191461ca708474408f73648</code></pre>
 <li><a href="/blog/labels-know-the-better-prompt/">Your Labels Already Know the Better Prompt</a></li>
 <li><a href="/blog/ship-an-agent-without-evals/">You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?</a></li>
 </ul>
-<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · More on <a href="/blog/topic/human-in-the-loop/">Human-in-the-loop for AI agents</a> · More on <a href="/blog/topic/prompts/">Prompt versioning and optimization</a> · More on <a href="/blog/topic/agent-architecture/">AI agent architecture</a> · <a href="/blog.html">All posts</a></p>
+<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · More on <a href="/blog/topic/human-in-the-loop/">Human-in-the-loop for AI agents</a> · More on <a href="/blog/topic/prompts/">Prompt versioning and optimization</a> · More on <a href="/blog/topic/agent-architecture/">AI agent architecture</a> · More on <a href="/blog/topic/ai-agents-in-production/">AI agents in production</a> · <a href="/blog.html">All posts</a></p>
 </nav>
 </div>
 <x-dc>

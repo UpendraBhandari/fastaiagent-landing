@@ -102,6 +102,9 @@ const TOPICS = {
   'Online Evaluation': { slug: 'online-evaluation', name: 'Online evaluation for AI agents',
     title: 'Online Evaluation for AI Agents in Production',
     intro: 'Online evaluation scores what an AI agent actually did in production: policies sample live traffic and run scorers on a schedule, a person reviews the answers a judge cannot settle, and each failure found becomes a test.' },
+  Production: { slug: 'ai-agents-in-production', name: 'AI agents in production',
+    title: 'Deploy AI Agents to Production: Guides and Checklist',
+    intro: 'How to take an AI agent from a demo to production in Python: what production-ready means, tracing and guardrails, human approval and crash recovery, evals as a release gate, and serving the agent as an API with its cost tracked per request.' },
 };
 // A post has one `tag:` — the label on its card — and may list more topics in
 // `topics:` (comma-separated), so a post about replaying a prompt regression

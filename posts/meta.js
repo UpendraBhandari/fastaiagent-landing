@@ -335,7 +335,7 @@ window.FA_POSTS = [
   "tag": "Memory",
   "topics": "Architecture",
   "summary": "Your agent references a customer trip that never happened. It came from memory — a fact recalled from someone else's conversation. Memory as one object, with scopes you can see.",
-  "minutes": 5,
+  "minutes": 6,
   "cover": "/posts/images/memory-cover.webp",
   "series": "The Agent Debugging Manifesto",
   "part": "8"
@@ -391,7 +391,7 @@ window.FA_POSTS = [
   "title": "Your Agent Needs Transactions, Not Just Tools",
   "date": "May 29, 2026",
   "tag": "Durability",
-  "topics": "Architecture, HITL",
+  "topics": "Architecture, HITL, Production",
   "summary": "Databases solved this 40 years ago. Every framework gives agents tools to act; none give them transactions to act safely. ACID — atomicity, consistency, isolation, durability — mapped onto action-taking agents.",
   "minutes": "7",
   "cover": "/posts/images/transactions-cover.webp",

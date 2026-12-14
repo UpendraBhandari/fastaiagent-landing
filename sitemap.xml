@@ -91,6 +91,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://fastaiagent.net/blog/topic/ai-agents-in-production/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://fastaiagent.net/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
