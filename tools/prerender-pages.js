@@ -46,7 +46,7 @@ function stale(file) {
   const m = read(file).match(/<!-- prerender:start[^>]*\bsrc=([0-9a-f]+)/);
   return !m || m[1] !== fingerprint(read(file));
 }
-module.exports = { PAGES, stale };
+module.exports = { PAGES, stale, source };
 if (require.main !== module) return;
 
 if (process.argv.includes('--check')) {

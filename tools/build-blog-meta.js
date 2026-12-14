@@ -588,12 +588,39 @@ ${items}
 `);
 
 // --- sitemap.xml ----------------------------------------------------------
+// The static pages change too, and a sitemap that dates only the posts never
+// tells a crawler to come back for them. A page's date is the day its file
+// last changed: the day of its last commit, or today when it differs from the
+// committed one — the build runs before the commit and both go out together.
+// The generated crawler copy is left out of that comparison: re-rendering it
+// rewrites the clock on the home page's ticker, which is not a change.
+// Never the file's modification time: a fresh clone stamps every file today,
+// and a search engine stops trusting dates that move for no reason.
+const pre = require('./prerender-pages.js');
+function pageDate(file) {
+  const git = (...args) => require('child_process').execFileSync('git', args,
+    { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] });
+  const day = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+  try {
+    git('rev-parse', '--git-dir');
+  } catch (e) {
+    return null;                                   // not a git checkout: no date is better than a guess
+  }
+  let committed = null;
+  try { committed = git('show', 'HEAD:' + file); } catch (e) {}          // a page not committed yet
+  if (committed === null || pre.source(committed) !== pre.source(fs.readFileSync(path.join(ROOT, file), 'utf8'))) return day(new Date());
+  return git('log', '-1', '--format=%cI', '--', file).trim().slice(0, 10) || null;
+}
 const urls = [
-  ...PAGES.map(([p, pri]) => `  <url>
-    <loc>${SITE}${p}</loc>
+  ...PAGES.map(([p, pri]) => {
+    const mod = pageDate(p === '/' ? 'index.html' : p.slice(1));
+    return `  <url>
+    <loc>${SITE}${p}</loc>${mod ? `
+    <lastmod>${mod}</lastmod>` : ''}
     <changefreq>weekly</changefreq>
     <priority>${pri}</priority>
-  </url>`),
+  </url>`;
+  }),
   ...topics.map(t => `  <url>
     <loc>${esc(t.url)}</loc>
     <lastmod>${new Date(Math.max(...t.posts.map(p => p.updated))).toISOString().slice(0, 10)}</lastmod>
@@ -620,7 +647,6 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'),
 
 // The main pages carry a pre-rendered copy too, written by a separate tool
 // because it needs Chrome. Nothing else notices when one goes stale.
-const pre = require('./prerender-pages.js');
 pre.PAGES.filter(pre.stale).forEach(f =>
   console.warn(`WARNING      ${f} changed since its crawler copy was made — run: node tools/prerender-pages.js`));
 

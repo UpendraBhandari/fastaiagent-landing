@@ -321,6 +321,13 @@ and no share card. Adding a page means writing that block by hand; copy it from
   renders each page in headless Chrome and writes the result between the
   `prerender:start` / `prerender:end` markers. The blog build prints a WARNING
   when a copy is older than its page.
+- **The sitemap dates the main pages too.** The blog build gives each one a
+  `lastmod`: the day of the file's last commit, or today when the page differs
+  from the committed one. The crawler copy is left out of that comparison, so
+  re-rendering it (which rewrites the clock in the home page's ticker) does not
+  move a date. After editing a main page run the prerender tool, then
+  `node tools/build-blog-meta.js`, and commit `sitemap.xml` with the page;
+  skipped, the date only catches up the next time a post is published.
 - **Screenshots are WebP** (`quality=86`, a fifth of the PNG size). Covers stay
   JPEG: they are the share-card image and scrapers are pickier. A `.webp` with
   the same name beside a cover is what the page itself shows (the build looks
