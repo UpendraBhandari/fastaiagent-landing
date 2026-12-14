@@ -1,12 +1,12 @@
 ---
 title: You Wouldn't Ship Code Without Tests. Why Ship an Agent Without Evals?
-seo_title: AI Agent Evals: Datasets, Scorers and a CI Gate
+seo_title: How to Evaluate AI Agents: Datasets, Scorers and CI
 date: Jun 24, 2026
 updated: Dec 11, 2026
 tag: Evaluation
 summary: Nobody ships a payment service on three manual clicks, yet that is exactly how most agents reach production. Datasets, scorers and a gate that actually blocks.
-seo_description: AI agent evals explained: datasets, scorers, grading the path as well as the answer, and a CI gate that blocks a bad change before it ships.
-keywords: AI agent evals, eval datasets, scorers, CI gate, AI agent testing
+seo_description: How to evaluate AI agents: eval datasets, scorers, grading the path as well as the answer, and a CI gate that blocks a bad change before it ships.
+keywords: how to evaluate AI agents, AI agent evaluation, AI agent evals, eval datasets, scorers, CI gate, AI agent testing
 author: Upendra Bhandari
 series: The Agent Debugging Manifesto
 part: 7

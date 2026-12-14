@@ -1,14 +1,14 @@
 ---
 title: Your Agent Needs Transactions, Not Just Tools
-seo_title: ACID Transactions for AI Agents: Durable Tool Calls
+seo_title: Durable Execution for AI Agents: ACID and Crash Recovery
 date: May 29, 2026
 updated: Dec 11, 2026
 tag: Durability
 topics: Architecture, HITL
 minutes: 7
 summary: Databases solved this 40 years ago. Every framework gives agents tools to act; none give them transactions to act safely. ACID — atomicity, consistency, isolation, durability — mapped onto action-taking agents.
-seo_description: ACID transactions for AI agents: how atomicity, consistency, isolation and durability map onto agents that take actions, and how frameworks fail each.
-keywords: AI agent transactions, durable execution, idempotent tool calls, ACID, agent reliability
+seo_description: Durable execution for AI agents: idempotent tool calls, checkpoints and crash recovery, and how each ACID property maps onto an agent that takes actions.
+keywords: durable execution for AI agents, AI agent crash recovery, AI agent transactions, idempotent tool calls, checkpointing, ACID, agent reliability
 author: Upendra Bhandari
 series: The Agent Debugging Manifesto
 part: 3

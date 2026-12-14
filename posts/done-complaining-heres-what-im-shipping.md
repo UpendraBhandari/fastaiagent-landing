@@ -1,13 +1,13 @@
 ---
 title: I'm Done Complaining. Here's What I'm Shipping
-seo_title: Introducing FastAIAgent: Open-Source AI Agent SDK
+seo_title: FastAIAgent: Open-Source Python SDK to Build AI Agents
 date: May 10, 2026
 updated: Dec 11, 2026
 tag: Announcement
 minutes: 6
 summary: Five articles on what's broken in agent infrastructure. This is the one where I stop complaining and ship: FastAIAgent, open source, Apache 2.0, runs locally.
-seo_description: Introducing FastAIAgent: an open-source, Apache 2.0 SDK for AI agents that runs locally, with prompts, evals, knowledge bases, HITL and traces.
-keywords: FastAIAgent, open-source AI agent SDK, Apache 2.0, agent evals, agent tracing
+seo_description: FastAIAgent is an open-source, Apache 2.0 Python SDK to build AI agents that run locally, with prompts, evals, knowledge bases, human-in-the-loop and traces.
+keywords: FastAIAgent, Python AI agent SDK, build AI agents in Python, open-source AI agent SDK, Apache 2.0, agent evals, agent tracing
 author: Upendra Bhandari
 cover: /posts/images/fastaiagent-launch-cover.jpg
 ---

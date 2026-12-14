@@ -1,11 +1,11 @@
 ---
 title: "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test"
-seo_title: "Deploy an AI Agent as an API: Cost Tracking and Replay"
+seo_title: "Deploy an AI Agent as an API with FastAPI, Track LLM Cost"
 date: Dec 12, 2026
 tag: Production
 topics: Architecture, Agent Replay, Evaluation, Observability
 summary: The agent from Part 3 is safe, and it is still a script in a folder. Nobody else can call it, nobody knows what a reply costs, and when a new prompt pays a refund that no customer asked for, nothing stops the same prompt from shipping again. Three steps later it is an API behind a token, every run shows its cost and has a ceiling, and the failed run has been replayed into a test that blocks the release. Then the whole series is added up.
-seo_description: Deploy an AI agent as an API in Python, track LLM cost per request, set a budget limit per run, and replay a production failure into a regression test.
+seo_description: Deploy an AI agent as an API with FastAPI in Python, track LLM cost per request, set a budget per run, and replay a production failure into a regression test.
 keywords: deploy AI agent as an API, deploy AI agent with FastAPI, serve an AI agent, AI agent REST API, deploy AI agents to production, AI agents in production, LLM cost tracking, track LLM cost per request, AI agent cost tracking, AI agent budget limit, cap AI agent spend, LLM spending limit, cost control for AI agents, agent replay, replay a production trace, turn traces into regression tests, turn a production trace into a regression test, AI agent regression tests, regression testing for AI agents, debug an AI agent in production, prompt rollback without restart, eval release gate, productionize AI agents, production-ready AI agent, FastAIAgent
 author: Upendra Bhandari
 cover: ./posts/images/fast-to-production-part-4-cover.jpg
