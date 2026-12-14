@@ -212,10 +212,10 @@ An agent is that loop. It goes round until the model answers without a tool call
 The same trace is in the local web UI, with each step's input, output, tokens and time:
 
 ```bash
-fastaiagent ui
+fastaiagent ui --no-auth
 ```
 
-The first time, it asks you to choose a username and a password for the UI. Then open `http://127.0.0.1:7842` and click the run under Traces.
+Open `http://127.0.0.1:7842` and click the run under Traces. `--no-auth` skips the login, which is fine for a tutorial on your own machine: the UI listens only on `127.0.0.1`, so nothing else on the network can reach it. Without the flag the UI is protected by a password, and the first start asks you to choose one. The [docs on local UI authentication](https://docs.fastaiagent.net/security/#local-ui-authentication) explain both modes.
 
 ![The trace of one AI agent run in the FastAIAgent local UI: a model call, the look_up_order tool call and a second model call, with tokens and cost](/posts/images/how-to-build-an-ai-agent-in-python-trace.webp#800x222 "The run from Step 2 in the local UI: one tool call between two model calls.")
 
