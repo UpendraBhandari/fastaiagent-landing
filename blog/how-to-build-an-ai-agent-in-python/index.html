@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The nav wraps to more rows on a narrow screen. These are its real heights, so the space is held before it loads; re-measure with tools/nav-heights.mjs if its links change. -->
+<style>:root{--nav-h:61px}@media (max-width:894px){:root{--nav-h:107px}}@media (max-width:580px){:root{--nav-h:147px}}@media (max-width:409px){:root{--nav-h:183px}}</style>
+<link rel="icon" href="/assets/logo-dark.svg">
+<!-- Theme before the first paint: the visitor's stored choice, else the device's light or dark setting. nav.dc.html applies the same rule. -->
+<script>(function(){var t;try{t=localStorage.getItem('fa-theme')}catch(e){}try{if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){t='dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>window.FA_POST_SLUG="how-to-build-an-ai-agent-in-python";window.FA_POST_META={"slug":"how-to-build-an-ai-agent-in-python","title":"Build Your First AI Agent in Python: Tools, Memory and an MCP Server","seo_title":"How to Build an AI Agent in Python (Step-by-Step Tutorial)","summary":"A model on its own can only talk. Ask it where an order is and it says it cannot see orders, or makes up a date. Five short steps turn it into an agent that looks up the order, tracks the package through an MCP server, remembers the conversation and shows you every step it took.","tag":"Tutorial","topics":"Architecture, Production","date":"Dec 14, 2026","minutes":10,"author":"Upendra Bhandari","cover":"/posts/images/how-to-build-an-ai-agent-in-python-cover.jpg","hero":"false"}</script>
+<title>How to Build an AI Agent in Python (Step-by-Step Tutorial)</title>
+<meta name="description" content="Build an AI agent in Python step by step: a model, tool calling, the agent loop in a trace, conversation memory and tools from an MCP server. OpenAI or Ollama.">
+<link rel="canonical" href="https://fastaiagent.net/blog/how-to-build-an-ai-agent-in-python/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build Your First AI Agent in Python: Tools, Memory and an MCP Server">
+<meta property="og:description" content="A model on its own can only talk. Ask it where an order is and it says it cannot see orders, or makes up a date. Five short steps turn it into an agent that looks up the order, tracks the package through an MCP server, remembers the conversation and shows you every step it took.">
+<meta property="og:url" content="https://fastaiagent.net/blog/how-to-build-an-ai-agent-in-python/">
+<meta property="og:image" content="https://fastaiagent.net/posts/images/how-to-build-an-ai-agent-in-python-cover.jpg">
+<meta property="og:site_name" content="FastAIAgent">
+<meta property="article:published_time" content="2026-12-14T12:00:00.000Z">
+<meta property="article:author" content="Upendra Bhandari">
+<meta property="article:tag" content="Tutorial">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build Your First AI Agent in Python: Tools, Memory and an MCP Server">
+<meta name="twitter:description" content="A model on its own can only talk. Ask it where an order is and it says it cannot see orders, or makes up a date. Five short steps turn it into an agent that looks up the order, tracks the package through an MCP server, remembers the conversation and shows you every step it took.">
+<meta name="twitter:image" content="https://fastaiagent.net/posts/images/how-to-build-an-ai-agent-in-python-cover.jpg">
+<meta property="og:image:alt" content="Build Your First AI Agent in Python: Tools, Memory and an MCP Server">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/how-to-build-an-ai-agent-in-python/#article","mainEntityOfPage":"https://fastaiagent.net/blog/how-to-build-an-ai-agent-in-python/","headline":"Build Your First AI Agent in Python: Tools, Memory and an MCP Server","description":"Build an AI agent in Python step by step: a model, tool calling, the agent loop in a trace, conversation memory and tools from an MCP server. OpenAI or Ollama.","image":["https://fastaiagent.net/posts/images/how-to-build-an-ai-agent-in-python-cover.jpg"],"datePublished":"2026-12-14T12:00:00.000Z","dateModified":"2026-12-14T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Tutorial","wordCount":2123,"keywords":"how to build an AI agent in Python, build AI agent Python, AI agent tutorial, first AI agent, AI agent from scratch, tool calling, function calling, agent loop, AI agent memory, MCP server Python, MCP client, AI agent with Ollama, local AI agent, FastAIAgent","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Build Your First AI Agent in Python: Tools, Memory and an MCP Server","item":"https://fastaiagent.net/blog/how-to-build-an-ai-agent-in-python/"}]},{"@type":"FAQPage","@id":"https://fastaiagent.net/blog/how-to-build-an-ai-agent-in-python/#faq","mainEntity":[{"@type":"Question","name":"How do you build an AI agent in Python?","acceptedAnswer":{"@type":"Answer","text":"Give a model a system prompt and one or more tools, which are Python functions it is allowed to call, and run it in a loop. With FastAIAgent that is an Agent with an LLMClient and a list of tools, and agent.run() runs the loop. Add memory for follow-up questions and look at the trace of each run to see what the agent did."}},{"@type":"Question","name":"What is the difference between an LLM and an AI agent?","acceptedAnswer":{"@type":"Answer","text":"An LLM only writes text: asked where an order is, it can only say it does not know, or make something up. An AI agent is an LLM that can act. It calls tools, reads what they return and decides what to do next, in a loop, until it can answer."}},{"@type":"Question","name":"How does tool calling work in an AI agent?","acceptedAnswer":{"@type":"Answer","text":"Each tool is described to the model by its name, what it is for and its arguments. When the model needs a tool, it replies with a tool call instead of text, the program runs the function and sends the result back, and the model continues with that result. The model never runs code itself."}},{"@type":"Question","name":"Do you need a framework to build an AI agent?","acceptedAnswer":{"@type":"Answer","text":"No. The loop can be written by hand in a few dozen lines. A library saves you writing the tool descriptions, the loop, the handling of a tool that fails, the memory and the tracing yourself, and it lets you change the model with one line."}},{"@type":"Question","name":"Can you build an AI agent with a local model?","acceptedAnswer":{"@type":"Answer","text":"Yes. With Ollama, LLMClient(provider=\"ollama\", model=\"llama3.1\") runs the same agent on your own machine with no API key. Small local models handle one tool call well, but they often stop early, or pass a wrong argument, when the answer needs several tool calls in a row."}},{"@type":"Question","name":"How do you connect an AI agent to an MCP server in Python?","acceptedAnswer":{"@type":"Answer","text":"Load the server's tools and give them to the agent like any other tools. With FastAIAgent, MCPTool.from_server() takes a server address, or a command that starts a local server, and returns one tool for each tool the server offers."}},{"@type":"Question","name":"How do you see what an AI agent did?","acceptedAnswer":{"@type":"Answer","text":"Look at the trace of the run. Every run records each model call and each tool call, in order, with its input, output, tokens and time. Replay.load(trace_id).summary() prints the steps, and fastaiagent ui shows the same trace in a local web UI."}}]}]}</script>
+<style>.js #prerender{display:none}</style>
+<script>document.documentElement.className+=' js'</script>
+<script src="/assets/vendor/react.production.min.js"></script>
+<script src="/assets/vendor/react-dom.production.min.js"></script>
+<script src="/support.js"></script>
+<script>window.FA_DEFER_PAGEVIEW=1</script>
+<script src="/analytics.js"></script>
+<script>
+// post.html?slug=x is the pre-/blog/ address. It still resolves, but it served
+// the same article at a second URL with no metadata — a duplicate for a search
+// engine to choose between. Send it to the real page. Generated pages declare
+// FA_POST_SLUG and never take this branch.
+(function(){if(window.FA_POST_SLUG)return;var s=new URLSearchParams(location.search).get('slug');
+if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
+</script>
+</head>
+<body>
+<div id="prerender">
+<article>
+<h1>Build Your First AI Agent in Python: Tools, Memory and an MCP Server</h1>
+<p>A model on its own can only talk. Ask it where an order is and it says it cannot see orders, or makes up a date. Five short steps turn it into an agent that looks up the order, tracks the package through an MCP server, remembers the conversation and shows you every step it took.</p>
+<p>Dec 14, 2026 · Upendra Bhandari · Tutorial</p>
+
+<div data-post-body>
+<p>A model on its own can only talk. Ask it where an order is and it tells you it cannot see orders, or it makes up a date. An AI agent is a model that can act: it calls your code, reads what comes back and decides what to do next. This tutorial builds one in Python in five short steps, about 70 lines in all, and every block on the page runs as written.</p>
+<h3>What we will build</h3>
+<p><strong>The example.</strong> An online shop has a support agent. Customers ask it where their order is. The shop has two orders, and the tracking of parcels lives somewhere else, in the shipping company's own service.</p>
+<ul><li>Order 1042 is a kettle. It has shipped, with tracking number NW-58213.</li><li>Order 1043 is a standing desk. It is still being packed.</li></ul>
+<p><strong>The five steps.</strong></p>
+<ol><li>The smallest agent: a model and a prompt. It cannot see the orders.</li><li>Tool calling: a Python function the agent can call to look up an order.</li><li>The agent loop: a trace of every run, so you can see each model call and each tool call.</li><li>Memory: the agent remembers the conversation, so a follow-up question works.</li><li>MCP: the agent uses a tool from an MCP server, the shipping company's tracking service, and chains two tool calls by itself.</li></ol>
+<p>Then the same agent on a free local model with Ollama, and where to go after this page.</p>
+<p><strong>What you need.</strong> Python 3.10 or newer, an OpenAI API key and about fifteen minutes. If you would rather not use a key, the section after Step 5 runs the same agent on a local model with Ollama.</p>
+<h3>Before you start</h3>
+<p>Make a folder, install the package and set your key:</p>
+<pre><code class="lang-bash">mkdir first-agent
+cd first-agent
+pip install &quot;fastaiagent[openai,mcp,ui]&quot;
+export OPENAI_API_KEY=sk-...</code></pre>
+<p>The three extras are OpenAI's client library, the official MCP library for Step 5, and the local web UI for Step 3. The agent itself needs only <code>pip install fastaiagent</code>.</p>
+<h3>Step 1: the smallest AI agent, a model and a prompt</h3>
+<p>An agent needs a name, a model and a system prompt that says what it is for. &quot;Plain text&quot; in the prompt keeps the model from formatting its replies as Markdown, which shows up as asterisks in a terminal. Save this as <code>agent.py</code>:</p>
+<pre><code class="lang-python">from fastaiagent import Agent, LLMClient
+
+agent = Agent(
+    name=&quot;support&quot;,
+    system_prompt=(
+        &quot;You are the support agent of an online shop. &quot;
+        &quot;Answer in one or two sentences of plain text.&quot;
+    ),
+    llm=LLMClient(provider=&quot;openai&quot;, model=&quot;gpt-6-luna&quot;, api=&quot;responses&quot;),
+)</code></pre>
+<p><code>LLMClient</code> is the model. <code>api=&quot;responses&quot;</code> sends the requests to OpenAI's Responses API, which this model needs once it has tools. Other providers are the same line with a different name: <code>provider=&quot;anthropic&quot;</code>, <code>provider=&quot;ollama&quot;</code> and more.</p>
+<p>Next, a way to ask the agent one question from the terminal. It prints every tool the agent called, then the reply, then the id of the run's trace. Save this as <code>ask.py</code>:</p>
+<pre><code class="lang-python">&quot;&quot;&quot;Ask the agent one question:   python ask.py &quot;Where is my order 1042?&quot; &quot;&quot;&quot;
+import sys
+
+from agent import agent
+
+result = agent.run(sys.argv[1])
+for call in result.tool_calls:
+    print(&quot;tool: &quot;, call[&quot;tool_name&quot;], call[&quot;arguments&quot;])
+print(&quot;agent:&quot;, result.output)
+print(&quot;trace:&quot;, result.trace_id)</code></pre>
+<p><strong>Run it.</strong> A real model words its answers differently each time, so yours will not match the ones on this page exactly.</p>
+<pre><code class="lang-bash">python ask.py &quot;Where is my order 1042?&quot;</code></pre>
+<pre><code class="lang-text">agent: I can help check, but I can’t access order tracking from here. Please send your tracking number or the email used for the order.
+trace: d74d69b163cb3f93c41b2c5ca08a16aa</code></pre>
+<p>The model is honest about it: it has no way to see the orders. A smaller model is not always honest. On a local Llama 3.1 the same question came back as &quot;it has been shipped out on February 10th&quot;, a date it made up. Either way the agent is no use yet. It can talk about orders, but it cannot look one up.</p>
+<h3>Step 2: tool calling, so the agent can look up an order</h3>
+<p>A tool is a Python function the agent is allowed to call. Save this as <code>shop.py</code>:</p>
+<pre><code class="lang-python">&quot;&quot;&quot;The shop's orders, and the tool the agent uses to read them.&quot;&quot;&quot;
+from fastaiagent import tool
+
+ORDERS = {
+    &quot;1042&quot;: {&quot;item&quot;: &quot;kettle&quot;, &quot;status&quot;: &quot;shipped&quot;, &quot;tracking&quot;: &quot;NW-58213&quot;},
+    &quot;1043&quot;: {&quot;item&quot;: &quot;standing desk&quot;, &quot;status&quot;: &quot;being packed&quot;, &quot;tracking&quot;: None},
+}
+
+
+@tool
+def look_up_order(order_id: str) -&gt; dict:
+    &quot;&quot;&quot;Look up an order by its four-digit number.&quot;&quot;&quot;
+    if order_id not in ORDERS:
+        raise ValueError(f&quot;There is no order {order_id}.&quot;)
+    return ORDERS[order_id]</code></pre>
+<p><strong>What <code>@tool</code> does.</strong> It turns the function into a description the model can read: the name <code>look_up_order</code>, the docstring as what the tool is for, and the type hint <code>order_id: str</code> as its one argument. This is what model providers call tool calling, or function calling. The model never runs your code. It replies with &quot;call <code>look_up_order</code> with <code>order_id</code> 1042&quot;, the SDK runs the function, and the result goes back to the model.</p>
+<p>Give the tool to the agent. Replace <code>agent.py</code> with this:</p>
+<pre><code class="lang-python">from fastaiagent import Agent, LLMClient
+
+from shop import look_up_order  # new
+
+agent = Agent(
+    name=&quot;support&quot;,
+    system_prompt=(
+        &quot;You are the support agent of an online shop. &quot;
+        &quot;Answer in one or two sentences of plain text.&quot;
+    ),
+    llm=LLMClient(provider=&quot;openai&quot;, model=&quot;gpt-6-luna&quot;, api=&quot;responses&quot;),
+    tools=[look_up_order],  # new
+)</code></pre>
+<p><strong>Run it</strong> with three orders: one that has shipped, one that has not, and one that does not exist.</p>
+<pre><code class="lang-bash">python ask.py &quot;Where is my order 1042?&quot;</code></pre>
+<pre><code class="lang-text">tool:  look_up_order {'order_id': '1042'}
+agent: Your kettle order has shipped. You can track it with tracking number NW-58213.
+trace: d7c9341b91ea499fcd24fba5058ed2db</code></pre>
+<pre><code class="lang-bash">python ask.py &quot;Where is my order 1043?&quot;</code></pre>
+<pre><code class="lang-text">tool:  look_up_order {'order_id': '1043'}
+agent: Your standing desk order is being packed and hasn’t shipped yet, so tracking isn’t available.
+trace: b7ad1b4c30fc0b8219c646de95381ea5</code></pre>
+<pre><code class="lang-bash">python ask.py &quot;Where is my order 9999?&quot;</code></pre>
+<pre><code class="lang-text">tool:  look_up_order {'order_id': '9999'}
+agent: I couldn’t find an order with number 9999. Please check the order number and try again.
+trace: 4906310d72300363ba457912350bf13f</code></pre>
+<p>Three things to notice. The answers now come from the data. The agent chose the argument itself, taking <code>'1042'</code> from the question. And order 9999 crashed nothing: the function raised <code>ValueError</code>, the error went back to the model as the tool's result, and the model told the customer.</p>
+<h3>Step 3: the agent loop, in a trace of every run</h3>
+<p>Each of those answers took more than one call to the model. Every run is traced, with nothing to switch on, and the trace id is the last line <code>ask.py</code> prints. Save this as <code>show_trace.py</code>:</p>
+<pre><code class="lang-python">&quot;&quot;&quot;Print the steps of one run:   python show_trace.py &lt;trace id&gt;&quot;&quot;&quot;
+import sys
+
+from fastaiagent.trace import Replay
+
+print(Replay.load(sys.argv[1]).summary())</code></pre>
+<p><strong>Run it</strong> with the trace id of the order 1042 run. Yours is different.</p>
+<pre><code class="lang-bash">python show_trace.py d7c9341b91ea499fcd24fba5058ed2db</code></pre>
+<pre><code class="lang-text">Trace: d7c9341b91ea499fcd24fba5058ed2db
+Name: agent.support
+Status: UNSET
+Spans: 4
+Duration: 2026-12-14T10:43:19.473624+00:00 -&gt; 2026-12-14T10:43:21.513814+00:00
+
+Steps:
+  [0] agent.support
+  [1] llm.openai.gpt-6-luna
+  [2] tool.look_up_order
+  [3] llm.openai.gpt-6-luna</code></pre>
+<p>That list of steps is the agent loop.</p>
+<ol><li>The model gets the question and the list of tools, and answers with a tool call instead of text.</li><li>The SDK runs <code>look_up_order</code> and sends the result back to the model.</li><li>The model writes the reply. It asks for no more tools, so the loop ends.</li></ol>
+<p>An agent is that loop. It goes round until the model answers without a tool call, or until a limit stops it: <code>max_iterations</code>, ten rounds by default.</p>
+<p>The same trace is in the local web UI, with each step's input, output, tokens and time:</p>
+<pre><code class="lang-bash">fastaiagent ui</code></pre>
+<p>The first time, it asks you to choose a username and a password for the UI. Then open <code>http://127.0.0.1:7842</code> and click the run under Traces.</p>
+<figure><img src="/posts/images/how-to-build-an-ai-agent-in-python-trace.webp" alt="The trace of one AI agent run in the FastAIAgent local UI: a model call, the look_up_order tool call and a second model call, with tokens and cost" width="800" height="222" loading="lazy"><figcaption>The run from Step 2 in the local UI: one tool call between two model calls.</figcaption></figure>
+<h3>Step 4: memory, so the agent remembers the conversation</h3>
+<p>A real customer asks a follow-up question. Save this as <code>chat.py</code>, a chat in the terminal:</p>
+<pre><code class="lang-python">&quot;&quot;&quot;Chat with the agent in the terminal. An empty line ends the chat.&quot;&quot;&quot;
+from agent import agent
+
+while True:
+    question = input(&quot;you:   &quot;)
+    if not question:
+        break
+    print(&quot;agent:&quot;, agent.run(question).output)</code></pre>
+<p><strong>Run it</strong> and ask two things:</p>
+<pre><code class="lang-bash">python chat.py</code></pre>
+<pre><code class="lang-text">you:   Where is my order 1042?
+agent: Your kettle has shipped. You can track it with tracking number NW-58213.
+you:   What is in it?
+agent: What are you referring to? Please share the product name or a link, and I can tell you what’s in it.
+you:</code></pre>
+<p>The agent does not know what &quot;it&quot; is. Each <code>agent.run()</code> starts from nothing, so the model never saw the first question.</p>
+<p><strong>The change.</strong> Memory is one line. Replace <code>agent.py</code> with this:</p>
+<pre><code class="lang-python">from fastaiagent import Agent, LLMClient, Memory  # changed
+
+from shop import look_up_order
+
+agent = Agent(
+    name=&quot;support&quot;,
+    system_prompt=(
+        &quot;You are the support agent of an online shop. &quot;
+        &quot;Answer in one or two sentences of plain text.&quot;
+    ),
+    llm=LLMClient(provider=&quot;openai&quot;, model=&quot;gpt-6-luna&quot;, api=&quot;responses&quot;),
+    tools=[look_up_order],
+    memory=Memory(),  # new
+)</code></pre>
+<p><code>Memory()</code> keeps the recent messages of the conversation, twenty by default, and sends them along with each new question.</p>
+<p><strong>Run it again</strong>, with the same two questions:</p>
+<pre><code class="lang-bash">python chat.py</code></pre>
+<pre><code class="lang-text">you:   Where is my order 1042?
+agent: Your kettle order has shipped. You can track it with tracking number NW-58213.
+you:   What is in it?
+agent: It contains a kettle.
+you:</code></pre>
+<p>This is one conversation for one user. An agent that serves many customers gives each of them their own with <code>Memory(user_id=...)</code>, which <a href="/blog/fast-to-production-part-2-productionize-ai-agent/">Fast to Production, Part 2</a> sets up, along with <a href="/blog/give-your-agent-memory/">what memory remembers and where each fact came from</a>.</p>
+<h3>Step 5: tools from an MCP server</h3>
+<p>The shop does not own the tracking of parcels. The shipping company does, and it offers that as an MCP server. MCP, the Model Context Protocol, is the standard way to offer tools to any agent, whatever it is built with. Here is a small one, standing in for the shipping company's. Save this as <code>shipping_server.py</code>:</p>
+<pre><code class="lang-python">&quot;&quot;&quot;An MCP server: the shipping company's tracking service.&quot;&quot;&quot;
+from mcp.server.fastmcp import FastMCP
+
+server = FastMCP(&quot;shipping&quot;, log_level=&quot;WARNING&quot;)
+
+PACKAGES = {&quot;NW-58213&quot;: &quot;Out for delivery, expected today before 6 pm.&quot;}
+
+
+@server.tool()
+def track_package(tracking_number: str) -&gt; str:
+    &quot;&quot;&quot;Track a package by its tracking number.&quot;&quot;&quot;
+    return PACKAGES.get(tracking_number, f&quot;No package {tracking_number}.&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    server.run()</code></pre>
+<p>It is built with FastMCP, which is part of the official MCP library that came with the <code>[mcp]</code> install. <code>log_level=&quot;WARNING&quot;</code> keeps it from printing a line on every request.</p>
+<p>Now the agent starts that server and uses its tools. Replace <code>agent.py</code> with this:</p>
+<pre><code class="lang-python">import sys  # new
+
+from fastaiagent import Agent, LLMClient, MCPTool, Memory  # changed
+
+from shop import look_up_order
+
+shipping = MCPTool.from_server(command=[sys.executable, &quot;shipping_server.py&quot;])  # new
+
+agent = Agent(
+    name=&quot;support&quot;,
+    system_prompt=(
+        &quot;You are the support agent of an online shop. &quot;
+        &quot;Answer in one or two sentences of plain text.&quot;
+    ),
+    llm=LLMClient(provider=&quot;openai&quot;, model=&quot;gpt-6-luna&quot;, api=&quot;responses&quot;),
+    tools=[look_up_order, *shipping],  # changed
+    memory=Memory(),
+)</code></pre>
+<p><code>MCPTool.from_server()</code> starts the server as a separate process, asks it which tools it has, and returns them as ordinary tools. <code>sys.executable</code> starts it with the same Python you are running. A server that runs somewhere else is the same call with its address: <code>MCPTool.from_server(&quot;https://example.com/mcp&quot;)</code>.</p>
+<p><strong>Run it.</strong></p>
+<pre><code class="lang-bash">python ask.py &quot;Where is my order 1042?&quot;</code></pre>
+<pre><code class="lang-text">tool:  look_up_order {'order_id': '1042'}
+tool:  track_package {'tracking_number': 'NW-58213'}
+agent: Order 1042 is out for delivery and is expected to arrive today before 6 pm.
+trace: 83c35146ed97b5fa44362a315dd4769b</code></pre>
+<p>Two tool calls, from two places. Nothing in the prompt says to track a parcel. The model read the order, saw a tracking number, found a tool that takes one, and called it with the number from the first result. That is the loop from Step 3 going round twice. In the UI the run has nine spans:</p>
+<figure><img src="/posts/images/how-to-build-an-ai-agent-in-python-trace-mcp.webp" alt="An AI agent run with two tool calls in the FastAIAgent local UI: memory read, model call, look_up_order, model call, track_package from the MCP server, model call, memory writes" width="800" height="314" loading="lazy"><figcaption>The run from Step 5: the loop goes round twice, once for each tool.</figcaption></figure>
+<p>The memory is read before the first model call and written after the last. The whole run took 596 tokens and cost $0.00009, which the UI adds up for every run.</p>
+<h3>Run the AI agent on a local model with Ollama</h3>
+<p>No API key and no cost per question. Install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>, then pull a model that supports tools:</p>
+<pre><code class="lang-bash">ollama pull llama3.1</code></pre>
+<p>In <code>agent.py</code>, change one line:</p>
+<pre><code class="lang-python">    llm=LLMClient(provider=&quot;ollama&quot;, model=&quot;llama3.1&quot;),</code></pre>
+<p>Everything else stays as it is.</p>
+<p>One honest note about small models. I asked Llama 3.1, the 8-billion-parameter model, about order 1042 ten times. It looked up the order every time, and went on to track the parcel once, passing the wrong argument to <code>track_package</code>. A small local model is fine for one tool call. A chain of tool calls needs a stronger model, and the trace from Step 3 shows you which of the two you got.</p>
+<h3>What you built</h3>
+<ul><li><code>shop.py</code> (15 lines): the orders and one tool.</li><li><code>shipping_server.py</code> (16 lines): an MCP server with a second tool.</li><li><code>agent.py</code> (18 lines): a model, a prompt, two tools from two places and memory.</li><li><code>ask.py</code>, <code>chat.py</code> and <code>show_trace.py</code>: three small ways to use it.</li></ul>
+<p>That is an AI agent: a model in a loop, with tools it can call, a memory of the conversation and a trace of everything it did.</p>
+<h3>Where to go next</h3>
+<p>This agent works on a good day. On a bad one it will refund an order it should not, hand out a customer's email address, or call a failing tool until it runs out of time. That is the gap between a first agent and one in production.</p>
+<ul><li><a href="/blog/fast-to-production-part-1-production-ready-ai-agent/">Fast to Production, Part 1</a> lists what a production-ready AI agent has to answer yes to, and <a href="/blog/fast-to-production-part-2-productionize-ai-agent/">Part 2</a> takes an agent like this one there: guardrails, run limits, document search and memory per customer.</li><li><a href="/blog/ai-evals-tutorial-part-1-first-eval/">AI Evals Tutorial, Part 1</a> tests an agent with a dataset and scorers, so you know when a change makes it worse.</li><li>The reference for everything on this page is in the <a href="https://docs.fastaiagent.net/" target="_blank" rel="noopener">docs</a>, starting with <a href="https://docs.fastaiagent.net/agents/tools/" target="_blank" rel="noopener">tools</a> and <a href="https://docs.fastaiagent.net/tools/mcp-tools/" target="_blank" rel="noopener">MCP tools</a>.</li></ul>
+<h3>Questions and answers</h3>
+<h4>How do you build an AI agent in Python?</h4>
+<p>Give a model a system prompt and one or more tools, which are Python functions it is allowed to call, and run it in a loop. With FastAIAgent that is an <code>Agent</code> with an <code>LLMClient</code> and a list of tools, and <code>agent.run()</code> runs the loop. Add memory for follow-up questions and look at the trace of each run to see what the agent did.</p>
+<h4>What is the difference between an LLM and an AI agent?</h4>
+<p>An LLM only writes text: asked where an order is, it can only say it does not know, or make something up. An AI agent is an LLM that can act. It calls tools, reads what they return and decides what to do next, in a loop, until it can answer.</p>
+<h4>How does tool calling work in an AI agent?</h4>
+<p>Each tool is described to the model by its name, what it is for and its arguments. When the model needs a tool, it replies with a tool call instead of text, the program runs the function and sends the result back, and the model continues with that result. The model never runs code itself.</p>
+<h4>Do you need a framework to build an AI agent?</h4>
+<p>No. The loop can be written by hand in a few dozen lines. A library saves you writing the tool descriptions, the loop, the handling of a tool that fails, the memory and the tracing yourself, and it lets you change the model with one line.</p>
+<h4>Can you build an AI agent with a local model?</h4>
+<p>Yes. With Ollama, <code>LLMClient(provider=&quot;ollama&quot;, model=&quot;llama3.1&quot;)</code> runs the same agent on your own machine with no API key. Small local models handle one tool call well, but they often stop early, or pass a wrong argument, when the answer needs several tool calls in a row.</p>
+<h4>How do you connect an AI agent to an MCP server in Python?</h4>
+<p>Load the server's tools and give them to the agent like any other tools. With FastAIAgent, <code>MCPTool.from_server()</code> takes a server address, or a command that starts a local server, and returns one tool for each tool the server offers.</p>
+<h4>How do you see what an AI agent did?</h4>
+<p>Look at the trace of the run. Every run records each model call and each tool call, in order, with its input, output, tokens and time. <code>Replay.load(trace_id).summary()</code> prints the steps, and <code>fastaiagent ui</code> shows the same trace in a local web UI.</p>
+<hr>
+<p>FastAIAgent is an open-source agent harness with <a href="/blog/topic/agent-replay/">Agent Replay</a>, crash-proof durability, and a local-first UI. pip install fastaiagent → <a href="https://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">github.com/fastaifoundry/fastaiagent-sdk</a></p>
+</div>
+</article>
+<nav>
+<h2>Keep reading</h2>
+<ul>
+<li><a href="/blog/fast-to-production-part-2-productionize-ai-agent/">Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps</a></li>
+<li><a href="/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/">Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test</a></li>
+<li><a href="/blog/where-should-ai-actually-be/">Where Should AI Actually Be in the System?</a></li>
+</ul>
+<p>More on <a href="/blog/topic/agent-architecture/">AI agent architecture</a> · More on <a href="/blog/topic/ai-agents-in-production/">AI agents in production</a> · <a href="/blog.html">All posts</a></p>
+</nav>
+</div>
+<x-dc>
+<helmet>
+  
+  <link rel="alternate" type="application/rss+xml" title="FastAIAgent Blog" href="/feed.xml">
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/markdown.js"></script>
+  <script src="/posts/series.js"></script>
+  <style>
+    .post-body{font-size:17px;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word}
+    .post-body>*+*{margin-top:22px}
+    .post-body h2,.post-body h3,.post-body h4{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin-top:40px}
+    .post-body h2{font-size:28px}.post-body h3{font-size:22px}.post-body h4{font-size:18px}
+    .post-body p{margin-bottom:0}
+    .post-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .post-body strong{color:var(--ink);font-weight:600}
+    .post-body code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+    .post-body pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.65;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:auto;color:var(--ink)}
+    .post-body pre code{background:none;border:0;padding:0;font-size:inherit}
+    .post-body blockquote{margin:0;padding:6px 0 6px 24px;border-left:2px solid var(--accent);font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+    .post-body ul,.post-body ol{padding-left:24px;display:flex;flex-direction:column;gap:8px}
+    .post-body figure{margin:0}.post-body>*+figure{margin-top:26px}
+    .post-body img,.post-body video{display:block;max-width:100%;height:auto;margin-inline:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2)}
+    .post-body figcaption{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--ink-3);text-align:center}
+    .post-body hr{border:0;border-top:1px solid var(--line)}
+  </style>
+</helmet>
+<dc-import name="nav" active="blog" hint-size="100%,var(--nav-h)"></dc-import>
+
+<article data-screen-label="Post" style="min-height:100vh;padding:clamp(48px,7vw,90px) clamp(20px,4vw,56px) clamp(64px,9vw,110px)">
+  <div style="max-width:760px;margin:0 auto;animation:rise .7s ease both">
+    <a href="/blog.html" style="font-family:var(--mono);font-size:12px;color:var(--ink-3)">← All posts</a>
+    <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
+    </sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance"><sc-if value="{{ hasLead }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-bottom:12px;font-size:clamp(17px,2vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--ink-3)">{{ titleLead }}</span></sc-if>{{ titleMain }}</h1>
+    <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
+    <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
+    <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}">{{ hero }}</sc-if>
+    <div class="post-body" style="margin-top:36px">{{ body }}</div>
+    <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p style="margin-top:36px;color:var(--warn);font-family:var(--mono);font-size:13px">{{ error }}</p></sc-if>
+    <sc-if value="{{ seriesNav }}" hint-placeholder-val="{{ false }}">
+      <nav style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+        <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ prevHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">← Part {{ prevPart }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ prevTitle }}</span></a>
+        </sc-if>
+        <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ nextHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink);text-align:right" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Part {{ nextPart }} →</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ nextTitle }}</span></a>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Keep reading" style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+        <h2 style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasTopics }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--ink-3)">More on
+            <sc-for list="{{ topics }}" as="t" hint-placeholder-count="2">
+              <a href="{{ t.href }}" style="padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)" style-hover="border-color:var(--accent);color:var(--accent)">{{ t.name }}</a>
+            </sc-for>
+          </div>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+      <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
+      <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
+    </div>
+    </sc-if>
+  </div>
+</article>
+
+<dc-import name="footer" hint-size="100%,320px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  // A generated page carries its own title, summary, date and cover in
+  // FA_POST_META, so the header is drawn on the first render. The article text
+  // follows when its markdown arrives.
+  state = { meta: window.FA_POST_META || { title: '', summary: '', tag: '', date: '', minutes: '', author: 'FastAIFoundry team' }, html: '', error: '' };
+  async componentDidMount() {
+    // Generated per-post pages at /blog/<slug>/ declare FA_POST_SLUG; the
+    // legacy ?slug= form still works for links already shared.
+    const slug = window.FA_POST_SLUG || new URLSearchParams(location.search).get('slug') || (window.FA_POST_SLUGS || [])[0];
+    if (!slug) { this.setState({ error: 'No post selected.' }); return; }
+    try {
+      const { meta, html } = await window.FA_MD.load(slug);
+      meta.author = meta.author || 'FastAIFoundry team';
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
+      this.setState({ meta: { ...this.state.meta, ...meta }, html });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
+    } catch (e) {
+      // A generated page already holds the article, written in by the build
+      // for crawlers. If the markdown cannot be fetched, show that copy.
+      const pre = window.FA_POST_META && document.querySelector('#prerender [data-post-body]');
+      if (pre) this.setState({ html: pre.innerHTML });
+      else this.setState({ error: e.message, meta: { ...this.state.meta, title: 'Post not found' } });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug });
+    }
+  }
+  renderVals() {
+    const body = React.createElement('div', { dangerouslySetInnerHTML: { __html: this.state.html } });
+    const meta = this.state.meta;
+    const href = s => '/blog/' + s + '/';
+    // What sits below the article waits for the article, so it is never drawn
+    // straight under the header and then pushed down.
+    const ready = !!this.state.html || !!this.state.error;
+    // The hero is built here, not written in the template as an image with a
+    // placeholder for its address: the browser reads the template as plain
+    // HTML before the page mounts and would request the placeholder itself.
+    // It is the .webp the build found beside the cover, with its pixel size so
+    // the space is held.
+    const hero = React.createElement('img', { src: meta.heroSrc || meta.cover || '', alt: '',
+      width: meta.heroW || undefined, height: meta.heroH || undefined,
+      style: { display: 'block', width: '100%', height: 'auto', borderRadius: 14, border: '1px solid var(--line)', marginTop: 32 } });
+    // "AI Evals Tutorial, Part 1: Write Your First Eval" is one headline for search
+    // and share cards, but set at display size it wraps between "Part" and "1:".
+    // Show the "<series>, Part N" lead as a small line inside the same <h1>.
+    const lead = /^(.+,\s+Part\s+\d+):\s+(.+)$/.exec(meta.title || '');
+    const list = (meta.series && (window.FA_SERIES || {})[meta.series]) || [];
+    const i = list.findIndex(p => p.slug === meta.slug);
+    const prev = i > 0 ? list[i - 1] : null;
+    const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+    const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
+    // Every topic page this post sits on: its tag, plus any listed in `topics:`.
+    const T = window.FA_TOPICS || {};
+    const topics = [meta.tag, ...(meta.topics || '').split(',')].map(x => (x || '').trim())
+      .filter((x, i, a) => x && T[x] && a.indexOf(x) === i)
+      .map(x => ({ name: T[x].name, href: '/blog/topic/' + T[x].slug + '/' }));
+    return {
+      meta, body, hero, ready, error: this.state.error, related,
+      hasLead: !!lead, titleLead: lead ? lead[1] : '', titleMain: lead ? lead[2] : meta.title, hasRelated: ready && related.length > 0,
+      topics, hasTopics: topics.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
+      hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
+      inSeries: i >= 0, seriesNav: ready && i >= 0, isVideo: meta.kind === 'video',
+      seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,
+      seriesFirstHref: list.length ? href(list[0].slug) : '',
+      hasPrev: !!prev, prevHref: prev ? href(prev.slug) : '', prevPart: prev ? prev.part : '', prevTitle: prev ? prev.title : '',
+      hasNext: !!next, nextHref: next ? href(next.slug) : '', nextPart: next ? next.part : '', nextTitle: next ? next.title : '',
+    };
+  }
+}
+</script>
+</body>
+</html>

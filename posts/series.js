@@ -136,6 +136,23 @@ window.FA_SERIES = {
   ]
 };
 window.FA_RELATED = {
+  "how-to-build-an-ai-agent-in-python": [
+    {
+      "slug": "fast-to-production-part-2-productionize-ai-agent",
+      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
+      "tag": "Production"
+    },
+    {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
+    },
+    {
+      "slug": "where-should-ai-actually-be",
+      "title": "Where Should AI Actually Be in the System?",
+      "tag": "Architecture"
+    }
+  ],
   "fast-to-production-part-4-deploy-ai-agent-api-cost-replay": [
     {
       "slug": "fast-to-production-part-2-productionize-ai-agent",
@@ -177,14 +194,14 @@ window.FA_RELATED = {
       "tag": "Production"
     },
     {
+      "slug": "how-to-build-an-ai-agent-in-python",
+      "title": "Build Your First AI Agent in Python: Tools, Memory and an MCP Server",
+      "tag": "Tutorial"
+    },
+    {
       "slug": "agent-framework-is-not-a-harness",
       "title": "An Agent Framework Is Not an Agent Harness",
       "tag": "Harness"
-    },
-    {
-      "slug": "agent-was-right-data-was-wrong",
-      "title": "The Agent Was Right. The Data Was Wrong.",
-      "tag": "Knowledge Base"
     }
   ],
   "fast-to-production-part-1-production-ready-ai-agent": [
@@ -199,9 +216,9 @@ window.FA_RELATED = {
       "tag": "Harness"
     },
     {
-      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
-      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
-      "tag": "Production"
+      "slug": "how-to-build-an-ai-agent-in-python",
+      "title": "Build Your First AI Agent in Python: Tools, Memory and an MCP Server",
+      "tag": "Tutorial"
     }
   ],
   "ai-evals-tutorial-part-4-evals-in-ci": [
@@ -563,6 +580,11 @@ window.FA_RELATED = {
   ],
   "where-should-ai-actually-be": [
     {
+      "slug": "how-to-build-an-ai-agent-in-python",
+      "title": "Build Your First AI Agent in Python: Tools, Memory and an MCP Server",
+      "tag": "Tutorial"
+    },
+    {
       "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
       "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
       "tag": "Production"
@@ -570,16 +592,16 @@ window.FA_RELATED = {
     {
       "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
       "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
-      "tag": "Production"
-    },
-    {
-      "slug": "fast-to-production-part-2-productionize-ai-agent",
-      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
       "tag": "Production"
     }
   ],
   "five-people-evaluating-your-agent-platform": [
     {
+      "slug": "how-to-build-an-ai-agent-in-python",
+      "title": "Build Your First AI Agent in Python: Tools, Memory and an MCP Server",
+      "tag": "Tutorial"
+    },
+    {
       "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
       "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
       "tag": "Production"
@@ -587,11 +609,6 @@ window.FA_RELATED = {
     {
       "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
       "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
-      "tag": "Production"
-    },
-    {
-      "slug": "fast-to-production-part-2-productionize-ai-agent",
-      "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
       "tag": "Production"
     }
   ],
@@ -624,9 +641,9 @@ window.FA_RELATED = {
       "tag": "Production"
     },
     {
-      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
-      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
-      "tag": "Production"
+      "slug": "how-to-build-an-ai-agent-in-python",
+      "title": "Build Your First AI Agent in Python: Tools, Memory and an MCP Server",
+      "tag": "Tutorial"
     }
   ],
   "strong-model-reads-balance-sheet-wrong": [
@@ -648,6 +665,11 @@ window.FA_RELATED = {
   ],
   "give-your-agent-memory": [
     {
+      "slug": "how-to-build-an-ai-agent-in-python",
+      "title": "Build Your First AI Agent in Python: Tools, Memory and an MCP Server",
+      "tag": "Tutorial"
+    },
+    {
       "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
       "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
       "tag": "Production"
@@ -655,11 +677,6 @@ window.FA_RELATED = {
     {
       "slug": "fast-to-production-part-2-productionize-ai-agent",
       "title": "Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps",
-      "tag": "Production"
-    },
-    {
-      "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
-      "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
       "tag": "Production"
     }
   ],
@@ -733,6 +750,11 @@ window.FA_RELATED = {
   ],
   "your-agent-needs-transactions": [
     {
+      "slug": "how-to-build-an-ai-agent-in-python",
+      "title": "Build Your First AI Agent in Python: Tools, Memory and an MCP Server",
+      "tag": "Tutorial"
+    },
+    {
       "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
       "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
       "tag": "Production"
@@ -741,11 +763,6 @@ window.FA_RELATED = {
       "slug": "fast-to-production-part-1-production-ready-ai-agent",
       "title": "Fast to Production, Part 1: What Makes an AI Agent Production-Ready?",
       "tag": "Production"
-    },
-    {
-      "slug": "agent-framework-is-not-a-harness",
-      "title": "An Agent Framework Is Not an Agent Harness",
-      "tag": "Harness"
     }
   ],
   "prompt-changed-agent-broke-nobody-noticed": [
@@ -844,7 +861,7 @@ window.FA_TOPICS = {
   "Architecture": {
     "slug": "agent-architecture",
     "name": "AI agent architecture",
-    "count": 9
+    "count": 10
   },
   "Online Evaluation": {
     "slug": "online-evaluation",
@@ -854,6 +871,6 @@ window.FA_TOPICS = {
   "Production": {
     "slug": "ai-agents-in-production",
     "name": "AI agents in production",
-    "count": 5
+    "count": 6
   }
 };

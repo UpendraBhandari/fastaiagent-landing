@@ -6,7 +6,16 @@
     <description>Notes from the harness: replay, guardrails, evaluation, and what it takes to operate agents in production.</description>
     <language>en</language>
     <atom:link href="https://fastaiagent.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Build Your First AI Agent in Python: Tools, Memory and an MCP Server</title>
+      <link>https://fastaiagent.net/blog/how-to-build-an-ai-agent-in-python/</link>
+      <guid isPermaLink="true">https://fastaiagent.net/blog/how-to-build-an-ai-agent-in-python/</guid>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <description>A model on its own can only talk. Ask it where an order is and it says it cannot see orders, or makes up a date. Five short steps turn it into an agent that looks up the order, tracks the package through an MCP server, remembers the conversation and shows you every step it took.</description>
+      <category>Tutorial</category>
+      <dc:creator>Upendra Bhandari</dc:creator>
+    </item>
     <item>
       <title>Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test</title>
       <link>https://fastaiagent.net/blog/fast-to-production-part-4-deploy-ai-agent-api-cost-replay/</link>
