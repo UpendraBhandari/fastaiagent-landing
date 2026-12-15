@@ -22,7 +22,7 @@ FastAIAgent works the other way round. ==We bring an open framework, for code an
 
 ## An open-source AI agent framework that runs without us
 
-The framework is the [FastAIAgent SDK](https://github.com/fastaifoundry/fastaiagent-sdk): open source under Apache-2.0, one `pip install` to [build your first agent](/blog/how-to-build-an-ai-agent-in-python/). It needs no plane and no account. Traces, eval runs and guardrail events sit in one SQLite file beside your code, with a local UI on top. Nothing phones home.
+The framework is the [FastAIAgent SDK](https://github.com/fastaifoundry/fastaiagent-sdk): open source under Apache-2.0, one `pip install` to [build your first agent](/blog/how-to-build-an-ai-agent-in-python/). It needs no plane and no account. Traces, evals and guardrail events stay in one local SQLite file, with a UI on top.
 
 The runtime is yours. The SDK is a library, so an agent run is a function call inside your own service or container, on the model provider you choose, with your keys.
 
@@ -32,9 +32,9 @@ So is the harness: the tracing, evals and governance around the agent. Traces ar
 
 ## A low-code AI agent builder that hands you the code
 
-Agent Studio is the low-code builder in FastAIAgent Enterprise. Describe the agent, and Studio plans it, builds it and lets you try it in a sealed sandbox with your own sample data.
+Agent Studio is the low-code builder in FastAIAgent Enterprise. Describe the agent, and Studio plans it, builds it and lets you try it in a sealed sandbox with your sample data.
 
-Then it hands you a Python project: the agent, its tools, the eval cases, a test and a README. It is ordinary code on the same SDK, and it runs without us.
+Then it hands you a Python project: the agent, its tools, the eval cases, a test and a README. It is ordinary code on the same SDK, and runs without us.
 
 ![Agent Studio, the low-code AI agent builder in FastAIAgent Enterprise: seven build steps from Describe to Graduate beside the generated agent.py, whose header reads This code is yours, Apache-2.0 SDK, edit freely](/posts/images/agent-studio-low-code-builder-python-code.webp#760x344 "Seven steps on the left, plain Python on the right.")
 
@@ -46,13 +46,15 @@ There is no canvas to stay inside. Your developers carry on in the files Studio 
 
 ## An AI agent control plane with no runtime
 
-The runtime is the stickiest thing a platform can own. ==Whoever runs your agents holds your uptime, your model keys and your data path.==
+The runtime is the stickiest thing a platform can own. Whoever runs your agents holds your uptime, your model keys and your data path.
 
-We could have owned it. We left it with you. Your agents run in your own environment, and the plane keeps what they send it: the record, the policy and the evidence.
+Moving it onto your servers does not always help. Sometimes the vendor's engine arrives as a Docker image, and your agents still cannot run without the vendor's control plane. ==On-premises is not the same as independent.==
+
+We could have owned it. We left it with you. Your agents run in your own environment, with or without our plane.
 
 ![A control plane with no runtime: AI agents run in your environment with your code, tools and model keys, FastAIAgent Enterprise keeps the record, policy and evidence, and no agent runs on the plane](/posts/images/ai-agent-control-plane-no-runtime.webp#800x450 "No agent runs on the plane.")
 
-The plane is open at its edges too. [Each of these](/enterprise.html#no-lock-in) can be checked in a trial:
+The plane is open at its edges too, [each one checkable in a trial](/enterprise.html#no-lock-in):
 
 - LangChain, LangGraph, CrewAI or LlamaIndex agents [connect over OpenTelemetry](/blog/frameworks-on-the-plane/), without a rewrite.
 - Traces are portable: they can be forwarded to any OpenTelemetry backend.
@@ -71,7 +73,7 @@ Ask any vendor, us included: if we stopped paying tomorrow, what would still be 
 
 ### How do you avoid vendor lock-in with AI agents?
 
-Keep four things in your own hands: the agent as code in your repository, the runtime on your infrastructure, the traces in an open format such as OpenTelemetry, and the configuration in your git.
+Keep four things in your own hands: the agent as code in your repository, the runtime on your infrastructure, the traces in an open format such as OpenTelemetry, and the configuration in your git. Then check the agents still run with the vendor's plane switched off.
 
 ### Can a low-code AI agent builder avoid lock-in?
 
