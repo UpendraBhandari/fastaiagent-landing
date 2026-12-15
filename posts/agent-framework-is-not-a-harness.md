@@ -230,6 +230,8 @@ A tool that only watches an agent cannot rewind a failed run, resume it after a 
 
 Specialist tools go deeper in their own layer, so if depth in one layer is all you need, buy the specialist. An integrated harness also has to be adopted. Tracing and eval work over agents built elsewhere, but replay and durability need the harness's own primitives, which is a real migration for a mature codebase.
 
+Adopting a harness should not mean handing over the agent. What to keep in your own hands is in [how to avoid AI agent vendor lock-in](/blog/ai-agent-vendor-lock-in/).
+
 ---
 
 FastAIAgent is an open-source agent harness with [Agent Replay](https://docs.fastaiagent.net/replay/), crash-proof durability, and a local-first UI. pip install fastaiagent → [github.com/fastaifoundry/fastaiagent-sdk](http://github.com/fastaifoundry/fastaiagent-sdk)

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The nav wraps to more rows on a narrow screen. These are its real heights, so the space is held before it loads; re-measure with tools/nav-heights.mjs if its links change. -->
+<style>:root{--nav-h:61px}@media (max-width:894px){:root{--nav-h:107px}}@media (max-width:580px){:root{--nav-h:147px}}@media (max-width:409px){:root{--nav-h:183px}}</style>
+<link rel="icon" href="/assets/logo-dark.svg">
+<!-- Theme before the first paint: the visitor's stored choice, else the device's light or dark setting. nav.dc.html applies the same rule. -->
+<script>(function(){var t;try{t=localStorage.getItem('fa-theme')}catch(e){}try{if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){t='dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>window.FA_POST_SLUG="ai-agent-vendor-lock-in";window.FA_POST_META={"slug":"ai-agent-vendor-lock-in","title":"Your agents should outlive your vendor. Including us.","seo_title":"How to Avoid AI Agent Vendor Lock-In","summary":"Many vendors say they are open by design. Truly open is something you can check, in who holds the agent, the runtime, the traces and the configuration. We bring an open framework. You bring the runtime, and any harness you want around it.","tag":"Architecture","date":"Dec 16, 2026","minutes":"4","author":"Upendra Bhandari","cover":"/posts/images/ai-agent-vendor-lock-in-cover.jpg","hero":"false"}</script>
+<title>How to Avoid AI Agent Vendor Lock-In — FastAIAgent</title>
+<meta name="description" content="Avoid AI agent vendor lock-in by keeping four things: the agent, the runtime, the traces and the configuration. An open-source framework leaves them with you.">
+<link rel="canonical" href="https://fastaiagent.net/blog/ai-agent-vendor-lock-in/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Your agents should outlive your vendor. Including us.">
+<meta property="og:description" content="Many vendors say they are open by design. Truly open is something you can check, in who holds the agent, the runtime, the traces and the configuration. We bring an open framework. You bring the runtime, and any harness you want around it.">
+<meta property="og:url" content="https://fastaiagent.net/blog/ai-agent-vendor-lock-in/">
+<meta property="og:image" content="https://fastaiagent.net/posts/images/ai-agent-vendor-lock-in-cover.jpg">
+<meta property="og:site_name" content="FastAIAgent">
+<meta property="article:published_time" content="2026-12-16T12:00:00.000Z">
+<meta property="article:author" content="Upendra Bhandari">
+<meta property="article:tag" content="Architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your agents should outlive your vendor. Including us.">
+<meta name="twitter:description" content="Many vendors say they are open by design. Truly open is something you can check, in who holds the agent, the runtime, the traces and the configuration. We bring an open framework. You bring the runtime, and any harness you want around it.">
+<meta name="twitter:image" content="https://fastaiagent.net/posts/images/ai-agent-vendor-lock-in-cover.jpg">
+<meta property="og:image:alt" content="Your agents should outlive your vendor. Including us.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/ai-agent-vendor-lock-in/#article","mainEntityOfPage":"https://fastaiagent.net/blog/ai-agent-vendor-lock-in/","headline":"Your agents should outlive your vendor. Including us.","description":"Avoid AI agent vendor lock-in by keeping four things: the agent, the runtime, the traces and the configuration. An open-source framework leaves them with you.","image":["https://fastaiagent.net/posts/images/ai-agent-vendor-lock-in-cover.jpg"],"datePublished":"2026-12-16T12:00:00.000Z","dateModified":"2026-12-16T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Architecture","wordCount":891,"keywords":"AI agent vendor lock-in, avoid vendor lock-in, portable AI agents, truly open AI agent platform, open source AI agent framework, open source AI agent SDK, low-code AI agent builder, AI agent control plane, self-hosted AI agent platform, Agent Studio","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"Your agents should outlive your vendor. Including us.","item":"https://fastaiagent.net/blog/ai-agent-vendor-lock-in/"}]},{"@type":"FAQPage","@id":"https://fastaiagent.net/blog/ai-agent-vendor-lock-in/#faq","mainEntity":[{"@type":"Question","name":"How do you avoid vendor lock-in with AI agents?","acceptedAnswer":{"@type":"Answer","text":"Keep four things in your own hands: the agent as code in your repository, the runtime on your infrastructure, the traces in an open format such as OpenTelemetry, and the configuration in your git."}},{"@type":"Question","name":"Can a low-code AI agent builder avoid lock-in?","acceptedAnswer":{"@type":"Answer","text":"Yes, when it produces ordinary code. Agent Studio exports a Python project on the open-source FastAIAgent SDK that runs without the platform."}},{"@type":"Question","name":"Is FastAIAgent open source?","acceptedAnswer":{"@type":"Answer","text":"The SDK is, under Apache-2.0. It runs on your own runtime with no plane and no account. The Enterprise control plane is proprietary, optional and can be self-hosted."}}]}]}</script>
+<style>.js #prerender{display:none}</style>
+<script>document.documentElement.className+=' js'</script>
+<script src="/assets/vendor/react.production.min.js"></script>
+<script src="/assets/vendor/react-dom.production.min.js"></script>
+<script src="/support.js"></script>
+<script>window.FA_DEFER_PAGEVIEW=1</script>
+<script src="/analytics.js"></script>
+<script>
+// post.html?slug=x is the pre-/blog/ address. It still resolves, but it served
+// the same article at a second URL with no metadata — a duplicate for a search
+// engine to choose between. Send it to the real page. Generated pages declare
+// FA_POST_SLUG and never take this branch.
+(function(){if(window.FA_POST_SLUG)return;var s=new URLSearchParams(location.search).get('slug');
+if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
+</script>
+</head>
+<body>
+<div id="prerender">
+<article>
+<h1>Your agents should outlive your vendor. Including us.</h1>
+<p>Many vendors say they are open by design. Truly open is something you can check, in who holds the agent, the runtime, the traces and the configuration. We bring an open framework. You bring the runtime, and any harness you want around it.</p>
+<p>Dec 16, 2026 · Upendra Bhandari · <a href="/blog/topic/agent-architecture/">Architecture</a></p>
+
+<div data-post-body>
+<p>Vendor lock-in on an AI agent platform is rarely a clause in the contract. It comes from who holds four things: the agent you built, the runtime it runs on, the traces it leaves and the configuration around it.</p>
+<p>Low-code builders are the sharpest case. The agent you draw is saved as rows in the vendor's database and runs only on the vendor's servers. Leaving means building it again.</p>
+<p>FastAIAgent works the other way round. <strong class="key">We bring an open framework, for code and for low-code. You bring the runtime, and choose the <a href="/blog/agent-framework-is-not-a-harness/">harness</a> around it: ours or anyone else's.</strong></p>
+<figure><img src="/posts/images/ai-agent-platform-lock-in-who-holds-what.webp" alt="Where vendor lock-in lives on an AI agent platform: the agent, the runtime, the traces and the configuration, on a typical low-code builder and on FastAIAgent" width="800" height="500" loading="lazy"><figcaption>Four things, and who holds each one.</figcaption></figure>
+<h3>An open-source AI agent framework that runs without us</h3>
+<p>The framework is the <a href="https://github.com/fastaifoundry/fastaiagent-sdk" target="_blank" rel="noopener">FastAIAgent SDK</a>: open source under Apache-2.0, one <code>pip install</code> to <a href="/blog/how-to-build-an-ai-agent-in-python/">build your first agent</a>. It needs no plane and no account. Traces, eval runs and guardrail events sit in one SQLite file beside your code, with a local UI on top. Nothing phones home.</p>
+<p>The runtime is yours. The SDK is a library, so an agent run is a function call inside your own service or container, on the model provider you choose, with your keys.</p>
+<p>So is the harness: the tracing, evals and governance around the agent. Traces are OpenTelemetry, so Jaeger, Datadog, Grafana or any other OpenTelemetry backend can take them. <strong class="key">Our Enterprise plane is one harness you can connect, not a condition.</strong></p>
+<figure><img src="/posts/images/open-source-ai-agent-sdk-runtime-harness.webp" alt="The open-source FastAIAgent SDK: we bring the framework under Apache-2.0, you bring the runtime in your own Python service, and you choose the harness, any OpenTelemetry backend or FastAIAgent Enterprise" width="800" height="450" loading="lazy"><figcaption>The framework is open. The runtime and the harness are yours.</figcaption></figure>
+<h3>A low-code AI agent builder that hands you the code</h3>
+<p>Agent Studio is the low-code builder in FastAIAgent Enterprise. Describe the agent, and Studio plans it, builds it and lets you try it in a sealed sandbox with your own sample data.</p>
+<p>Then it hands you a Python project: the agent, its tools, the eval cases, a test and a README. It is ordinary code on the same SDK, and it runs without us.</p>
+<figure><img src="/posts/images/agent-studio-low-code-builder-python-code.webp" alt="Agent Studio, the low-code AI agent builder in FastAIAgent Enterprise: seven build steps from Describe to Graduate beside the generated agent.py, whose header reads This code is yours, Apache-2.0 SDK, edit freely" width="760" height="344" loading="lazy"><figcaption>Seven steps on the left, plain Python on the right.</figcaption></figure>
+<p>Its last step says so:</p>
+<blockquote>Studio's part ends here: download the code and it is yours. Studio does not keep or run your agent.</blockquote>
+<p>There is no canvas to stay inside. Your developers carry on in the files Studio wrote; your repository is the source of truth. <strong class="key">Low-code to start, your code to keep.</strong></p>
+<h3>An AI agent control plane with no runtime</h3>
+<p>The runtime is the stickiest thing a platform can own. <strong class="key">Whoever runs your agents holds your uptime, your model keys and your data path.</strong></p>
+<p>We could have owned it. We left it with you. Your agents run in your own environment, and the plane keeps what they send it: the record, the policy and the evidence.</p>
+<figure><img src="/posts/images/ai-agent-control-plane-no-runtime.webp" alt="A control plane with no runtime: AI agents run in your environment with your code, tools and model keys, FastAIAgent Enterprise keeps the record, policy and evidence, and no agent runs on the plane" width="800" height="450" loading="lazy"><figcaption>No agent runs on the plane.</figcaption></figure>
+<p>The plane is open at its edges too. <a href="/enterprise.html#no-lock-in">Each of these</a> can be checked in a trial:</p>
+<ul><li>LangChain, LangGraph, CrewAI or LlamaIndex agents <a href="/blog/frameworks-on-the-plane/">connect over OpenTelemetry</a>, without a rewrite.</li><li>Traces are portable: they can be forwarded to any OpenTelemetry backend.</li><li>Git sync writes prompts, guardrails, eval suites and approval policies to your repository as YAML. Secrets are never written.</li><li>The plane can be self-hosted, air-gapped if needed.</li></ul>
+<h3>Truly open, not just “open by design”</h3>
+<p>Many vendors say they are open by design. The phrase can be its own trap: an open-source core around a runtime you cannot move, or an export only the vendor's engine can run.</p>
+<p><strong class="key">Truly open is something you can check.</strong> Our Enterprise plane is proprietary; it is what we sell. What is open is everything it touches: the engine your agents run on, the versioned API between the two, and the formats your work is kept in: Python, YAML and OpenTelemetry.</p>
+<p>Ask any vendor, us included: if we stopped paying tomorrow, what would still be ours? Here: the framework, the agents, the runtime, the keys and the configuration. <strong class="key">Customers should stay because the plane is useful, not because leaving is expensive.</strong></p>
+<h3>Questions and answers</h3>
+<h4>How do you avoid vendor lock-in with AI agents?</h4>
+<p>Keep four things in your own hands: the agent as code in your repository, the runtime on your infrastructure, the traces in an open format such as OpenTelemetry, and the configuration in your git.</p>
+<h4>Can a low-code AI agent builder avoid lock-in?</h4>
+<p>Yes, when it produces ordinary code. Agent Studio exports a Python project on the open-source FastAIAgent SDK that runs without the platform.</p>
+<h4>Is FastAIAgent open source?</h4>
+<p>The SDK is, under Apache-2.0. It runs on your own runtime with no plane and no account. The Enterprise control plane is proprietary, optional and can be self-hosted.</p>
+</div>
+</article>
+<nav>
+<h2>Keep reading</h2>
+<ul>
+<li><a href="/blog/agent-framework-is-not-a-harness/">An Agent Framework Is Not an Agent Harness</a></li>
+<li><a href="/blog/fast-to-production-part-1-production-ready-ai-agent/">Fast to Production, Part 1: What Makes an AI Agent Production-Ready?</a></li>
+<li><a href="/blog/your-agent-needs-transactions/">Your Agent Needs Transactions, Not Just Tools</a></li>
+</ul>
+<p>More on <a href="/blog/topic/agent-architecture/">AI agent architecture</a> · <a href="/blog.html">All posts</a></p>
+</nav>
+</div>
+<x-dc>
+<helmet>
+  
+  <link rel="alternate" type="application/rss+xml" title="FastAIAgent Blog" href="/feed.xml">
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/markdown.js"></script>
+  <script src="/posts/series.js"></script>
+  <style>
+    .post-body{font-size:17px;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word}
+    .post-body>*+*{margin-top:22px}
+    .post-body h2,.post-body h3,.post-body h4{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin-top:40px}
+    .post-body h2{font-size:28px}.post-body h3{font-size:22px}.post-body h4{font-size:18px}
+    .post-body p{margin-bottom:0}
+    .post-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .post-body strong{color:var(--ink);font-weight:600}
+    .post-body strong.key{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+    .post-body code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+    .post-body pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.65;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:auto;color:var(--ink)}
+    .post-body pre code{background:none;border:0;padding:0;font-size:inherit}
+    .post-body blockquote{margin:0;padding:6px 0 6px 24px;border-left:2px solid var(--accent);font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+    .post-body ul,.post-body ol{padding-left:24px;display:flex;flex-direction:column;gap:8px}
+    .post-body figure{margin:0}.post-body>*+figure{margin-top:26px}
+    .post-body img,.post-body video{display:block;max-width:100%;height:auto;margin-inline:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2)}
+    .post-body figcaption{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--ink-3);text-align:center}
+    .post-body hr{border:0;border-top:1px solid var(--line)}
+  </style>
+</helmet>
+<dc-import name="nav" active="blog" hint-size="100%,var(--nav-h)"></dc-import>
+
+<article data-screen-label="Post" style="min-height:100vh;padding:clamp(48px,7vw,90px) clamp(20px,4vw,56px) clamp(64px,9vw,110px)">
+  <div style="max-width:760px;margin:0 auto;animation:rise .7s ease both">
+    <a href="/blog.html" style="font-family:var(--mono);font-size:12px;color:var(--ink-3)">← All posts</a>
+    <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
+    </sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance"><sc-if value="{{ hasLead }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-bottom:12px;font-size:clamp(17px,2vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--ink-3)">{{ titleLead }}</span></sc-if>{{ titleMain }}</h1>
+    <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
+    <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
+    <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}">{{ hero }}</sc-if>
+    <div class="post-body" style="margin-top:36px">{{ body }}</div>
+    <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p style="margin-top:36px;color:var(--warn);font-family:var(--mono);font-size:13px">{{ error }}</p></sc-if>
+    <sc-if value="{{ seriesNav }}" hint-placeholder-val="{{ false }}">
+      <nav style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+        <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ prevHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">← Part {{ prevPart }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ prevTitle }}</span></a>
+        </sc-if>
+        <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ nextHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink);text-align:right" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Part {{ nextPart }} →</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ nextTitle }}</span></a>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Keep reading" style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+        <h2 style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasTopics }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--ink-3)">More on
+            <sc-for list="{{ topics }}" as="t" hint-placeholder-count="2">
+              <a href="{{ t.href }}" style="padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)" style-hover="border-color:var(--accent);color:var(--accent)">{{ t.name }}</a>
+            </sc-for>
+          </div>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+      <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
+      <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
+    </div>
+    </sc-if>
+  </div>
+</article>
+
+<dc-import name="footer" hint-size="100%,320px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  // A generated page carries its own title, summary, date and cover in
+  // FA_POST_META, so the header is drawn on the first render. The article text
+  // follows when its markdown arrives.
+  state = { meta: window.FA_POST_META || { title: '', summary: '', tag: '', date: '', minutes: '', author: 'FastAIFoundry team' }, html: '', error: '' };
+  async componentDidMount() {
+    // Generated per-post pages at /blog/<slug>/ declare FA_POST_SLUG; the
+    // legacy ?slug= form still works for links already shared.
+    const slug = window.FA_POST_SLUG || new URLSearchParams(location.search).get('slug') || (window.FA_POST_SLUGS || [])[0];
+    if (!slug) { this.setState({ error: 'No post selected.' }); return; }
+    try {
+      const { meta, html } = await window.FA_MD.load(slug);
+      meta.author = meta.author || 'FastAIFoundry team';
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
+      this.setState({ meta: { ...this.state.meta, ...meta }, html });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
+    } catch (e) {
+      // A generated page already holds the article, written in by the build
+      // for crawlers. If the markdown cannot be fetched, show that copy.
+      const pre = window.FA_POST_META && document.querySelector('#prerender [data-post-body]');
+      if (pre) this.setState({ html: pre.innerHTML });
+      else this.setState({ error: e.message, meta: { ...this.state.meta, title: 'Post not found' } });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug });
+    }
+  }
+  renderVals() {
+    const body = React.createElement('div', { dangerouslySetInnerHTML: { __html: this.state.html } });
+    const meta = this.state.meta;
+    const href = s => '/blog/' + s + '/';
+    // What sits below the article waits for the article, so it is never drawn
+    // straight under the header and then pushed down.
+    const ready = !!this.state.html || !!this.state.error;
+    // The hero is built here, not written in the template as an image with a
+    // placeholder for its address: the browser reads the template as plain
+    // HTML before the page mounts and would request the placeholder itself.
+    // It is the .webp the build found beside the cover, with its pixel size so
+    // the space is held.
+    const hero = React.createElement('img', { src: meta.heroSrc || meta.cover || '', alt: '',
+      width: meta.heroW || undefined, height: meta.heroH || undefined,
+      style: { display: 'block', width: '100%', height: 'auto', borderRadius: 14, border: '1px solid var(--line)', marginTop: 32 } });
+    // "AI Evals Tutorial, Part 1: Write Your First Eval" is one headline for search
+    // and share cards, but set at display size it wraps between "Part" and "1:".
+    // Show the "<series>, Part N" lead as a small line inside the same <h1>.
+    const lead = /^(.+,\s+Part\s+\d+):\s+(.+)$/.exec(meta.title || '');
+    const list = (meta.series && (window.FA_SERIES || {})[meta.series]) || [];
+    const i = list.findIndex(p => p.slug === meta.slug);
+    const prev = i > 0 ? list[i - 1] : null;
+    const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+    const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
+    // Every topic page this post sits on: its tag, plus any listed in `topics:`.
+    const T = window.FA_TOPICS || {};
+    const topics = [meta.tag, ...(meta.topics || '').split(',')].map(x => (x || '').trim())
+      .filter((x, i, a) => x && T[x] && a.indexOf(x) === i)
+      .map(x => ({ name: T[x].name, href: '/blog/topic/' + T[x].slug + '/' }));
+    return {
+      meta, body, hero, ready, error: this.state.error, related,
+      hasLead: !!lead, titleLead: lead ? lead[1] : '', titleMain: lead ? lead[2] : meta.title, hasRelated: ready && related.length > 0,
+      topics, hasTopics: topics.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
+      hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
+      inSeries: i >= 0, seriesNav: ready && i >= 0, isVideo: meta.kind === 'video',
+      seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,
+      seriesFirstHref: list.length ? href(list[0].slug) : '',
+      hasPrev: !!prev, prevHref: prev ? href(prev.slug) : '', prevPart: prev ? prev.part : '', prevTitle: prev ? prev.title : '',
+      hasNext: !!next, nextHref: next ? href(next.slug) : '', nextPart: next ? next.part : '', nextTitle: next ? next.title : '',
+    };
+  }
+}
+</script>
+</body>
+</html>

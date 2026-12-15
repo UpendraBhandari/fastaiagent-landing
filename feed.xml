@@ -6,7 +6,16 @@
     <description>Notes from the harness: replay, guardrails, evaluation, and what it takes to operate agents in production.</description>
     <language>en</language>
     <atom:link href="https://fastaiagent.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Your agents should outlive your vendor. Including us.</title>
+      <link>https://fastaiagent.net/blog/ai-agent-vendor-lock-in/</link>
+      <guid isPermaLink="true">https://fastaiagent.net/blog/ai-agent-vendor-lock-in/</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Many vendors say they are open by design. Truly open is something you can check, in who holds the agent, the runtime, the traces and the configuration. We bring an open framework. You bring the runtime, and any harness you want around it.</description>
+      <category>Architecture</category>
+      <dc:creator>Upendra Bhandari</dc:creator>
+    </item>
     <item>
       <title>Build Your First AI Agent in Python: Tools, Memory and an MCP Server</title>
       <link>https://fastaiagent.net/blog/how-to-build-an-ai-agent-in-python/</link>

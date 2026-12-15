@@ -99,4 +99,6 @@ Every screenshot here comes from a real run: LangChain 1.4.8, LangGraph 1.2.19 a
 
 The edges are honest. Checkpoints and pause-and-resume belong to your framework's own runtime. Everything the plane offers around an agent works with the agent you already have.
 
+Why the plane runs no agent code, and what else stays yours if you ever leave, is in [Your agents should outlive your vendor](/blog/ai-agent-vendor-lock-in/).
+
 If your agents live in LangChain or CrewAI and your governance lives in spreadsheets, I'd like to hear how you're closing that gap.

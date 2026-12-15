@@ -45,7 +45,8 @@ Upload the contents of this folder to the root of the GitHub Pages branch.
 
    Markdown body. Headings (##), **bold**, *italic*, [links](https://…),
    images ![caption](./posts/images/pic.png), `inline code`, fenced code blocks,
-   > quotes, and - lists all work. Reading time is computed automatically.
+   > quotes, and - lists all work. ==A key message== is set bold and underlined;
+   keep it to a handful of sentences per post. Reading time is computed automatically.
 
 2. Put images in posts/images/. Video goes in posts/videos/ as
    <name>.mp4 with a <name>.jpg poster beside it — the renderer derives the

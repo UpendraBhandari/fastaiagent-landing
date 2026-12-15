@@ -90,6 +90,11 @@ Conversions that are always applied:
 - **Resolve `lnkd.in` shortlinks** to their real targets rather than shipping
   opaque redirects that can be retargeted later.
 - No tables, no nested lists, no raw HTML — `markdown.js` supports none of them.
+- **A key message is `==text==`.** `markdown.js` turns it into `<strong class="key">`,
+  which `post.html` draws bold and underlined (there is no other underline). No
+  space just inside the marks, no `=` in the text, and only a handful per post,
+  or nothing stands out. Keep it out of the `## Questions and answers` section:
+  the answers are also written out as plain text for search.
 
 ## Front matter
 

@@ -34,6 +34,9 @@
       const dims = size ? ' width="' + size[1] + '" height="' + size[2] + '"' : '';
       return '<figure><img src="' + src + '" alt="' + alt + '"' + dims + ' loading="lazy">' + cap + '</figure>';
     });
+    // ==text== marks a key message: bold and underlined (strong.key in post.html).
+    // It runs before the link rule, so a link inside the marked text still works.
+    s = s.replace(/==(\S(?:[^=\n]*\S)?)==/g, '<strong class="key">$1</strong>');
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
       const ext = /^https?:\/\//.test(u) ? ' target="_blank" rel="noopener"' : '';
       return '<a href="' + u + '"' + ext + '>' + t + '</a>';
