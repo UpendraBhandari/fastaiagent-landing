@@ -30,9 +30,9 @@ So is the harness: the tracing, evals and governance around the agent. Traces ar
 
 ![The open-source FastAIAgent SDK: we bring the framework under Apache-2.0, you bring the runtime in your own Python service, and you choose the harness, any OpenTelemetry backend or FastAIAgent Enterprise](/posts/images/open-source-ai-agent-sdk-runtime-harness.webp#800x450 "The framework is open. The runtime and the harness are yours.")
 
-## A low-code AI agent builder that hands you the code
+## An Enterprise plane with centralized AI governance and a low-code agent builder that hands you the code
 
-Agent Studio is the low-code builder in FastAIAgent Enterprise. Describe the agent, and Studio plans it, builds it and lets you try it in a sealed sandbox with your sample data.
+[FastAIAgent Enterprise](/enterprise.html) governs every agent from one place. Agent Studio is its low-code builder. Describe the agent, and Studio plans it, builds it and lets you try it on your sample data.
 
 Then it hands you a Python project: the agent, its tools, the eval cases, a test and a README. It is ordinary code on the same SDK, and runs without us.
 
@@ -42,7 +42,7 @@ Its last step says so:
 
 > Studio's part ends here: download the code and it is yours. Studio does not keep or run your agent.
 
-There is no canvas to stay inside. Your developers carry on in the files Studio wrote; your repository is the source of truth. ==Low-code to start, your code to keep.==
+There is no canvas to stay inside. Your developers carry on in the files Studio wrote. ==Low-code to start, your code to keep.==
 
 ## An AI agent control plane with no runtime
 
@@ -57,7 +57,7 @@ We could have owned it. We left it with you. Your agents run in your own environ
 The plane is open at its edges too, [each one checkable in a trial](/enterprise.html#no-lock-in):
 
 - LangChain, LangGraph, CrewAI or LlamaIndex agents [connect over OpenTelemetry](/blog/frameworks-on-the-plane/), without a rewrite.
-- Traces are portable: they can be forwarded to any OpenTelemetry backend.
+- Traces can be forwarded to any OpenTelemetry backend.
 - Git sync writes prompts, guardrails, eval suites and approval policies to your repository as YAML. Secrets are never written.
 - The plane can be self-hosted, air-gapped if needed.
 
