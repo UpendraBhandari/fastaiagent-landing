@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The nav wraps to more rows on a narrow screen. These are its real heights, so the space is held before it loads; re-measure with tools/nav-heights.mjs if its links change. -->
+<style>:root{--nav-h:61px}@media (max-width:894px){:root{--nav-h:107px}}@media (max-width:580px){:root{--nav-h:147px}}@media (max-width:409px){:root{--nav-h:183px}}</style>
+<link rel="icon" href="/assets/logo-dark.svg">
+<!-- Theme before the first paint: the visitor's stored choice, else the device's light or dark setting. nav.dc.html applies the same rule. -->
+<script>(function(){var t;try{t=localStorage.getItem('fa-theme')}catch(e){}try{if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){t='dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>window.FA_POST_SLUG="january-agent-challenge-part-1-first-ai-agent";window.FA_POST_META={"slug":"january-agent-challenge-part-1-first-ai-agent","title":"The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership","seo_title":"AI Agent Challenge 2027: Build Your First Agent in Python","summary":"Every January the gym is full. By February you can have any treadmill you like. AI agents have the same season. Here is a resolution made to outlast it. Four small agents in January, each finished end to end, starting with a first agent in Python and its trace.","tag":"Tutorial","topics":"Architecture, Observability","date":"Dec 29, 2026","minutes":4,"author":"Upendra Bhandari","series":"The January Agent Challenge","part":"1","cover":"/posts/images/january-agent-challenge-part-1-first-ai-agent-cover.jpg","hero":"false"}</script>
+<title>AI Agent Challenge 2027: Build Your First Agent in Python</title>
+<meta name="description" content="A New Year's resolution for AI engineers. Build four small AI agents in January, each end to end. Week 1 is a first AI agent in Python and its trace.">
+<link rel="canonical" href="https://fastaiagent.net/blog/january-agent-challenge-part-1-first-ai-agent/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership">
+<meta property="og:description" content="Every January the gym is full. By February you can have any treadmill you like. AI agents have the same season. Here is a resolution made to outlast it. Four small agents in January, each finished end to end, starting with a first agent in Python and its trace.">
+<meta property="og:url" content="https://fastaiagent.net/blog/january-agent-challenge-part-1-first-ai-agent/">
+<meta property="og:image" content="https://fastaiagent.net/posts/images/january-agent-challenge-part-1-first-ai-agent-cover.jpg">
+<meta property="og:site_name" content="FastAIAgent">
+<meta property="article:published_time" content="2026-12-29T12:00:00.000Z">
+<meta property="article:author" content="Upendra Bhandari">
+<meta property="article:tag" content="Tutorial">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership">
+<meta name="twitter:description" content="Every January the gym is full. By February you can have any treadmill you like. AI agents have the same season. Here is a resolution made to outlast it. Four small agents in January, each finished end to end, starting with a first agent in Python and its trace.">
+<meta name="twitter:image" content="https://fastaiagent.net/posts/images/january-agent-challenge-part-1-first-ai-agent-cover.jpg">
+<meta property="og:image:alt" content="The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/january-agent-challenge-part-1-first-ai-agent/#article","mainEntityOfPage":"https://fastaiagent.net/blog/january-agent-challenge-part-1-first-ai-agent/","headline":"The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership","description":"A New Year's resolution for AI engineers. Build four small AI agents in January, each end to end. Week 1 is a first AI agent in Python and its trace.","image":["https://fastaiagent.net/posts/images/january-agent-challenge-part-1-first-ai-agent-cover.jpg"],"datePublished":"2026-12-29T12:00:00.000Z","dateModified":"2026-12-29T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Tutorial","wordCount":772,"keywords":"AI agent challenge, New Year's resolution for AI engineers, build your first AI agent, first AI agent in Python, AI agent tutorial, AI agent projects, AI agent use cases, end-to-end AI agent, tool calling, AI agent trace, AI agent tracing, open-source AI agent SDK, FastAIAgent","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The January Agent Challenge"}],"position":1},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership","item":"https://fastaiagent.net/blog/january-agent-challenge-part-1-first-ai-agent/"}]},{"@type":"FAQPage","@id":"https://fastaiagent.net/blog/january-agent-challenge-part-1-first-ai-agent/#faq","mainEntity":[{"@type":"Question","name":"What is the January Agent Challenge?","acceptedAnswer":{"@type":"Answer","text":"A New Year's resolution for AI engineers: build four small AI agents in January, one a week, each finished end to end. The four are a warm-up agent, a support and resolution agent, a meeting prep agent and an invoice approval agent."}},{"@type":"Question","name":"What do I need to build my first AI agent?","acceptedAnswer":{"@type":"Answer","text":"Python 3.10 or newer, an API key for a model and one install, pip install \"fastaiagent[ui]\". The FastAIAgent SDK is open source and free. The first agent on this page is one file of 33 lines."}},{"@type":"Question","name":"What does end to end mean for an AI agent?","acceptedAnswer":{"@type":"Answer","text":"It runs from one file, it does a whole job from the request to the result and you can answer one hard question about it, such as why it gave an answer or what blocks a wrong action."}}]}]}</script>
+<style>.js #prerender{display:none}</style>
+<script>document.documentElement.className+=' js'</script>
+<script src="/assets/vendor/react.production.min.js"></script>
+<script src="/assets/vendor/react-dom.production.min.js"></script>
+<script src="/support.js"></script>
+<script>window.FA_DEFER_PAGEVIEW=1</script>
+<script src="/analytics.js"></script>
+<script>
+// post.html?slug=x is the pre-/blog/ address. It still resolves, but it served
+// the same article at a second URL with no metadata — a duplicate for a search
+// engine to choose between. Send it to the real page. Generated pages declare
+// FA_POST_SLUG and never take this branch.
+(function(){if(window.FA_POST_SLUG)return;var s=new URLSearchParams(location.search).get('slug');
+if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
+</script>
+</head>
+<body>
+<div id="prerender">
+<article>
+<h1>The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership</h1>
+<p>Every January the gym is full. By February you can have any treadmill you like. AI agents have the same season. Here is a resolution made to outlast it. Four small agents in January, each finished end to end, starting with a first agent in Python and its trace.</p>
+<p>Dec 29, 2026 · Upendra Bhandari · Tutorial</p>
+
+<div data-post-body>
+<p>Every January the gym is full. By February you can have any treadmill you like.</p>
+<p>AI agents have the same season. The demo gets built in a burst of January energy, it works once in front of the team and then it sits in a repo like the membership card in your wallet. Nobody cancels it. Nobody uses it.</p>
+<p>So here is a resolution for AI engineers that is built to outlast the gym. <strong class="key">Finish four small agents in January, one a week, each one end to end.</strong></p>
+<h3>The rules of this gym</h3>
+<p>An AI agent counts as finished when three things are true:</p>
+<ol><li>It runs on your machine from one file.</li><li>It does a whole job, from the request to the result.</li><li>You can answer one hard question about it.</li></ol>
+<p>Rule 3 is the one people skip, like leg day. A working agent does not tell you why it answered as it did, what blocks a wrong action, whether the answer is right or who approved it. Each week of the challenge closes one of those four.</p>
+<h3>The four-week program</h3>
+<ul><li><strong>Week 1, the warm-up.</strong> A first agent and its trace. Why did it say that?</li><li><strong><a href="/blog/january-agent-challenge-part-2-support-resolution-agent/">Week 2, support and resolution</a>.</strong> An agent that closes the ticket instead of only answering it. What blocks a wrong action?</li><li><strong><a href="/blog/january-agent-challenge-part-3-meeting-prep-agent/">Week 3, meeting prep</a>.</strong> A one-page brief before a customer call. Is the answer right?</li><li><strong><a href="/blog/january-agent-challenge-part-4-invoice-approval-agent/">Week 4, invoice approval</a>.</strong> An agent that waits for a human above a limit. Who approved it?</li></ul>
+<p>All four use one open-source Python package, the FastAIAgent SDK, so what you learn in week 1 is what you still use in week 4.</p>
+<h3>Week 1: build your first AI agent in Python</h3>
+<p>No gym starts you on the heavy bar. The warm-up is a gym buddy that checks your plan against your visits and tells you the truth. You need Python 3.10 or newer and an OpenAI API key.</p>
+<pre><code class="lang-bash">pip install &quot;fastaiagent[ui]&quot;
+export OPENAI_API_KEY=sk-...</code></pre>
+<p>Save this as <code>buddy.py</code>. The first line is the only import you need:</p>
+<pre><code class="lang-python">from fastaiagent import Agent, LLMClient, tool
+
+PLAN = {&quot;sam&quot;: 3}  # visits a week
+VISITS = {&quot;sam&quot;: [&quot;Jan 2&quot;, &quot;Jan 4&quot;, &quot;Jan 6&quot;, &quot;Jan 9&quot;, &quot;Jan 11&quot;, &quot;Jan 18&quot;]}
+
+
+@tool
+def get_plan(member: str) -&gt; int:
+    &quot;&quot;&quot;How many gym visits a week this member signed up for.&quot;&quot;&quot;
+    return PLAN[member]
+
+
+@tool
+def get_visits(member: str) -&gt; list[str]:
+    &quot;&quot;&quot;The dates this member checked in at the gym this month.&quot;&quot;&quot;
+    return VISITS[member]
+
+
+agent = Agent(
+    name=&quot;gym_buddy&quot;,
+    system_prompt=(
+        &quot;You are a blunt gym buddy. Read the member's plan and visits &quot;
+        &quot;before you answer. Two sentences of plain text.&quot;
+    ),
+    llm=LLMClient(provider=&quot;openai&quot;, model=&quot;gpt-6-luna&quot;, api=&quot;responses&quot;),
+    tools=[get_plan, get_visits],
+)
+
+result = agent.run(&quot;I am sam. It is January 28. Am I still on track?&quot;)
+for call in result.tool_calls:
+    print(&quot;tool: &quot;, call[&quot;tool_name&quot;], call[&quot;arguments&quot;])
+print(&quot;buddy:&quot;, result.output)
+print(&quot;trace:&quot;, result.trace_id)</code></pre>
+<p><code>@tool</code> turns a Python function into something the model can call. The model picks the tools, the SDK runs them and the results go back to the model.</p>
+<pre><code class="lang-bash">python buddy.py</code></pre>
+<pre><code class="lang-text">tool:  get_plan {'member': 'sam'}
+tool:  get_visits {'member': 'sam'}
+buddy: No—you signed up for 3 visits a week, and you’ve only checked in 6 times
+       by Jan 28. You’re well behind pace; get back in the gym this week.
+trace: 2ee6eb0e4321800759d29513f357c60c</code></pre>
+<p>A real model words its answer differently each time, so yours will not match this one exactly.</p>
+<h3>Why did it say that? Open the trace</h3>
+<p>Sam will argue. &quot;Where did you get six visits?&quot; has an answer, because the SDK records a trace of every run with nothing to switch on. Open the local UI:</p>
+<pre><code class="lang-bash">fastaiagent ui --no-auth</code></pre>
+<p>It opens <code>http://127.0.0.1:7842</code> in your browser. Go to Observe, then Traces, open the run and click <code>tool.get_visits</code>:</p>
+<figure><img src="/posts/images/january-agent-challenge-part-1-trace.webp" alt="The trace of one AI agent run in the FastAIAgent local UI: a model call, two tool calls and a second model call, with the six gym visits the tool returned" width="800" height="407" loading="lazy"><figcaption>The run in the local UI. The six dates on the right are what the agent read before it answered.</figcaption></figure>
+<p>Five steps: the agent, a model call, two tool calls and a second model call. The six dates are what the model read before it answered. That is rule 3 for this week. When the agent says something surprising, you can see where it came from.</p>
+<h3>Your reps for week 1</h3>
+<ol><li>Add a third tool called <code>get_last_visit</code> and ask how long Sam has been away.</li><li>Make <code>get_visits</code> raise an error and find that error in the trace.</li><li>Swap the model for the one you use at work and run it again.</li></ol>
+<p>Then check in. Post a screenshot of your trace with #JanuaryAgentChallenge. <strong class="key">Most resolutions die quietly. This one has witnesses.</strong></p>
+<p><a href="/blog/january-agent-challenge-part-2-support-resolution-agent/">Week 2</a> puts weight on the bar: a support agent that resolves the ticket.</p>
+<h3>Questions and answers</h3>
+<h4>What is the January Agent Challenge?</h4>
+<p>A New Year's resolution for AI engineers: build four small AI agents in January, one a week, each finished end to end. The four are a warm-up agent, a support and resolution agent, a meeting prep agent and an invoice approval agent.</p>
+<h4>What do I need to build my first AI agent?</h4>
+<p>Python 3.10 or newer, an API key for a model and one install, <code>pip install &quot;fastaiagent[ui]&quot;</code>. The FastAIAgent SDK is open source and free. The first agent on this page is one file of 33 lines.</p>
+<h4>What does end to end mean for an AI agent?</h4>
+<p>It runs from one file, it does a whole job from the request to the result and you can answer one hard question about it, such as why it gave an answer or what blocks a wrong action.</p>
+</div>
+</article>
+<nav>
+<h2>Keep reading</h2>
+<ul>
+<li><a href="/blog/january-agent-challenge-part-4-invoice-approval-agent/">The January Agent Challenge, Part 4: An Invoice Agent That Waits for a Human</a></li>
+<li><a href="/blog/january-agent-challenge-part-3-meeting-prep-agent/">The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check</a></li>
+<li><a href="/blog/how-to-build-an-ai-agent-in-python/">Build Your First AI Agent in Python: Tools, Memory and an MCP Server</a></li>
+</ul>
+<p>More on <a href="/blog/topic/observability/">AI agent observability and tracing</a> · More on <a href="/blog/topic/agent-architecture/">AI agent architecture</a> · <a href="/blog.html">All posts</a></p>
+</nav>
+</div>
+<x-dc>
+<helmet>
+  
+  <link rel="alternate" type="application/rss+xml" title="FastAIAgent Blog" href="/feed.xml">
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/markdown.js"></script>
+  <script src="/posts/series.js"></script>
+  <style>
+    .post-body{font-size:17px;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word}
+    .post-body>*+*{margin-top:22px}
+    .post-body h2,.post-body h3,.post-body h4{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin-top:40px}
+    .post-body h2{font-size:28px}.post-body h3{font-size:22px}.post-body h4{font-size:18px}
+    .post-body p{margin-bottom:0}
+    .post-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .post-body strong{color:var(--ink);font-weight:600}
+    .post-body strong.key{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+    .post-body code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+    .post-body pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.65;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:auto;color:var(--ink)}
+    .post-body pre code{background:none;border:0;padding:0;font-size:inherit}
+    .post-body blockquote{margin:0;padding:6px 0 6px 24px;border-left:2px solid var(--accent);font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+    .post-body ul,.post-body ol{padding-left:24px;display:flex;flex-direction:column;gap:8px}
+    .post-body figure{margin:0}.post-body>*+figure{margin-top:26px}
+    .post-body img,.post-body video{display:block;max-width:100%;height:auto;margin-inline:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2)}
+    .post-body figcaption{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--ink-3);text-align:center}
+    .post-body hr{border:0;border-top:1px solid var(--line)}
+  </style>
+</helmet>
+<dc-import name="nav" active="blog" hint-size="100%,var(--nav-h)"></dc-import>
+
+<article data-screen-label="Post" style="min-height:100vh;padding:clamp(48px,7vw,90px) clamp(20px,4vw,56px) clamp(64px,9vw,110px)">
+  <div style="max-width:760px;margin:0 auto;animation:rise .7s ease both">
+    <a href="/blog.html" style="font-family:var(--mono);font-size:12px;color:var(--ink-3)">← All posts</a>
+    <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
+    </sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance"><sc-if value="{{ hasLead }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-bottom:12px;font-size:clamp(17px,2vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--ink-3)">{{ titleLead }}</span></sc-if>{{ titleMain }}</h1>
+    <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
+    <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
+    <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}">{{ hero }}</sc-if>
+    <div class="post-body" style="margin-top:36px">{{ body }}</div>
+    <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p style="margin-top:36px;color:var(--warn);font-family:var(--mono);font-size:13px">{{ error }}</p></sc-if>
+    <sc-if value="{{ seriesNav }}" hint-placeholder-val="{{ false }}">
+      <nav style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+        <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ prevHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">← Part {{ prevPart }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ prevTitle }}</span></a>
+        </sc-if>
+        <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ nextHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink);text-align:right" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Part {{ nextPart }} →</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ nextTitle }}</span></a>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Keep reading" style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+        <h2 style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasTopics }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--ink-3)">More on
+            <sc-for list="{{ topics }}" as="t" hint-placeholder-count="2">
+              <a href="{{ t.href }}" style="padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)" style-hover="border-color:var(--accent);color:var(--accent)">{{ t.name }}</a>
+            </sc-for>
+          </div>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+      <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
+      <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
+    </div>
+    </sc-if>
+  </div>
+</article>
+
+<dc-import name="footer" hint-size="100%,320px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  // A generated page carries its own title, summary, date and cover in
+  // FA_POST_META, so the header is drawn on the first render. The article text
+  // follows when its markdown arrives.
+  state = { meta: window.FA_POST_META || { title: '', summary: '', tag: '', date: '', minutes: '', author: 'FastAIFoundry team' }, html: '', error: '' };
+  async componentDidMount() {
+    // Generated per-post pages at /blog/<slug>/ declare FA_POST_SLUG; the
+    // legacy ?slug= form still works for links already shared.
+    const slug = window.FA_POST_SLUG || new URLSearchParams(location.search).get('slug') || (window.FA_POST_SLUGS || [])[0];
+    if (!slug) { this.setState({ error: 'No post selected.' }); return; }
+    try {
+      const { meta, html } = await window.FA_MD.load(slug);
+      meta.author = meta.author || 'FastAIFoundry team';
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
+      this.setState({ meta: { ...this.state.meta, ...meta }, html });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
+    } catch (e) {
+      // A generated page already holds the article, written in by the build
+      // for crawlers. If the markdown cannot be fetched, show that copy.
+      const pre = window.FA_POST_META && document.querySelector('#prerender [data-post-body]');
+      if (pre) this.setState({ html: pre.innerHTML });
+      else this.setState({ error: e.message, meta: { ...this.state.meta, title: 'Post not found' } });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug });
+    }
+  }
+  renderVals() {
+    const body = React.createElement('div', { dangerouslySetInnerHTML: { __html: this.state.html } });
+    const meta = this.state.meta;
+    const href = s => '/blog/' + s + '/';
+    // What sits below the article waits for the article, so it is never drawn
+    // straight under the header and then pushed down.
+    const ready = !!this.state.html || !!this.state.error;
+    // The hero is built here, not written in the template as an image with a
+    // placeholder for its address: the browser reads the template as plain
+    // HTML before the page mounts and would request the placeholder itself.
+    // It is the .webp the build found beside the cover, with its pixel size so
+    // the space is held.
+    const hero = React.createElement('img', { src: meta.heroSrc || meta.cover || '', alt: '',
+      width: meta.heroW || undefined, height: meta.heroH || undefined,
+      style: { display: 'block', width: '100%', height: 'auto', borderRadius: 14, border: '1px solid var(--line)', marginTop: 32 } });
+    // "AI Evals Tutorial, Part 1: Write Your First Eval" is one headline for search
+    // and share cards, but set at display size it wraps between "Part" and "1:".
+    // Show the "<series>, Part N" lead as a small line inside the same <h1>.
+    const lead = /^(.+,\s+Part\s+\d+):\s+(.+)$/.exec(meta.title || '');
+    const list = (meta.series && (window.FA_SERIES || {})[meta.series]) || [];
+    const i = list.findIndex(p => p.slug === meta.slug);
+    const prev = i > 0 ? list[i - 1] : null;
+    const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+    const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
+    // Every topic page this post sits on: its tag, plus any listed in `topics:`.
+    const T = window.FA_TOPICS || {};
+    const topics = [meta.tag, ...(meta.topics || '').split(',')].map(x => (x || '').trim())
+      .filter((x, i, a) => x && T[x] && a.indexOf(x) === i)
+      .map(x => ({ name: T[x].name, href: '/blog/topic/' + T[x].slug + '/' }));
+    return {
+      meta, body, hero, ready, error: this.state.error, related,
+      hasLead: !!lead, titleLead: lead ? lead[1] : '', titleMain: lead ? lead[2] : meta.title, hasRelated: ready && related.length > 0,
+      topics, hasTopics: topics.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
+      hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
+      inSeries: i >= 0, seriesNav: ready && i >= 0, isVideo: meta.kind === 'video',
+      seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,
+      seriesFirstHref: list.length ? href(list[0].slug) : '',
+      hasPrev: !!prev, prevHref: prev ? href(prev.slug) : '', prevPart: prev ? prev.part : '', prevTitle: prev ? prev.title : '',
+      hasNext: !!next, nextHref: next ? href(next.slug) : '', nextPart: next ? next.part : '', nextTitle: next ? next.title : '',
+    };
+  }
+}
+</script>
+</body>
+</html>

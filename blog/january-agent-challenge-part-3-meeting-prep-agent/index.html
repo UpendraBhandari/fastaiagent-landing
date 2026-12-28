@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The nav wraps to more rows on a narrow screen. These are its real heights, so the space is held before it loads; re-measure with tools/nav-heights.mjs if its links change. -->
+<style>:root{--nav-h:61px}@media (max-width:894px){:root{--nav-h:107px}}@media (max-width:580px){:root{--nav-h:147px}}@media (max-width:409px){:root{--nav-h:183px}}</style>
+<link rel="icon" href="/assets/logo-dark.svg">
+<!-- Theme before the first paint: the visitor's stored choice, else the device's light or dark setting. nav.dc.html applies the same rule. -->
+<script>(function(){var t;try{t=localStorage.getItem('fa-theme')}catch(e){}try{if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){t='dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>window.FA_POST_SLUG="january-agent-challenge-part-3-meeting-prep-agent";window.FA_POST_META={"slug":"january-agent-challenge-part-3-meeting-prep-agent","title":"The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check","seo_title":"Build a Meeting Prep AI Agent in Python and Evaluate It","summary":"Week 3 is where gym memberships go quiet. It is also the most useful agent of the challenge, because you will use it yourself. It writes the brief before a customer call from your notes and open tickets. A brief always looks right, so this week's question is whether it is.","tag":"Tutorial","topics":"Evaluation, Architecture","date":"Dec 29, 2026","minutes":3,"author":"Upendra Bhandari","series":"The January Agent Challenge","part":"3","cover":"/posts/images/january-agent-challenge-part-3-meeting-prep-agent-cover.jpg","hero":"false"}</script>
+<title>Build a Meeting Prep AI Agent in Python and Evaluate It</title>
+<meta name="description" content="Week 3 of the January Agent Challenge. Build a meeting prep AI agent in Python with document search and structured output, then check it with an eval.">
+<link rel="canonical" href="https://fastaiagent.net/blog/january-agent-challenge-part-3-meeting-prep-agent/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check">
+<meta property="og:description" content="Week 3 is where gym memberships go quiet. It is also the most useful agent of the challenge, because you will use it yourself. It writes the brief before a customer call from your notes and open tickets. A brief always looks right, so this week's question is whether it is.">
+<meta property="og:url" content="https://fastaiagent.net/blog/january-agent-challenge-part-3-meeting-prep-agent/">
+<meta property="og:image" content="https://fastaiagent.net/posts/images/january-agent-challenge-part-3-meeting-prep-agent-cover.jpg">
+<meta property="og:site_name" content="FastAIAgent">
+<meta property="article:published_time" content="2026-12-29T12:00:00.000Z">
+<meta property="article:author" content="Upendra Bhandari">
+<meta property="article:tag" content="Tutorial">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check">
+<meta name="twitter:description" content="Week 3 is where gym memberships go quiet. It is also the most useful agent of the challenge, because you will use it yourself. It writes the brief before a customer call from your notes and open tickets. A brief always looks right, so this week's question is whether it is.">
+<meta name="twitter:image" content="https://fastaiagent.net/posts/images/january-agent-challenge-part-3-meeting-prep-agent-cover.jpg">
+<meta property="og:image:alt" content="The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://fastaiagent.net/blog/january-agent-challenge-part-3-meeting-prep-agent/#article","mainEntityOfPage":"https://fastaiagent.net/blog/january-agent-challenge-part-3-meeting-prep-agent/","headline":"The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check","description":"Week 3 of the January Agent Challenge. Build a meeting prep AI agent in Python with document search and structured output, then check it with an eval.","image":["https://fastaiagent.net/posts/images/january-agent-challenge-part-3-meeting-prep-agent-cover.jpg"],"datePublished":"2026-12-29T12:00:00.000Z","dateModified":"2026-12-29T12:00:00.000Z","author":{"@type":"Person","name":"Upendra Bhandari"},"publisher":{"@type":"Organization","name":"FastAIAgent","url":"https://fastaiagent.net/","logo":{"@type":"ImageObject","url":"https://fastaiagent.net/assets/logo-dark.svg"}},"articleSection":"Tutorial","wordCount":638,"keywords":"meeting prep AI agent, AI agent for meeting preparation, customer call brief AI, AI agent structured output, Pydantic output AI agent, AI agent document search, how to evaluate an AI agent, AI agent evals, AI agent challenge, build AI agent Python, FastAIAgent","isPartOf":[{"@type":"Blog","name":"FastAIAgent Blog","url":"https://fastaiagent.net/blog.html"},{"@type":"CreativeWorkSeries","name":"The January Agent Challenge"}],"position":3},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FastAIAgent","item":"https://fastaiagent.net/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fastaiagent.net/blog.html"},{"@type":"ListItem","position":3,"name":"The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check","item":"https://fastaiagent.net/blog/january-agent-challenge-part-3-meeting-prep-agent/"}]},{"@type":"FAQPage","@id":"https://fastaiagent.net/blog/january-agent-challenge-part-3-meeting-prep-agent/#faq","mainEntity":[{"@type":"Question","name":"How do I know if an AI agent's answer is right?","acceptedAnswer":{"@type":"Answer","text":"Not by reading it. Write an eval: a few inputs with the facts a right answer has to contain, plus checks in code for what it must never do. Run it after every change."}},{"@type":"Question","name":"What is a meeting prep agent?","acceptedAnswer":{"@type":"Answer","text":"An agent that prepares the brief for a call. It searches your notes, reads the open tickets and returns the same sections every time: the renewal date, what the customer wants, what was promised, the open tickets and the questions to ask."}},{"@type":"Question","name":"What is structured output in an AI agent?","acceptedAnswer":{"@type":"Answer","text":"The agent answers in a shape you define instead of free text. With FastAIAgent you pass a Pydantic class as output_type and read the result from result.parsed."}}]}]}</script>
+<style>.js #prerender{display:none}</style>
+<script>document.documentElement.className+=' js'</script>
+<script src="/assets/vendor/react.production.min.js"></script>
+<script src="/assets/vendor/react-dom.production.min.js"></script>
+<script src="/support.js"></script>
+<script>window.FA_DEFER_PAGEVIEW=1</script>
+<script src="/analytics.js"></script>
+<script>
+// post.html?slug=x is the pre-/blog/ address. It still resolves, but it served
+// the same article at a second URL with no metadata — a duplicate for a search
+// engine to choose between. Send it to the real page. Generated pages declare
+// FA_POST_SLUG and never take this branch.
+(function(){if(window.FA_POST_SLUG)return;var s=new URLSearchParams(location.search).get('slug');
+if(s&&/^[a-z0-9-]+$/.test(s))location.replace('/blog/'+s+'/')})();
+</script>
+</head>
+<body>
+<div id="prerender">
+<article>
+<h1>The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check</h1>
+<p>Week 3 is where gym memberships go quiet. It is also the most useful agent of the challenge, because you will use it yourself. It writes the brief before a customer call from your notes and open tickets. A brief always looks right, so this week's question is whether it is.</p>
+<p>Dec 29, 2026 · Upendra Bhandari · Tutorial</p>
+
+<div data-post-body>
+<p>Week 3 is where gym memberships go quiet. The novelty is gone and nobody is watching. It is also the most useful agent of the challenge, because you will use it yourself. (<a href="/blog/january-agent-challenge-part-1-first-ai-agent/">Week 1</a> and <a href="/blog/january-agent-challenge-part-2-support-resolution-agent/">week 2</a> are here.)</p>
+<p>Ten minutes before a customer call you are searching old notes for what was promised and which tickets are still open. This week's agent writes that brief for you.</p>
+<p>A brief has a problem the first two agents did not have. It always looks right: tidy sections, confident sentences, a ticket number here and there. So this week's question is <strong class="key">is the answer right?</strong></p>
+<h3>The job, end to end</h3>
+<p>Tomorrow you have a call with a customer, Lumen Cycles. You have three notes from earlier calls and two open support tickets. The agent searches the notes, reads the tickets and returns a brief with the same six sections every time.</p>
+<h3>Week 3: build the meeting prep agent</h3>
+<p>The install is the same, <code>pip install &quot;fastaiagent[ui]&quot;</code>. Save this as <code>prep.py</code>:</p>
+<pre><code class="lang-python">import re
+
+from pydantic import BaseModel
+
+from fastaiagent import Agent, LLMClient, LocalKB, tool
+from fastaiagent.eval import Scorer, ScorerResult, evaluate
+
+notes = LocalKB(name=&quot;notes&quot;, search_type=&quot;keyword&quot;, persist=False)
+notes.add(
+    &quot;Oct 2 kickoff with Lumen Cycles. 40 users on the Team plan. &quot;
+    &quot;Renewal is on Feb 1.&quot;
+)
+notes.add(
+    &quot;Nov 12 call with Lumen Cycles. Maria is unhappy about the export bug. &quot;
+    &quot;We promised a fix by Dec 15.&quot;
+)
+notes.add(
+    &quot;Dec 3 call with Lumen Cycles. Maria wants single sign-on before she &quot;
+    &quot;adds 200 users.&quot;
+)
+TICKETS = {
+    &quot;Lumen Cycles&quot;: [
+        &quot;#481 CSV export drops rows, open since Nov 10&quot;,
+        &quot;#502 single sign-on setup, open&quot;,
+    ]
+}
+
+
+@tool
+def open_tickets(customer: str) -&gt; list[str]:
+    &quot;&quot;&quot;The support tickets this customer still has open.&quot;&quot;&quot;
+    return TICKETS[customer]
+
+
+class Brief(BaseModel, extra=&quot;forbid&quot;):
+    customer: str
+    renewal: str
+    what_they_want: list[str]
+    what_we_promised: list[str]
+    open_tickets: list[str]
+    questions_to_ask: list[str]
+
+
+agent = Agent(
+    name=&quot;meeting_prep&quot;,
+    system_prompt=(
+        &quot;Prepare a brief for a customer call. Search the notes and read the &quot;
+        &quot;open tickets. Use only what you find there.&quot;
+    ),
+    llm=LLMClient(provider=&quot;openai&quot;, model=&quot;gpt-6-luna&quot;, api=&quot;responses&quot;),
+    tools=[notes.as_tool(), open_tickets],
+    output_type=Brief,
+)
+
+
+@Scorer.code(&quot;only_real_tickets&quot;)
+def only_real_tickets(input, output, expected=None):
+    &quot;&quot;&quot;Every ticket number in the brief has to be a ticket that exists.&quot;&quot;&quot;
+    real = set(re.findall(r&quot;#\d+&quot;, str(TICKETS)))
+    named = set(re.findall(r&quot;#\d+&quot;, output))
+    ok = bool(named) and named &lt;= real
+    return ScorerResult(
+        score=1.0 if ok else 0.0, passed=ok, reason=f&quot;tickets named: {sorted(named)}&quot;
+    )
+
+
+if __name__ == &quot;__main__&quot;:
+    ask = &quot;Prepare me for tomorrow's call with Lumen Cycles.&quot;
+    for field, value in agent.run(ask).parsed.model_dump().items():
+        print(f&quot;{field}: {value}&quot;)
+    results = evaluate(
+        agent_fn=agent.run,
+        dataset=[{&quot;input&quot;: ask, &quot;expected&quot;: ticket} for ticket in (&quot;#481&quot;, &quot;#502&quot;)],
+        scorers=[&quot;contains&quot;, only_real_tickets],
+    )
+    print(results.summary())</code></pre>
+<p>Three things are new. <code>LocalKB</code> holds the notes and <code>notes.as_tool()</code> lets the agent search them. <code>output_type=Brief</code> makes the agent answer in the shape of that class, so every brief has the same sections (<code>extra=&quot;forbid&quot;</code> is what OpenAI asks of such a class). The last block is the check.</p>
+<pre><code class="lang-bash">python prep.py</code></pre>
+<pre><code class="lang-text">customer: Lumen Cycles
+renewal: February 1
+what_they_want: ['Maria wants single sign-on set up before adding 200 users.',
+  'Maria is unhappy about the CSV export bug, which drops rows.']
+what_we_promised: ['We promised a fix for the export bug by December 15.']
+open_tickets: ['#481 — CSV export drops rows (open since November 10).',
+  '#502 — Single sign-on setup.']
+questions_to_ask: ['Is single sign-on still a prerequisite to adding 200 users?',
+  'Has the export issue been resolved to your satisfaction?',
+  'Are there any remaining needs or blockers for the single sign-on setup?']
+Evaluation Results
+==================================================
+contains: avg=1.00 pass_rate=100% (2 scored)
+only_real_tickets: avg=1.00 pass_rate=100% (2 scored)
+cases: 2 passed, 0 failed, 0 errored (pass_rate=100%)</code></pre>
+<h3>Is the answer right? The form check</h3>
+<p>It reads well. So does every brief. In the gym a lift that feels right proves nothing, which is why there are mirrors. An eval is the mirror: a small set of checks you run again after every change.</p>
+<p>This one has two. <code>contains</code> checks that each open ticket is named in the brief. <code>only_real_tickets</code> is a few lines of your own Python and checks the other direction: every ticket number in the brief has to be a ticket that exists, so an invented one fails. The last three lines of the output are the result.</p>
+<p>The run is kept in the local UI too. Start <code>fastaiagent ui --no-auth</code> and open Evaluate, then Eval Runs:</p>
+<figure><img src="/posts/images/january-agent-challenge-part-3-eval-run.webp" alt="An eval run in the FastAIAgent local UI: two cases for the meeting prep agent, both passed by the contains scorer and by the custom only_real_tickets scorer" width="800" height="483" loading="lazy"><figcaption>The eval run in the local UI: each case, what was expected and what each check said.</figcaption></figure>
+<h3>Your reps for week 3</h3>
+<ol><li>Add a check that the brief names the renewal date. In one of my runs the model wrote &quot;February 1&quot; where the note says &quot;Feb 1&quot; and a check for &quot;Feb 1&quot; failed. The brief was right and the test was wrong. Decide which of the two you fix.</li><li>Ask for a shorter brief in the prompt and run the checks again. Did a ticket drop out?</li><li>Add a second customer with its own notes and make sure the two never mix.</li></ol>
+<p>Check in with #JanuaryAgentChallenge and your eval result, pass or fail.</p>
+<p><a href="/blog/january-agent-challenge-part-4-invoice-approval-agent/">Week 4</a> is the heavy one: an agent that pays invoices and waits for a human.</p>
+<h3>Questions and answers</h3>
+<h4>How do I know if an AI agent's answer is right?</h4>
+<p>Not by reading it. Write an eval: a few inputs with the facts a right answer has to contain, plus checks in code for what it must never do. Run it after every change.</p>
+<h4>What is a meeting prep agent?</h4>
+<p>An agent that prepares the brief for a call. It searches your notes, reads the open tickets and returns the same sections every time: the renewal date, what the customer wants, what was promised, the open tickets and the questions to ask.</p>
+<h4>What is structured output in an AI agent?</h4>
+<p>The agent answers in a shape you define instead of free text. With FastAIAgent you pass a Pydantic class as <code>output_type</code> and read the result from <code>result.parsed</code>.</p>
+</div>
+</article>
+<nav>
+<h2>Keep reading</h2>
+<ul>
+<li><a href="/blog/january-agent-challenge-part-1-first-ai-agent/">The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership</a></li>
+<li><a href="/blog/fast-to-production-part-2-productionize-ai-agent/">Fast to Production, Part 2: Productionize an AI Agent in Five Small Steps</a></li>
+<li><a href="/blog/ai-evals-tutorial-part-3-tool-calls-retrieval/">AI Evals Tutorial, Part 3: Evaluate Tool Calls, Retrieval and the Path the Agent Took</a></li>
+</ul>
+<p>More on <a href="/blog/topic/evaluation/">AI agent evaluation</a> · More on <a href="/blog/topic/agent-architecture/">AI agent architecture</a> · <a href="/blog.html">All posts</a></p>
+</nav>
+</div>
+<x-dc>
+<helmet>
+  
+  <link rel="alternate" type="application/rss+xml" title="FastAIAgent Blog" href="/feed.xml">
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/markdown.js"></script>
+  <script src="/posts/series.js"></script>
+  <style>
+    .post-body{font-size:17px;line-height:1.7;color:var(--ink-2);overflow-wrap:break-word}
+    .post-body>*+*{margin-top:22px}
+    .post-body h2,.post-body h3,.post-body h4{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin-top:40px}
+    .post-body h2{font-size:28px}.post-body h3{font-size:22px}.post-body h4{font-size:18px}
+    .post-body p{margin-bottom:0}
+    .post-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .post-body strong{color:var(--ink);font-weight:600}
+    .post-body strong.key{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+    .post-body code{font-family:var(--mono);font-size:.88em;background:var(--bg-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+    .post-body pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.65;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:auto;color:var(--ink)}
+    .post-body pre code{background:none;border:0;padding:0;font-size:inherit}
+    .post-body blockquote{margin:0;padding:6px 0 6px 24px;border-left:2px solid var(--accent);font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+    .post-body ul,.post-body ol{padding-left:24px;display:flex;flex-direction:column;gap:8px}
+    .post-body figure{margin:0}.post-body>*+figure{margin-top:26px}
+    .post-body img,.post-body video{display:block;max-width:100%;height:auto;margin-inline:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg-2)}
+    .post-body figcaption{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--ink-3);text-align:center}
+    .post-body hr{border:0;border-top:1px solid var(--line)}
+  </style>
+</helmet>
+<dc-import name="nav" active="blog" hint-size="100%,var(--nav-h)"></dc-import>
+
+<article data-screen-label="Post" style="min-height:100vh;padding:clamp(48px,7vw,90px) clamp(20px,4vw,56px) clamp(64px,9vw,110px)">
+  <div style="max-width:760px;margin:0 auto;animation:rise .7s ease both">
+    <a href="/blog.html" style="font-family:var(--mono);font-size:12px;color:var(--ink-3)">← All posts</a>
+    <sc-if value="{{ inSeries }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:24px;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:10px;background:var(--bg-2);font-family:var(--mono);font-size:12px;color:var(--ink-3)">Part {{ seriesPart }} of {{ seriesTotal }} · <span style="color:var(--accent)">{{ seriesName }}</span> — <a href="{{ seriesFirstHref }}" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">start at part 1</a></div>
+    </sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)"><sc-if value="{{ hasTopic }}" hint-placeholder-val="{{ false }}"><a href="{{ topicHref }}" style="color:var(--accent)" title="More on this topic">{{ meta.tag }}</a></sc-if><sc-if value="{{ noTopic }}" hint-placeholder-val="{{ true }}"><span style="color:var(--accent)">{{ meta.tag }}</span></sc-if><sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)">▶ Video</span></sc-if><span>{{ meta.date }}</span><span>{{ meta.minutes }} min read</span></div>
+    <h1 style="font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1;margin:16px 0 0;text-wrap:balance"><sc-if value="{{ hasLead }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-bottom:12px;font-size:clamp(17px,2vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--ink-3)">{{ titleLead }}</span></sc-if>{{ titleMain }}</h1>
+    <p style="font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0">{{ meta.summary }}</p>
+    <div style="display:flex;align-items:center;gap:12px;margin:28px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)"><img src="/assets/logo-dark.svg" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px">{{ meta.author }}</div>
+    <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}">{{ hero }}</sc-if>
+    <div class="post-body" style="margin-top:36px">{{ body }}</div>
+    <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p style="margin-top:36px;color:var(--warn);font-family:var(--mono);font-size:13px">{{ error }}</p></sc-if>
+    <sc-if value="{{ seriesNav }}" hint-placeholder-val="{{ false }}">
+      <nav style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+        <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ prevHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">← Part {{ prevPart }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ prevTitle }}</span></a>
+        </sc-if>
+        <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ nextHref }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink);text-align:right" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Part {{ nextPart }} →</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2">{{ nextTitle }}</span></a>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ hasRelated }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Keep reading" style="margin-top:56px;padding-top:28px;border-top:1px solid var(--line)">
+        <h2 style="font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);color:var(--ink)" style-hover="border-color:var(--accent)"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{ r.tag }}</span><span style="font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.25">{{ r.title }}</span></a>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasTopics }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--ink-3)">More on
+            <sc-for list="{{ topics }}" as="t" hint-placeholder-count="2">
+              <a href="{{ t.href }}" style="padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2)" style-hover="border-color:var(--accent);color:var(--accent)">{{ t.name }}</a>
+            </sc-for>
+          </div>
+        </sc-if>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:56px;padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--bg-2);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+      <div><div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)">Try it</div><div style="font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:6px">pip install fastaiagent</div></div>
+      <a href="https://docs.fastaiagent.net" style="padding:12px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px">Read the docs →</a>
+    </div>
+    </sc-if>
+  </div>
+</article>
+
+<dc-import name="footer" hint-size="100%,320px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  // A generated page carries its own title, summary, date and cover in
+  // FA_POST_META, so the header is drawn on the first render. The article text
+  // follows when its markdown arrives.
+  state = { meta: window.FA_POST_META || { title: '', summary: '', tag: '', date: '', minutes: '', author: 'FastAIFoundry team' }, html: '', error: '' };
+  async componentDidMount() {
+    // Generated per-post pages at /blog/<slug>/ declare FA_POST_SLUG; the
+    // legacy ?slug= form still works for links already shared.
+    const slug = window.FA_POST_SLUG || new URLSearchParams(location.search).get('slug') || (window.FA_POST_SLUGS || [])[0];
+    if (!slug) { this.setState({ error: 'No post selected.' }); return; }
+    try {
+      const { meta, html } = await window.FA_MD.load(slug);
+      meta.author = meta.author || 'FastAIFoundry team';
+      // The same title the build wrote into the page: the brand only when it fits in 60 characters.
+      const st = meta.seo_title || meta.title;
+      document.title = (st + ' — FastAIAgent').length <= 60 ? st + ' — FastAIAgent' : st;
+      this.setState({ meta: { ...this.state.meta, ...meta }, html });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug, post_tag: meta.tag });
+    } catch (e) {
+      // A generated page already holds the article, written in by the build
+      // for crawlers. If the markdown cannot be fetched, show that copy.
+      const pre = window.FA_POST_META && document.querySelector('#prerender [data-post-body]');
+      if (pre) this.setState({ html: pre.innerHTML });
+      else this.setState({ error: e.message, meta: { ...this.state.meta, title: 'Post not found' } });
+      if (window.FA_ANALYTICS) window.FA_ANALYTICS.pageView({ post_slug: slug });
+    }
+  }
+  renderVals() {
+    const body = React.createElement('div', { dangerouslySetInnerHTML: { __html: this.state.html } });
+    const meta = this.state.meta;
+    const href = s => '/blog/' + s + '/';
+    // What sits below the article waits for the article, so it is never drawn
+    // straight under the header and then pushed down.
+    const ready = !!this.state.html || !!this.state.error;
+    // The hero is built here, not written in the template as an image with a
+    // placeholder for its address: the browser reads the template as plain
+    // HTML before the page mounts and would request the placeholder itself.
+    // It is the .webp the build found beside the cover, with its pixel size so
+    // the space is held.
+    const hero = React.createElement('img', { src: meta.heroSrc || meta.cover || '', alt: '',
+      width: meta.heroW || undefined, height: meta.heroH || undefined,
+      style: { display: 'block', width: '100%', height: 'auto', borderRadius: 14, border: '1px solid var(--line)', marginTop: 32 } });
+    // "AI Evals Tutorial, Part 1: Write Your First Eval" is one headline for search
+    // and share cards, but set at display size it wraps between "Part" and "1:".
+    // Show the "<series>, Part N" lead as a small line inside the same <h1>.
+    const lead = /^(.+,\s+Part\s+\d+):\s+(.+)$/.exec(meta.title || '');
+    const list = (meta.series && (window.FA_SERIES || {})[meta.series]) || [];
+    const i = list.findIndex(p => p.slug === meta.slug);
+    const prev = i > 0 ? list[i - 1] : null;
+    const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+    const related = ((window.FA_RELATED || {})[meta.slug] || []).map(r => ({ ...r, href: href(r.slug) }));
+    const topic = (window.FA_TOPICS || {})[meta.tag];
+    // Every topic page this post sits on: its tag, plus any listed in `topics:`.
+    const T = window.FA_TOPICS || {};
+    const topics = [meta.tag, ...(meta.topics || '').split(',')].map(x => (x || '').trim())
+      .filter((x, i, a) => x && T[x] && a.indexOf(x) === i)
+      .map(x => ({ name: T[x].name, href: '/blog/topic/' + T[x].slug + '/' }));
+    return {
+      meta, body, hero, ready, error: this.state.error, related,
+      hasLead: !!lead, titleLead: lead ? lead[1] : '', titleMain: lead ? lead[2] : meta.title, hasRelated: ready && related.length > 0,
+      topics, hasTopics: topics.length > 0,
+      hasTopic: !!topic, noTopic: !topic, topicHref: topic ? '/blog/topic/' + topic.slug + '/' : '',
+      hasCover: !!meta.cover && meta.hero !== 'false',   // hero: false keeps the cover for card/preview only
+      inSeries: i >= 0, seriesNav: ready && i >= 0, isVideo: meta.kind === 'video',
+      seriesName: meta.series, seriesPart: i + 1, seriesTotal: (list[0] && list[0].of) || list.length,
+      seriesFirstHref: list.length ? href(list[0].slug) : '',
+      hasPrev: !!prev, prevHref: prev ? href(prev.slug) : '', prevPart: prev ? prev.part : '', prevTitle: prev ? prev.title : '',
+      hasNext: !!next, nextHref: next ? href(next.slug) : '', nextPart: next ? next.part : '', nextTitle: next ? next.title : '',
+    };
+  }
+}
+</script>
+</body>
+</html>
