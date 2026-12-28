@@ -103,13 +103,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://fastaiagent.net/blog/january-agent-challenge-part-4-invoice-approval-agent/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://fastaiagent.net/blog/january-agent-challenge-part-3-meeting-prep-agent/</loc>
+    <loc>https://fastaiagent.net/blog/january-agent-challenge-part-1-first-ai-agent/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -121,7 +115,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://fastaiagent.net/blog/january-agent-challenge-part-1-first-ai-agent/</loc>
+    <loc>https://fastaiagent.net/blog/january-agent-challenge-part-3-meeting-prep-agent/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fastaiagent.net/blog/january-agent-challenge-part-4-invoice-approval-agent/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

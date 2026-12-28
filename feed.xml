@@ -8,20 +8,11 @@
     <atom:link href="https://fastaiagent.net/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 29 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
-      <title>The January Agent Challenge, Part 4: An Invoice Agent That Waits for a Human</title>
-      <link>https://fastaiagent.net/blog/january-agent-challenge-part-4-invoice-approval-agent/</link>
-      <guid isPermaLink="true">https://fastaiagent.net/blog/january-agent-challenge-part-4-invoice-approval-agent/</guid>
+      <title>The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership</title>
+      <link>https://fastaiagent.net/blog/january-agent-challenge-part-1-first-ai-agent/</link>
+      <guid isPermaLink="true">https://fastaiagent.net/blog/january-agent-challenge-part-1-first-ai-agent/</guid>
       <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
-      <description>Week 4. The January crowd has gone home, so if you are reading this you are already ahead. The last agent pays invoices. At 180 euro that is fine. At 12,400 euro somebody has to put their name on it, which is this week&apos;s question. Who approved it?</description>
-      <category>Tutorial</category>
-      <dc:creator>Upendra Bhandari</dc:creator>
-    </item>
-    <item>
-      <title>The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check</title>
-      <link>https://fastaiagent.net/blog/january-agent-challenge-part-3-meeting-prep-agent/</link>
-      <guid isPermaLink="true">https://fastaiagent.net/blog/january-agent-challenge-part-3-meeting-prep-agent/</guid>
-      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
-      <description>Week 3 is where gym memberships go quiet. It is also the most useful agent of the challenge, because you will use it yourself. It writes the brief before a customer call from your notes and open tickets. A brief always looks right, so this week&apos;s question is whether it is.</description>
+      <description>Every January the gym is full. By February you can have any treadmill you like. AI agents have the same season. Here is a resolution made to outlast it. Four small agents in January, each finished end to end, starting with a first agent in Python and its trace.</description>
       <category>Tutorial</category>
       <dc:creator>Upendra Bhandari</dc:creator>
     </item>
@@ -35,11 +26,20 @@
       <dc:creator>Upendra Bhandari</dc:creator>
     </item>
     <item>
-      <title>The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership</title>
-      <link>https://fastaiagent.net/blog/january-agent-challenge-part-1-first-ai-agent/</link>
-      <guid isPermaLink="true">https://fastaiagent.net/blog/january-agent-challenge-part-1-first-ai-agent/</guid>
+      <title>The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check</title>
+      <link>https://fastaiagent.net/blog/january-agent-challenge-part-3-meeting-prep-agent/</link>
+      <guid isPermaLink="true">https://fastaiagent.net/blog/january-agent-challenge-part-3-meeting-prep-agent/</guid>
       <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
-      <description>Every January the gym is full. By February you can have any treadmill you like. AI agents have the same season. Here is a resolution made to outlast it. Four small agents in January, each finished end to end, starting with a first agent in Python and its trace.</description>
+      <description>Week 3 is where gym memberships go quiet. It is also the most useful agent of the challenge, because you will use it yourself. It writes the brief before a customer call from your notes and open tickets. A brief always looks right, so this week&apos;s question is whether it is.</description>
+      <category>Tutorial</category>
+      <dc:creator>Upendra Bhandari</dc:creator>
+    </item>
+    <item>
+      <title>The January Agent Challenge, Part 4: An Invoice Agent That Waits for a Human</title>
+      <link>https://fastaiagent.net/blog/january-agent-challenge-part-4-invoice-approval-agent/</link>
+      <guid isPermaLink="true">https://fastaiagent.net/blog/january-agent-challenge-part-4-invoice-approval-agent/</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Week 4. The January crowd has gone home, so if you are reading this you are already ahead. The last agent pays invoices. At 180 euro that is fine. At 12,400 euro somebody has to put their name on it, which is this week&apos;s question. Who approved it?</description>
       <category>Tutorial</category>
       <dc:creator>Upendra Bhandari</dc:creator>
     </item>

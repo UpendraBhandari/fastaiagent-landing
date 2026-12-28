@@ -162,16 +162,33 @@ window.FA_SERIES = {
   ]
 };
 window.FA_RELATED = {
-  "january-agent-challenge-part-4-invoice-approval-agent": [
+  "january-agent-challenge-part-1-first-ai-agent": [
     {
-      "slug": "january-agent-challenge-part-2-support-resolution-agent",
-      "title": "The January Agent Challenge, Part 2: A Support Agent That Resolves the Ticket",
+      "slug": "january-agent-challenge-part-3-meeting-prep-agent",
+      "title": "The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check",
       "tag": "Tutorial"
     },
     {
-      "slug": "january-agent-challenge-part-1-first-ai-agent",
-      "title": "The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership",
+      "slug": "january-agent-challenge-part-4-invoice-approval-agent",
+      "title": "The January Agent Challenge, Part 4: An Invoice Agent That Waits for a Human",
       "tag": "Tutorial"
+    },
+    {
+      "slug": "how-to-build-an-ai-agent-in-python",
+      "title": "Build Your First AI Agent in Python: Tools, Memory and an MCP Server",
+      "tag": "Tutorial"
+    }
+  ],
+  "january-agent-challenge-part-2-support-resolution-agent": [
+    {
+      "slug": "january-agent-challenge-part-4-invoice-approval-agent",
+      "title": "The January Agent Challenge, Part 4: An Invoice Agent That Waits for a Human",
+      "tag": "Tutorial"
+    },
+    {
+      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
+      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
+      "tag": "Production"
     },
     {
       "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
@@ -196,38 +213,21 @@ window.FA_RELATED = {
       "tag": "AI Evals"
     }
   ],
-  "january-agent-challenge-part-2-support-resolution-agent": [
+  "january-agent-challenge-part-4-invoice-approval-agent": [
     {
-      "slug": "january-agent-challenge-part-4-invoice-approval-agent",
-      "title": "The January Agent Challenge, Part 4: An Invoice Agent That Waits for a Human",
+      "slug": "january-agent-challenge-part-2-support-resolution-agent",
+      "title": "The January Agent Challenge, Part 2: A Support Agent That Resolves the Ticket",
       "tag": "Tutorial"
     },
     {
-      "slug": "fast-to-production-part-4-deploy-ai-agent-api-cost-replay",
-      "title": "Fast to Production, Part 4: Serve an AI Agent as an API, Track Its Cost and Replay a Failure into a Test",
-      "tag": "Production"
+      "slug": "january-agent-challenge-part-1-first-ai-agent",
+      "title": "The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership",
+      "tag": "Tutorial"
     },
     {
       "slug": "fast-to-production-part-3-human-approval-crash-recovery-evals",
       "title": "Fast to Production, Part 3: Human Approval, Crash Recovery and Evals for an AI Agent",
       "tag": "Production"
-    }
-  ],
-  "january-agent-challenge-part-1-first-ai-agent": [
-    {
-      "slug": "january-agent-challenge-part-4-invoice-approval-agent",
-      "title": "The January Agent Challenge, Part 4: An Invoice Agent That Waits for a Human",
-      "tag": "Tutorial"
-    },
-    {
-      "slug": "january-agent-challenge-part-3-meeting-prep-agent",
-      "title": "The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check",
-      "tag": "Tutorial"
-    },
-    {
-      "slug": "how-to-build-an-ai-agent-in-python",
-      "title": "Build Your First AI Agent in Python: Tools, Memory and an MCP Server",
-      "tag": "Tutorial"
     }
   ],
   "ai-agent-vendor-lock-in": [
@@ -696,30 +696,30 @@ window.FA_RELATED = {
       "tag": "Tutorial"
     },
     {
-      "slug": "january-agent-challenge-part-4-invoice-approval-agent",
-      "title": "The January Agent Challenge, Part 4: An Invoice Agent That Waits for a Human",
-      "tag": "Tutorial"
-    },
-    {
-      "slug": "january-agent-challenge-part-3-meeting-prep-agent",
-      "title": "The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check",
-      "tag": "Tutorial"
-    }
-  ],
-  "five-people-evaluating-your-agent-platform": [
-    {
-      "slug": "january-agent-challenge-part-4-invoice-approval-agent",
-      "title": "The January Agent Challenge, Part 4: An Invoice Agent That Waits for a Human",
-      "tag": "Tutorial"
-    },
-    {
-      "slug": "january-agent-challenge-part-3-meeting-prep-agent",
-      "title": "The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check",
+      "slug": "january-agent-challenge-part-1-first-ai-agent",
+      "title": "The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership",
       "tag": "Tutorial"
     },
     {
       "slug": "january-agent-challenge-part-2-support-resolution-agent",
       "title": "The January Agent Challenge, Part 2: A Support Agent That Resolves the Ticket",
+      "tag": "Tutorial"
+    }
+  ],
+  "five-people-evaluating-your-agent-platform": [
+    {
+      "slug": "january-agent-challenge-part-1-first-ai-agent",
+      "title": "The January Agent Challenge, Part 1: A Resolution That Outlasts Your Gym Membership",
+      "tag": "Tutorial"
+    },
+    {
+      "slug": "january-agent-challenge-part-2-support-resolution-agent",
+      "title": "The January Agent Challenge, Part 2: A Support Agent That Resolves the Ticket",
+      "tag": "Tutorial"
+    },
+    {
+      "slug": "january-agent-challenge-part-3-meeting-prep-agent",
+      "title": "The January Agent Challenge, Part 3: A Meeting Prep Agent You Can Check",
       "tag": "Tutorial"
     }
   ],
