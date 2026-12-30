@@ -287,8 +287,9 @@ the numbers. Each was a real regression before it was a rule.
   phone, so further down the reader is in the rows; and the whole block is
   over four screens on a small phone, so "a third of it in view" never
   happens and a loop that waited for that never started. The previous / next
-  buttons under the card hold all seven names in one cell: a name that wraps
-  made the bar, and the page, taller for that one framework.
+  buttons under the card are for phones only (on a wide screen they repeated
+  the chips) and hold all seven names in one cell: a name that wraps made the
+  bar, and the page, taller for that one framework.
 - **The `rise` fade-in starts at opacity .01, not 0** (`theme.css`). Chrome
   does not count text drawn at opacity 0 as painted, and reported the page's
   largest paint only at a later repaint — up to a second after the header was
