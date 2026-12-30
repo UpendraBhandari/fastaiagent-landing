@@ -276,6 +276,11 @@ the numbers. Each was a real regression before it was a rule.
   one grid cell with only the current one visible, so the box is as tall as
   the tallest. The loop's ticker header is one row at every width for the
   same reason. Check with the page left idle, not only while it loads.
+  The four personas under the hero ("Who it is for") follow the same rule, and
+  their ring is the clock: a CSS animation on the lit icon whose end moves to
+  the next persona (`WHO_MS`). Pausing the animation pauses the loop: while
+  the section is off screen, while the pointer is moving over it, while it
+  holds keyboard focus. Choosing a persona or an arrow holds it until Play.
 - **The `rise` fade-in starts at opacity .01, not 0** (`theme.css`). Chrome
   does not count text drawn at opacity 0 as painted, and reported the page's
   largest paint only at a later repaint — up to a second after the header was
@@ -343,7 +348,17 @@ and no share card. Adding a page means writing that block by hand; copy it from
   description, so change them together. The pricing FAQ is different: a section
   labelled `Questions`, each question an `<h3>` with its answer in the `<p>`
   after it, is written out as `FAQPage` data by `tools/prerender-pages.js`
-  inside the generated block, so it always matches what the page shows.
+  inside the generated block, so it always matches what the page shows. The
+  home page's "Who it is for" section is read the same way: each persona's
+  `<h3>` is the question that reader types into a search box and the `<p>`
+  after it the answer, so keep the answer one sentence that names FastAIAgent.
+- **The home page's personas are data** (`WHO` in the script of `index.html`):
+  the question, the answer, what it replaces and three articles for each. The
+  product is two editions, the SDK and Enterprise (which includes governance
+  and is optional); governance is never drawn as a third product. The crawler
+  copy drops every `<button>`, so the persona icons are not in it: what a
+  crawler must read goes in the block beside them. The counter and the
+  Auto / Paused reading are drawn from a `data-t` attribute to stay out of it.
 - A main page's `<title>` (60 characters) and `<meta name="description">` (160)
   are what a search result shows. `og:` and `twitter:` are the share card and
   may be longer; they do not have to match.
