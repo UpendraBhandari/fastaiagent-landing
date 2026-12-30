@@ -96,17 +96,24 @@ function simplify(dom) {
 // page shows, nothing added. It is written inside the generated block, so it is
 // rebuilt with the copy and can never disagree with it. The home page's "Who it
 // is for" section is read the same way: each persona's heading is the question
-// that reader types into a search box, and the line under it answers it.
-const FAQ_LABELS = [/<div>Questions<\/div>/, /<div> ?\/\d+ Who it is for /];
+// that reader types into a search box, and the line under it answers it. So is
+// its "Head to head" section: each card's heading is "FastAIAgent vs <framework>:
+// what is the difference?" and the paragraph under it the answer. A page may have
+// several such sections; each one runs to the end of its own <section>.
+const FAQ_LABELS = [/<div>Questions<\/div>/, /<div> ?\/\d+ Who it is for /, /<div> ?\/\d+ Head to head /];
 function faq(copy, url) {
-  const a = Math.min(...FAQ_LABELS.map(re => copy.search(re)).filter(i => i >= 0));
-  if (a === Infinity) return '';
-  const b = copy.indexOf('</section>', a);
+  const starts = FAQ_LABELS.map(re => copy.search(re)).filter(i => i >= 0).sort((x, y) => x - y);
+  if (!starts.length) return '';
   const text = h => h.replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-  const qa = [...copy.slice(a, b < 0 ? copy.length : b).matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
-    .map(m => ({ '@type': 'Question', name: text(m[1]), acceptedAnswer: { '@type': 'Answer', text: text(m[2]) } }));
-  if (!qa.length) throw new Error('a "Questions" section with no <h3> question / <p> answer pairs: ' + url);
+  const qa = [];
+  for (const a of starts) {
+    const b = copy.indexOf('</section>', a);
+    const found = [...copy.slice(a, b < 0 ? copy.length : b).matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
+      .map(m => ({ '@type': 'Question', name: text(m[1]), acceptedAnswer: { '@type': 'Answer', text: text(m[2]) } }));
+    if (!found.length) throw new Error('a section of questions with no <h3> question / <p> answer pairs: ' + url);
+    qa.push(...found);
+  }
   return '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage',
     '@id': url + '#faq', mainEntity: qa }).replace(/</g, '\\u003c') + '</script>\n';
 }

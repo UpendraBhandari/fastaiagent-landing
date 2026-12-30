@@ -281,6 +281,14 @@ the numbers. Each was a real regression before it was a rule.
   the next persona (`WHO_MS`). Pausing the animation pauses the loop: while
   the section is off screen, while the pointer is moving over it, while it
   holds keyboard focus. Choosing a persona or an arrow holds it until Play.
+  The head to head ("FastAIAgent vs the frameworks") is the same again, with
+  the line under the lit chip as its clock (`VS_MS`) and one difference: it
+  turns only while its chips are on screen. A card is two screens long on a
+  phone, so further down the reader is in the rows; and the whole block is
+  over four screens on a small phone, so "a third of it in view" never
+  happens and a loop that waited for that never started. The previous / next
+  buttons under the card hold all seven names in one cell: a name that wraps
+  made the bar, and the page, taller for that one framework.
 - **The `rise` fade-in starts at opacity .01, not 0** (`theme.css`). Chrome
   does not count text drawn at opacity 0 as painted, and reported the page's
   largest paint only at a later repaint — up to a second after the header was
@@ -352,6 +360,8 @@ and no share card. Adding a page means writing that block by hand; copy it from
   home page's "Who it is for" section is read the same way: each persona's
   `<h3>` is the question that reader types into a search box and the `<p>`
   after it the answer, so keep the answer one sentence that names FastAIAgent.
+  A page can have several such sections (`FAQ_LABELS` in the tool names them);
+  the home page's head to head is the second, one question for each framework.
 - **The home page's personas are data** (`WHO` in the script of `index.html`):
   the question, the answer, what it replaces and three articles for each. The
   product is two editions, the SDK and Enterprise (which includes governance
@@ -359,6 +369,19 @@ and no share card. Adding a page means writing that block by hand; copy it from
   copy drops every `<button>`, so the persona icons are not in it: what a
   crawler must read goes in the block beside them. The counter and the
   Auto / Paused reading are drawn from a `data-t` attribute to stay out of it.
+- **The home page's head to head is data too** (`VS` and `VS_NEEDS`): seven
+  frameworks, six rows each. Every line about a framework is what its vendor's
+  own documentation says, with the link, as read on `VS_CHECKED`. Read the page
+  again before changing a line and never fill one from a review site; a point
+  the documentation does not settle is left out, not held against them. The
+  rows are chosen so guardrails and evaluation come first: both are part of the
+  SDK itself, which is the claim. The six points under the cards (model,
+  memory, runtime, humans, governance, deployment) are what the "Open vs.
+  closed" table used to say; that section was replaced by this one.
+- **A placeholder is its own `<span>`.** Text, `{{ x }}`, text inside a flex
+  container becomes three flex items with the gap between them; pass the whole
+  sentence as one value. A `span` selector matches those spans as well, so
+  style by class. A value of `null` draws nothing; `undefined` logs a warning.
 - A main page's `<title>` (60 characters) and `<meta name="description">` (160)
   are what a search result shows. `og:` and `twitter:` are the share card and
   may be longer; they do not have to match.
